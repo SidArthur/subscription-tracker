@@ -5,9 +5,9 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 197,
   "serviceCountryPairs": {
-    "priced": 722,
-    "unavailable": 168,
-    "unchecked": 39706,
+    "priced": 743,
+    "unavailable": 352,
+    "unchecked": 39501,
     "total": 40596
   },
   "services": [
@@ -183,8 +183,8 @@
       "id": "yt",
       "name": "YouTube Premium",
       "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "unavailableCountries": 90,
+      "uncheckedCountries": 113
     },
     {
       "id": "max",
@@ -197,8 +197,8 @@
       "id": "netflix",
       "name": "Netflix",
       "pricedCountries": 6,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 198
+      "unavailableCountries": 4,
+      "uncheckedCountries": 194
     },
     {
       "id": "disney",
@@ -631,8 +631,8 @@
       "id": "youtubemusic",
       "name": "YouTube Music Premium",
       "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "unavailableCountries": 90,
+      "uncheckedCountries": 113
     },
     {
       "id": "soundcloud",
@@ -700,16 +700,16 @@
     {
       "id": "mlsseasonpass",
       "name": "MLS Season Pass",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "curiositystream",
       "name": "Curiosity Stream",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "foxone",
@@ -735,23 +735,23 @@
     {
       "id": "tunein",
       "name": "TuneIn Premium",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "googleworkspace",
       "name": "Google Workspace",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "lastpass",
       "name": "LastPass Premium",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "acrobat",
@@ -770,23 +770,23 @@
     {
       "id": "ifttt",
       "name": "IFTTT Pro",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "wisprflow",
       "name": "Wispr Flow Pro",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "openbubbles",
       "name": "OpenBubbles",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "setapp",
@@ -812,9 +812,9 @@
     {
       "id": "medium",
       "name": "Medium",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "washingtonpost",
@@ -910,9 +910,9 @@
     {
       "id": "rtings",
       "name": "RTINGS",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "black41flash",
@@ -980,9 +980,9 @@
     {
       "id": "clearplus",
       "name": "CLEAR+",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "seatsaero",
@@ -1022,9 +1022,9 @@
     {
       "id": "pia",
       "name": "Private Internet Access",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "surfshark",
@@ -1043,9 +1043,9 @@
     {
       "id": "purevpn",
       "name": "PureVPN",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "windscribe",
@@ -1106,9 +1106,9 @@
     {
       "id": "whoop",
       "name": "WHOOP",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "mitohealth",
@@ -1120,9 +1120,9 @@
     {
       "id": "classpass",
       "name": "ClassPass",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "amazonhalo",
@@ -1148,16 +1148,16 @@
     {
       "id": "monarch",
       "name": "Monarch Money",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "redditpremium",
       "name": "Reddit Premium",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "discordnitro",
@@ -1183,9 +1183,9 @@
     {
       "id": "upskillist",
       "name": "Upskillist Premium",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "flighttracker",
@@ -1309,16 +1309,16 @@
     {
       "id": "tessie",
       "name": "Tessie",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "sunbird",
       "name": "Sunbird",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "aktiia",
@@ -1344,9 +1344,9 @@
     {
       "id": "applenews",
       "name": "Apple News+",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "motleyfool",
