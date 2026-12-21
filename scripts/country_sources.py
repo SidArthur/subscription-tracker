@@ -19,6 +19,8 @@ from expand import (
     country_registry,
     coverage_report,
     discover_services,
+    is_app_store_price,
+    is_app_store_url,
     mark_existing_availability,
     seek_candidates,
 )
@@ -32,14 +34,6 @@ TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 MAX_AVAILABILITY_URL = "https://help.hbomax.com/us/Answer/Detail/000002518"
 GOOGLE_ONE_AVAILABILITY_URL = "https://support.google.com/googleone/answer/9080668?hl=en"
-PLAY_LISTINGS = {
-    "spotify": "com.spotify.music",
-    "yt": "com.google.android.youtube",
-    "disney": "com.disney.disneyplus",
-    "goog1": "com.google.android.apps.subscriptions.red",
-    "netflix": "com.netflix.mediaclient",
-}
-
 NAME_ALIASES = {
     "türkiye": "Turkey",
     "turkiye": "Turkey",
@@ -261,7 +255,10 @@ def apply_availability_lists(catalog: dict, today: str, summary: dict) -> None:
 
 
 def record_plans(catalog: dict, audit: dict, country: dict, plans: list[dict], source: str, currency: str, today: str, note: str) -> int:
-    if not plans or not currency:
+    if not plans or not currency or is_app_store_url(source):
+        return 0
+    plans = [plan for plan in plans if not is_app_store_price({"tierId": plan.get("tierId"), "tierName": plan.get("tierName"), "sourceUrl": source})]
+    if not plans:
         return 0
     added = 0
     existing = {(price.get("country"), price.get("tierId"), price.get("billing")) for price in audit.get("prices") or []}
@@ -819,38 +816,9 @@ def expand_price_pages(catalog: dict, today: str, summary: dict, render_google_o
             summary["sourcesWorked"].append("Google One official country pages")
         log(f"Google One country pages priced {added_countries} countries from {rendered} rendered pages")
 
-    # Google Play listings: record a price only when one subscription amount and currency are clear.
-    play_recorded = 0
-    play_checked = 0
-    play_rejected = 0
-    for service_id, package in PLAY_LISTINGS.items():
-        audit = audits.get(service_id)
-        if not audit:
-            continue
-        for iso in ("US", "DE", "GB", "IN", "BR"):
-            country = next(item for item in registry["countries"] if item["iso2"] == iso)
-            url = f"https://play.google.com/store/apps/details?id={package}&hl=en&gl={iso}"
-            html = chrome_dump(url) or ""
-            play_checked += 1
-            text = visible_text(html)
-            ranges = re.findall(r"(?:€|£|\$|₹)\s*[0-9][0-9.,]*\s*-\s*(?:€|£|\$|₹)?\s*[0-9]", html)
-            singles = []
-            if not ranges:
-                for _start, end, amount, token in iter_prices(text):
-                    tail = text[end:end + 24].lower()
-                    code = currency_from_token(token, country, text)
-                    if code and re.search(r"month|subscription", tail):
-                        singles.append((amount, code))
-            if len(singles) == 1 and unchecked(audit, country):
-                plan = {"tierId": "play", "tierName": "Google Play subscription", "amount": singles[0][0], "billing": "monthly"}
-                play_recorded += record_plans(
-                    catalog, audit, country, [plan], url, singles[0][1], today,
-                    f"Official Google Play listing published this subscription price on {today}.",
-                )
-            else:
-                play_rejected += 1
-    summary["googlePlay"] = {"listingsChecked": play_checked, "pricesRecorded": play_recorded, "listingsWithoutClearSubscriptionPrice": play_rejected}
-    log(f"Google Play listings checked {play_checked}, recorded {play_recorded}")
+    # App-store listings are not a price source. Do not read Google Play, the App Store, or similar stores for subscription amounts.
+    summary["googlePlay"] = {"listingsChecked": 0, "pricesRecorded": 0, "skipped": "App-store prices are excluded."}
+    log("Skipped app-store listings. Subscription prices are taken only from direct official pages.")
 
 
 def run_discovery(catalog: dict, today: str) -> dict:

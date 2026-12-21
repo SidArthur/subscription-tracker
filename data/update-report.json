@@ -1122,14 +1122,14 @@
     "territoriesInRegistry": 11,
     "distinctMarketsWithAnyOfficialPrice": 202,
     "serviceCountryPairs": {
-      "priced": 1210,
+      "priced": 1209,
       "unavailable": 487,
-      "unchecked": 38899,
+      "unchecked": 38900,
       "total": 40596
     }
   },
   "fixes": [],
-  "generatedAt": "2026-12-21T14:10:52Z",
+  "generatedAt": "2026-12-21T16:40:12Z",
   "cleanup": {
     "revertedUnavailableWithoutOfficialEvidence": 33,
     "removedJunkPrices": [
@@ -1145,5 +1145,14 @@
     ],
     "corrected": "myQ annual amounts had been stored as monthly; stored the monthly and annual prices the official page publishes.",
     "kept": "Seats.aero PRO $12.99/month from the official seats.aero page."
-  }
+  },
+  "appStorePricesRemoved": [
+    "Hulu|Japan|Hulu Japan · app billing|1450|JPY",
+    "Stan|Australia|Basic with Ads (Apple billing)|10.49|AUD",
+    "Todoist|India|Pro annual|3165|INR",
+    "Pandora|United States|Plus (Apple App Store)|6.99|USD",
+    "Pandora|United States|Premium (Apple App Store)|14.99|USD",
+    "Pandora|United States|Plus (Google Play)|6.99|USD",
+    "Pandora|United States|Premium (Google Play)|12.99|USD"
+  ]
 }

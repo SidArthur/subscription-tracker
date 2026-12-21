@@ -30,6 +30,62 @@ PLAN_STOPWORDS = {
 }
 
 
+APP_STORE_URL = re.compile(
+    r"apps\.apple\.com|itunes\.apple\.com|play\.google\.com/store/apps|galaxy\.store|galaxystore\.samsung\.com|amazon\.[^/]+/gp/mas|amazon\.[^/]+/appstore",
+    re.I,
+)
+APP_STORE_TEXT = re.compile(
+    r"app store|google play|itunes|in-app|in app|galaxy store|amazon appstore|appstore|play store|app billing|apple billing|resubscription",
+    re.I,
+)
+
+
+def is_app_store_url(url: str) -> bool:
+    """App-store listings are not a source for subscription prices. Google Play Pass's own page is not an app listing."""
+    return bool(APP_STORE_URL.search(url or ""))
+
+
+def is_app_store_price(price: dict) -> bool:
+    if is_app_store_url(price.get("sourceUrl") or ""):
+        return True
+    blob = " ".join(str(price.get(key) or "") for key in ("channel", "tierId", "tierName", "notes"))
+    return bool(APP_STORE_TEXT.search(blob))
+
+
+def drop_app_store_prices(catalog: dict) -> list[str]:
+    """Remove stored app-store prices and any tier that no longer has a direct price."""
+    removed = []
+    for audit in catalog.get("audits") or []:
+        kept = []
+        dropped_countries = set()
+        for price in audit.get("prices") or []:
+            if is_app_store_price(price):
+                removed.append(
+                    f"{audit.get('name')}|{price.get('country')}|{price.get('tierName')}|{price.get('amount')}|{price.get('currency')}"
+                )
+                if price.get("country"):
+                    dropped_countries.add(price["country"])
+                continue
+            kept.append(price)
+        audit["prices"] = kept
+        remaining_countries = {price.get("country") for price in kept}
+        availability = audit.setdefault("availability", {})
+        for country in dropped_countries:
+            if country not in remaining_countries and (availability.get(country) or {}).get("status") == "available":
+                availability[country] = {"status": "unchecked"}
+        if not dropped_countries and kept == (audit.get("prices") or []):
+            continue
+        remaining_tiers = {price.get("tierId") for price in kept}
+        service = next((item for item in catalog.get("catalog", {}).get("services") or [] if item.get("id") == audit.get("id")), None)
+        if service is None:
+            continue
+        service["tiers"] = [tier for tier in service.get("tiers") or [] if tier.get("id") in remaining_tiers]
+        for market in service.get("countries") or []:
+            prices = market.get("p") or {}
+            market["p"] = {tier_id: amount for tier_id, amount in prices.items() if tier_id in remaining_tiers}
+    return removed
+
+
 def acceptable_plan_name(name: str) -> bool:
     lowered = re.sub(r"\s+", " ", name).strip().lower()
     if lowered in PLAN_STOPWORDS or "?" in name:
@@ -37,6 +93,8 @@ def acceptable_plan_name(name: str) -> bool:
     if lowered.startswith(("what ", "more ", "your ", "see ", "turn ", "you've ", "youve ")):
         return False
     if any(token in lowered for token in ("offer terms", "deserves", "prefer", "esperar", "into progress", "got plans")):
+        return False
+    if APP_STORE_TEXT.search(name or ""):
         return False
     if len(lowered.split()) > 4:
         return False
@@ -354,6 +412,9 @@ def discover_services(catalog: dict, load_page, parsers: dict, today: str, log) 
         summary["candidatesChecked"] += 1
         page = pages.get(item["id"]) or {}
         url = item["sourceUrl"]
+        if is_app_store_url(url) or is_app_store_url(page.get("final_url") or ""):
+            summary["servicesSkipped"].append({"id": item["id"], "reason": "app-store listing is not a price source"})
+            continue
         if not page.get("ok") or not same_brand(url, page.get("final_url") or url):
             summary["servicesSkipped"].append({"id": item["id"], "reason": "official page unreadable"})
             continue
@@ -404,9 +465,10 @@ def discover_tiers(catalog: dict, pages: dict, parsers: dict, today: str, log) -
                 sources.append(price["sourceUrl"])
         for url in dict.fromkeys(sources):
             page = pages.get(url)
-            if not page or not page.get("ok"):
+            if not page or not page.get("ok") or is_app_store_url(url):
                 continue
             plans = [clean_plan(plan) for plan in extract_plan_prices(page, **parsers)]
+            plans = [plan for plan in plans if not is_app_store_price({"tierName": plan.get("tierName"), "tierId": plan.get("tierId"), "sourceUrl": url})]
             # New tiers are added only from structured offers or a dedicated plan parser.
             if not page.get("spotify") and not page.get("offers"):
                 continue
@@ -634,6 +696,9 @@ def apply_data_fixes(catalog: dict) -> list[str]:
         if audit.get("id") == "grok":
             audit["sources"] = [source for source in audit.get("sources") or [] if "cursor.com/pricing" not in (source.get("url") or "")]
 
+    removed = drop_app_store_prices(catalog)
+    if removed:
+        fixes.append("Removed app-store prices: " + "; ".join(removed))
     fixes.extend(clean_existing_plan_names(catalog))
     for service in catalog["catalog"]["services"]:
         if service.get("id") == "grok":
@@ -963,7 +1028,7 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
                 continue
         if plans and (specific or page_mentions_country(text, country)):
             source = page.get("final_url") or url
-            if page.get("redirected_off_brand"):
+            if page.get("redirected_off_brand") or is_app_store_url(source) or is_app_store_url(url):
                 still += 1
                 continue
             currency = page_currency(page, country["currency"])
@@ -1152,10 +1217,12 @@ def apply_watchlist(catalog: dict, load_page, parsers: dict, today: str, log) ->
         plans = []
         page = {}
         chosen = item["sourceUrl"]
-        if not raw.get("statusNote"):
+        if not raw.get("statusNote") and not is_app_store_url(item["sourceUrl"]):
             for url in pricing_urls(item["sourceUrl"])[:3]:
+                if is_app_store_url(url):
+                    continue
                 page = load_page(url)
-                if page.get("ok") and not page.get("redirected_off_brand"):
+                if page.get("ok") and not page.get("redirected_off_brand") and not is_app_store_url(page.get("final_url") or ""):
                     plans = subscription_plans(page, parsers)
                     if plans:
                         chosen = page.get("final_url") or url

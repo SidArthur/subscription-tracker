@@ -5,9 +5,9 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 202,
   "serviceCountryPairs": {
-    "priced": 1210,
+    "priced": 1209,
     "unavailable": 487,
-    "unchecked": 38899,
+    "unchecked": 38900,
     "total": 40596
   },
   "services": [
@@ -483,9 +483,9 @@
     {
       "id": "todoist",
       "name": "Todoist",
-      "pricedCountries": 2,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 202
+      "uncheckedCountries": 203
     },
     {
       "id": "canva",
