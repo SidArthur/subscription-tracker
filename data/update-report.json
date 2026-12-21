@@ -646,7 +646,7 @@
         "id": "directvstream",
         "name": "DIRECTV Stream",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official DIRECTV Stream page could not be read."
+        "reason": "Price not yet confirmed. The official DIRECTV Stream page still could not be read in a rendered browser."
       },
       {
         "id": "bigtenplus",
@@ -658,7 +658,7 @@
         "id": "acrobat",
         "name": "Adobe Acrobat Premium",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Adobe Acrobat pricing page loads prices by script, and the rendered page did not publish a readable amount."
+        "reason": "Price not yet confirmed. The official Adobe Acrobat pricing page still did not publish a readable amount after rendering."
       },
       {
         "id": "scribd",
@@ -670,13 +670,13 @@
         "id": "washingtonpost",
         "name": "The Washington Post",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Washington Post subscribe page could not be read."
+        "reason": "Price not yet confirmed. The official Washington Post subscribe page still could not be read in a rendered browser."
       },
       {
         "id": "bloomberg",
         "name": "Bloomberg",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Bloomberg subscriptions page timed out and could not be read."
+        "reason": "Price not yet confirmed. The official Bloomberg subscriptions page showed a robot check and did not publish a price."
       },
       {
         "id": "sfchronicle",
@@ -706,7 +706,7 @@
         "id": "ft",
         "name": "Financial Times",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Financial Times products page timed out and could not be read."
+        "reason": "Price not yet confirmed. The official Financial Times products page showed a security check and did not publish a price."
       },
       {
         "id": "groundnews",
@@ -730,7 +730,7 @@
         "id": "black41flash",
         "name": "Black 41 Flash Reverse",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Black 41 Flash Reverse page could not be read."
+        "reason": "Price not yet confirmed. The official subscribe URL returned a not-found page."
       },
       {
         "id": "patreon",
@@ -778,7 +778,7 @@
         "id": "unitedwifi",
         "name": "United Wi-Fi",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official United Wi-Fi page could not be read."
+        "reason": "Price not yet confirmed. The official United Wi-Fi page still could not be read in a rendered browser."
       },
       {
         "id": "seatsaero",
@@ -790,7 +790,7 @@
         "id": "pointme",
         "name": "point.me",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official point.me pricing page could not be read."
+        "reason": "Price not yet confirmed. The official point.me pricing page still could not be read in a rendered browser."
       },
       {
         "id": "maxmypoint",
@@ -802,13 +802,13 @@
         "id": "getflix",
         "name": "Getflix",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Getflix pricing page publishes amounts such as $5.95 per month, but the page does not name the currency, so no price was recorded."
+        "reason": "Price not yet confirmed. The official Getflix pricing page publishes amounts, but neither the page nor the fetched checkout text states the currency."
       },
       {
         "id": "surfshark",
         "name": "Surfshark",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Surfshark pricing page publishes introductory monthly equivalents for multi-month plans, not a clear regular plan price."
+        "reason": "Price not yet confirmed. The official Surfshark page publishes introductory prices and says a renewal price applies, but it does not state the renewal amount."
       },
       {
         "id": "blokada",
@@ -862,19 +862,19 @@
         "id": "rankbreeze",
         "name": "Rankbreeze",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Rankbreeze page could not be read."
+        "reason": "Price not yet confirmed. The official Rankbreeze pricing page showed a robot check and did not publish a price."
       },
       {
         "id": "linkedinpremium",
         "name": "LinkedIn Premium",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official LinkedIn Premium page refused the request, so the price could not be read."
+        "reason": "Price not yet confirmed. The official LinkedIn Premium page requires sign-in and did not publish a price."
       },
       {
         "id": "tesla",
         "name": "Tesla",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Tesla connectivity page refused the request with status 403."
+        "reason": "Price not yet confirmed. The official Tesla connectivity page refused the request, and the rendered page did not publish a price."
       },
       {
         "id": "topgolf",
@@ -928,7 +928,7 @@
         "id": "accuweather",
         "name": "AccuWeather",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official AccuWeather premium page could not be read."
+        "reason": "Price not yet confirmed. The official AccuWeather premium page still could not be read in a rendered browser."
       },
       {
         "id": "pdfeditor",
@@ -982,7 +982,7 @@
         "id": "byair",
         "name": "byAir Pro",
         "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official byAir page could not be read."
+        "reason": "Price not yet confirmed. The official byAir page still could not be read in a rendered browser."
       },
       {
         "id": "aktiia",
