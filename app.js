@@ -18,10 +18,17 @@ let ui = null;
 let eventsBound = false;
 
 const CATALOG_REFRESH_MS = 30 * 60 * 1000;
-const CATALOG_URLS = ["data/catalog.json"];
-if (!["127.0.0.1", "localhost"].includes(location.hostname)) {
-  CATALOG_URLS.push("https://raw.githubusercontent.com/SidArthur/subscription-tracker/main/data/catalog.json");
-}
+const CATALOG_BRANCH = "cursor/auto-update-notify-c6a2";
+const CATALOG_URLS = [
+  "data/catalog.json",
+  `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/catalog.json`,
+  "https://raw.githubusercontent.com/SidArthur/subscription-tracker/main/data/catalog.json",
+];
+const COUNTRY_URLS = [
+  "data/countries.json",
+  `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/countries.json`,
+  "https://raw.githubusercontent.com/SidArthur/subscription-tracker/main/data/countries.json",
+];
 
 function catalogCheckedLabel(){
   return "Reload catalog";
@@ -84,12 +91,17 @@ function installCatalog(catalog){
 }
 
 async function loadCountries(){
-  try {
-    const response = await fetch("data/countries.json", {cache: "no-store"});
-    if (!response.ok) return;
-    const data = await response.json();
-    if (Array.isArray(data.countries) && data.countries.length) COUNTRIES = data.countries;
-  } catch (error) {}
+  for (const url of COUNTRY_URLS) {
+    try {
+      const response = await fetch(url, {cache: "no-store"});
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (Array.isArray(data.countries) && data.countries.length) {
+        COUNTRIES = data.countries;
+        return;
+      }
+    } catch (error) {}
+  }
 }
 
 async function fetchCatalogCandidate(url){
@@ -283,8 +295,9 @@ const usdFormat=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',m
 const numberFormat=new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
 const formatUSD=value=>Number.isFinite(value)?usdFormat.format(value):'FX unavailable';
 const formatLocal=(market,value)=>`${market.sym}${numberFormat.format(value)} ${market.cur}`;
-const periodSuffix=tier=>ui.period==='monthly'?'/mo':ui.period==='annual'?'/yr':tier.billing==='annual'?'/yr':'/mo';
-const billedSuffix=tier=>tier.billing==='annual'?'/yr':'/mo';
+const billingSuffix=billing=>billing==='annual'?'/yr':billing==='monthly'||!billing?'/mo':billing==='every 4 weeks'?'/4 wk':billing==='weekly'?'/wk':billing==='quarterly'?'/qtr':billing==='seasonal'?'/season':`/${billing}`;
+const periodSuffix=tier=>ui.period==='monthly'&&(!tier.billing||tier.billing==='monthly')?'/mo':ui.period==='annual'&&tier.billing==='annual'?'/yr':billingSuffix(tier.billing);
+const billedSuffix=tier=>billingSuffix(tier.billing);
 const median=values=>{if(!values.length)return null;const s=[...values].sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2};
 const nearly=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<0.001;
 const persistCustom=()=>{try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customData))}catch{toast('This browser blocked local saving.')}};
@@ -403,7 +416,8 @@ function renderServiceNav(){
   const q=ui.serviceSearch.toLowerCase();
   const services=D.services.filter(s=>(ui.category==='All'||s.cat===ui.category)&&(!q||s.name.toLowerCase().includes(q)));
   const serviceButton=s=>`<button class="service-tab${s.id===svc.id?' active':''}" type="button" onclick="selectService('${s.id}')"><span class="service-icon">${esc(s.emoji)}</span><span class="service-copy"><b>${esc(s.name)}</b><small>${s.countries.length} ${s.countries.length===1?'market':'markets'} · ${s.tiers.length} ${s.tiers.length===1?'plan':'plans'}</small></span></button>`;
-  const groups=CAT_ORDER.map(cat=>({cat,services:services.filter(s=>s.cat===cat)})).filter(group=>group.services.length);
+  const knownCats=new Set(CAT_ORDER);
+  const groups=[...CAT_ORDER.map(cat=>({cat,services:services.filter(s=>s.cat===cat)})),{cat:'Other',services:services.filter(s=>!knownCats.has(s.cat))}].filter(group=>group.services.length);
   $('serviceList').innerHTML=groups.length?groups.map(group=>`<section class="service-group" aria-label="${esc(group.cat)} services"><div class="service-group-head"><span>${CAT_EMOJI[group.cat]||'◫'} ${esc(group.cat)}</span><span>${group.services.length}</span></div>${group.services.map(serviceButton).join('')}</section>`).join(''):`<div class="empty-state"><p>No services found.</p></div>`;
 }
 function huluSourcesHTML(){

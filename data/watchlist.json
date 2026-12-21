@@ -63,7 +63,7 @@
       "name": "Adobe Acrobat Premium",
       "category": "Productivity",
       "emoji": "📄",
-      "sourceUrl": "https://www.adobe.com/acrobat/pricing.html"
+      "sourceUrl": "https://www.adobe.com/acrobat/pricing/business.html"
     },
     {
       "id": "slack",
@@ -126,7 +126,7 @@
       "name": "The Washington Post",
       "category": "Other",
       "emoji": "📰",
-      "sourceUrl": "https://www.washingtonpost.com/subscribe/"
+      "sourceUrl": "https://subscribe.washingtonpost.com/"
     },
     {
       "id": "nytimes",
@@ -175,14 +175,14 @@
       "name": "Lincoln Journal Star",
       "category": "Other",
       "emoji": "📰",
-      "sourceUrl": "https://journalstar.com"
+      "sourceUrl": "https://journalstar.com/subscribe/"
     },
     {
       "id": "omahaworldherald",
       "name": "Omaha World-Herald",
       "category": "Other",
       "emoji": "📰",
-      "sourceUrl": "https://omaha.com"
+      "sourceUrl": "https://omaha.com/subscribe/"
     },
     {
       "id": "applenews",
@@ -294,7 +294,7 @@
       "name": "United Wi-Fi",
       "category": "Other",
       "emoji": "✈️",
-      "sourceUrl": "https://www.united.com"
+      "sourceUrl": "https://www.united.com/en/us/fly/travel/inflight/wifi.html"
     },
     {
       "id": "clearplus",
@@ -315,7 +315,7 @@
       "name": "point.me",
       "category": "Other",
       "emoji": "✈️",
-      "sourceUrl": "https://www.point.me"
+      "sourceUrl": "https://www.point.me/pricing"
     },
     {
       "id": "maxmypoint",
@@ -336,7 +336,7 @@
       "name": "Getflix",
       "category": "Other",
       "emoji": "🔒",
-      "sourceUrl": "https://www.getflix.com.au"
+      "sourceUrl": "https://www.getflix.com.au/pricing"
     },
     {
       "id": "pia",
@@ -512,7 +512,7 @@
       "name": "Tesla",
       "category": "Other",
       "emoji": "🚗",
-      "sourceUrl": "https://www.tesla.com"
+      "sourceUrl": "https://www.tesla.com/support/connectivity"
     },
     {
       "id": "upskillist",
@@ -592,7 +592,7 @@
       "name": "AccuWeather",
       "category": "Other",
       "emoji": "🌦️",
-      "sourceUrl": "https://www.accuweather.com"
+      "sourceUrl": "https://www.accuweather.com/en/premium"
     },
     {
       "id": "pdfeditor",

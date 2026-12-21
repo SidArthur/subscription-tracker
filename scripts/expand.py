@@ -34,9 +34,11 @@ def acceptable_plan_name(name: str) -> bool:
     lowered = re.sub(r"\s+", " ", name).strip().lower()
     if lowered in PLAN_STOPWORDS or "?" in name:
         return False
-    if lowered.startswith(("what ", "more ", "your ", "see ")):
+    if lowered.startswith(("what ", "more ", "your ", "see ", "turn ", "you've ", "youve ")):
         return False
-    if any(token in lowered for token in ("offer terms", "deserves", "prefer", "esperar")):
+    if any(token in lowered for token in ("offer terms", "deserves", "prefer", "esperar", "into progress", "got plans")):
+        return False
+    if len(lowered.split()) > 4:
         return False
     return 3 <= len(name) <= 40
 
@@ -162,12 +164,60 @@ def extract_plan_prices(page: dict, parse_spotify, extract_json_ld_offers, nearb
         if not acceptable_plan_name(name):
             continue
         window = re.sub(r"<[^>]+>", " ", match.group(2))
-        if re.search(r"\b(for the first|billed at|then autorenews|save \d+%)\b", window, re.I):
+        if re.search(r"\b(for the first|for \d+ months|billed at|then autorenews|save \d+%|\$1/month)\b", window, re.I):
             continue
         amount = money_amount(window)
-        if amount:
+        if amount and amount > 1:
             remember(slug_tier(name), name, amount)
+    for plan in visible_plan_prices(page.get("text") or ""):
+        remember(plan["tierId"], plan["tierName"], plan["amount"], plan["billing"])
     return found[:8]
+
+
+def visible_plan_prices(text: str) -> list[dict]:
+    """Read plan prices written in the visible page text, keeping the published billing period."""
+    plans = []
+    seen = set()
+    patterns = [
+        (r"\b(All Access Family|All Access|Premium|Family|Student|Basic|Grow|Advanced|Plus|Pro|Business\+|Individual|Personal|Standard|Membership)\b.{0,160}?([$€£])\s*([0-9]+(?:[.,][0-9]{2})?)\s*(?:/\s*mo|/\s*month|per month|/\s*Monat|every four weeks|every 4 weeks|/week|per week|/year|per year)", "named"),
+        (r"then\s+([$€£])\s*([0-9]+(?:[.,][0-9]{2})?)\s+thereafter", "thereafter"),
+    ]
+    for match in re.finditer(patterns[0][0], text, re.I):
+        name = re.sub(r"\s+", " ", match.group(1)).strip()
+        if not acceptable_plan_name(name):
+            continue
+        window = match.group(0)
+        if re.search(r"first (?:six|6) months|for 3 months|\$1\s*/\s*week|\$1/month", window, re.I) and "then" not in window.lower():
+            continue
+        amount = float(match.group(3).replace(",", "."))
+        billing = "monthly"
+        lowered = window.lower()
+        if "every four weeks" in lowered or "every 4 weeks" in lowered:
+            billing = "every 4 weeks"
+        elif "/week" in lowered or "per week" in lowered:
+            billing = "weekly"
+        elif "/year" in lowered or "per year" in lowered:
+            billing = "annual"
+        key = (name.lower(), billing)
+        if key in seen or amount <= 0:
+            continue
+        seen.add(key)
+        plans.append(clean_plan({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": billing}))
+    if re.search(r"every four weeks|every 4 weeks", text, re.I):
+        ongoing = re.findall(r"then\s+\$\s*([0-9]+(?:\.[0-9]{2})?)\s+thereafter", text, re.I)
+        names = []
+        if re.search(r"All Access Family", text, re.I):
+            names.append("All Access Family")
+        if re.search(r"\bAll Access\b", text, re.I):
+            names.append("All Access")
+        for name, raw in zip(reversed(names), ongoing):
+            amount = float(raw)
+            key = (name.lower(), "every 4 weeks")
+            if key in seen:
+                continue
+            seen.add(key)
+            plans.append({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": "every 4 weeks"})
+    return plans
 
 
 def blank_price(country: dict, plan: dict, source_url: str, today: str, service_id: str) -> dict:
@@ -605,6 +655,14 @@ def apply_data_fixes(catalog: dict) -> list[str]:
 QUEUE_PATH = ROOT / "data" / "coverage-queue.json"
 PAIR_BATCH = 2000
 MAX_COUNTRY_FETCHES = 700
+RENDER_BUDGET = 80
+APPLE_AVAILABILITY_URL = "https://support.apple.com/en-us/118205"
+APPLE_SERVICE_LABELS = {
+    "applemusic": "Apple Music",
+    "appletv": "Apple TV subscription",
+    "applearcade": "Apple Arcade",
+    "appleone": "Apple One",
+}
 APPLE_SERVICES = {
     "applemusic": "apple-music",
     "appletv": "apple-tv",
@@ -660,7 +718,12 @@ def country_page_urls(service_id: str, country: dict) -> list[str]:
     if service_id == "deezer":
         return [f"https://www.deezer.com/{country['iso2'].lower()}/offers"]
     if service_id == "ms365":
-        locale = apple_locale(country)
+        if country["iso2"] == "US":
+            locale = "en-us"
+        elif country["iso2"] == "GB":
+            locale = "en-gb"
+        else:
+            locale = f"{apple_locale(country)}-{country['iso2'].lower()}"
         return [f"https://www.microsoft.com/{locale}/microsoft-365/buy/compare-all-microsoft-365-products"]
     if service_id == "amazon":
         tld = AMAZON_TLDS.get(country["iso2"])
@@ -724,31 +787,68 @@ def explicit_unavailable(text: str, country: dict) -> bool:
     return False
 
 
+PLAN_WORDS = {
+    "individual": ("individual", "einzelperson", "individuel", "personnel"),
+    "family": ("family", "familie", "famille", "familia"),
+    "student": ("student", "studentenrabatt", "étudiant", "estudiante"),
+    "premium": ("premium",),
+    "duo": ("duo",),
+    "basic": ("basic",),
+    "single": ("single",),
+    "standard": ("standard",),
+}
+
+
 def country_page_plans(page: dict) -> list[dict]:
     """Read plan prices that a country-specific official page publishes with a billing period."""
     text = page.get("text") or ""
     plans = []
     seen = set()
-    pattern = re.compile(
-        r"\b(Premium|Family|Student|Duo|Individual|Personal|Standard|Plus|Basic|Pro)\b.{0,80}?([$€£])\s*([0-9]+(?:[.,][0-9]{2})?)\s*/\s*(?:month|Monat|mois|mes)",
-        re.I,
-    )
-    for match in pattern.finditer(text):
-        name = match.group(1).title()
-        raw = match.group(3).replace(",", ".")
-        try:
-            amount = float(raw)
-        except ValueError:
-            continue
-        key = (name, amount)
-        if key in seen or amount <= 0:
-            continue
-        seen.add(key)
-        plans.append(clean_plan({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": "monthly"}))
+    price = r"([0-9]+(?:[.,][0-9]{2})?)\s*(?:€|\$|£)|(?:€|\$|£)\s*([0-9]+(?:[.,][0-9]{2})?)"
+    for tier_id, words in PLAN_WORDS.items():
+        for word in words:
+            windows = [match.group(1) for match in re.finditer(rf"(?<![\w-]){re.escape(word)}(?![\w-])(.{{0,220}})", text, re.I)]
+            windows.sort(key=lambda window: 0 if re.search(r"danach|dann|then|after", window, re.I) else 1)
+            for window in windows:
+                if re.search(r"erster monat|first month|for 3 months", window, re.I) and not re.search(r"danach|dann|then|after", window, re.I):
+                    # Keep the regular price when the page shows it before the introductory price.
+                    amounts = re.findall(price, window)
+                    if len(amounts) < 2:
+                        continue
+                regular = re.search(rf"(?:danach|dann|zatim|then|after)\s*(?:zahlst du\s*)?(?:{price})", window, re.I)
+                found = regular or re.search(price, window)
+                if not found:
+                    continue
+                tail = window[found.end():found.end() + 40]
+                if re.search(r"jährlich|annual|per year|/jahr|godišnje|godisnje|annuel", tail, re.I):
+                    continue
+                raw = next(group for group in found.groups() if group and re.match(r"[0-9]", group))
+                amount = float(raw.replace(",", "."))
+                if amount <= 1 or tier_id in seen:
+                    continue
+                if not re.search(r"/\s*(?:month|Monat|mois|mes|mo)|per month|pro Monat|im Monat|mesečno|mesecno", window, re.I) and not regular:
+                    continue
+                seen.add(tier_id)
+                label = "Individual" if tier_id == "individual" else tier_id.title()
+                plans.append(clean_plan({"tierId": tier_id, "tierName": label, "amount": amount, "billing": "monthly"}))
+                break
+            if tier_id in seen:
+                break
     return plans[:6]
 
 
-def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, log) -> dict:
+def apple_availability(load_page_fast) -> dict[str, set[str]]:
+    page = load_page_fast(APPLE_AVAILABILITY_URL)
+    sections = {}
+    html = page.get("html") or ""
+    for match in re.finditer(r"<h3[^>]*>\s*([^<]+?)\s*</h3>(.*?)(?=<h3|</article>|$)", html, re.I | re.S):
+        name = re.sub(r"\s+", " ", match.group(1)).strip()
+        body = re.sub(r"<[^>]+>", " ", match.group(2))
+        sections[name] = {label for label in APPLE_SERVICE_LABELS.values() if re.search(rf"\b{re.escape(label)}\b", body)}
+    return sections
+
+
+def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, log, render_page=None) -> dict:
     """Check a rotating batch of unchecked service-country pairs from official pages."""
     registry = {country["name"]: country for country in country_registry()["countries"]}
     pairs = unchecked_pairs(catalog)
@@ -757,11 +857,20 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         summary = {"pairsConsidered": 0, "pairsResolved": 0, "priced": 0, "unavailable": 0, "stillUnchecked": 0, "runsRemainingEstimate": 0}
         QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n")
         return summary
-    # Prefer official country pages, which can publish a local price or show that the market is not offered.
-    pairs = sorted(pairs, key=lambda pair: 0 if country_page_urls(pair[0], registry[pair[1]]) else 1)
-    start = int(queue.get("cursor") or 0) % len(pairs)
-    batch = [pairs[(start + index) % len(pairs)] for index in range(min(PAIR_BATCH, len(pairs)))]
-    queue["cursor"] = (start + len(batch)) % max(len(pairs), 1)
+    # Country pages are checked before generic pages, and a previous cursor does not skip them.
+    specific_pairs = [pair for pair in pairs if country_page_urls(pair[0], registry[pair[1]])]
+    other_pairs = [pair for pair in pairs if pair not in specific_pairs]
+    if specific_pairs:
+        batch = specific_pairs[:PAIR_BATCH]
+        if len(batch) < PAIR_BATCH and other_pairs:
+            start = int(queue.get("cursor") or 0) % len(other_pairs)
+            need = PAIR_BATCH - len(batch)
+            batch.extend(other_pairs[(start + index) % len(other_pairs)] for index in range(min(need, len(other_pairs))))
+            queue["cursor"] = (start + need) % len(other_pairs)
+    else:
+        start = int(queue.get("cursor") or 0) % len(other_pairs)
+        batch = [other_pairs[(start + index) % len(other_pairs)] for index in range(min(PAIR_BATCH, len(other_pairs)))]
+        queue["cursor"] = (start + len(batch)) % max(len(other_pairs), 1)
     audits = {audit["id"]: audit for audit in catalog.get("audits") or []}
     url_for = {}
     for service_id, country_name in batch:
@@ -786,6 +895,20 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             done += 1
             if done % 40 == 0 or done == len(unique_urls):
                 log(f"  country pages {done}/{len(unique_urls)}")
+    renders = 0
+    if render_page:
+        for url, page in list(pages.items()):
+            if renders >= RENDER_BUDGET:
+                break
+            if not any(specific and item_url == url for item_url, specific in url_for.values()):
+                continue
+            if country_page_plans(page) or page.get("spotify"):
+                continue
+            rendered = render_page(url)
+            if rendered and rendered.get("ok"):
+                pages[url] = rendered
+                renders += 1
+    apple_sections = apple_availability(load_page_fast)
     priced = unavailable = still = 0
     for service_id, country_name in batch:
         audit = audits.get(service_id)
@@ -802,6 +925,12 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             continue
         if specific and explicit_unavailable(text, country):
             availability[country_name] = {"status": "unavailable", "checkedAt": today, "sourceUrl": page.get("final_url") or url, "reason": "Official country page is not published for this market."}
+            unavailable += 1
+            continue
+        apple_label = APPLE_SERVICE_LABELS.get(service_id)
+        apple_listed = apple_sections.get(country_name) or apple_sections.get(country.get("aliases", [""])[0] if country.get("aliases") else "")
+        if apple_label and country_name in apple_sections and apple_label not in apple_sections[country_name]:
+            availability[country_name] = {"status": "unavailable", "checkedAt": today, "sourceUrl": APPLE_AVAILABILITY_URL, "reason": "Official Apple availability list does not offer this service in this country."}
             unavailable += 1
             continue
         plans = []
@@ -872,6 +1001,12 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         "stillUnchecked": still,
         "uncheckedRemaining": remaining,
         "runsRemainingEstimate": (remaining + PAIR_BATCH - 1) // PAIR_BATCH,
+        "renderedPages": renders,
+        "servicesWithoutCountrySource": sorted({
+            audit.get("id")
+            for audit in catalog.get("audits") or []
+            if not any(country_page_urls(audit.get("id"), country) for country in registry.values())
+        }),
     }
     QUEUE_PATH.write_text(json.dumps({"cursor": queue["cursor"], "lastBatch": summary}, indent=2) + "\n")
     log(f"Country batch resolved {resolved} pairs ({priced} priced, {unavailable} unavailable). About {summary['runsRemainingEstimate']} daily runs remain.")
@@ -981,7 +1116,7 @@ def pricing_urls(url: str) -> list[str]:
 
 def subscription_plans(page: dict, parsers: dict) -> list[dict]:
     text = page.get("text") or ""
-    if not re.search(r"\b(month|monthly|year|yearly|annual|plan|subscription|membership|/mo)\b", text, re.I):
+    if not re.search(r"\b(month|monthly|year|yearly|annual|plan|subscription|membership|/mo|week|four weeks)\b", text, re.I):
         return []
     plans = [clean_plan(plan) for plan in extract_plan_prices(page, **parsers)]
     kept = []
@@ -992,6 +1127,8 @@ def subscription_plans(page: dict, parsers: dict) -> list[dict]:
         if re.search(r"\b(watch|pump|monitor|camera|trial|footer|hardware)\b", name, re.I):
             continue
         kept.append(plan)
+    ongoing = {plan["tierName"] for plan in kept if plan.get("billing") == "every 4 weeks"}
+    kept = [plan for plan in kept if not (plan["tierName"] in ongoing and plan.get("billing") == "weekly")]
     if re.search(r"then autorenews|save \d+%", text, re.I):
         kept = [plan for plan in kept if plan.get("billing") == "annual"]
     return kept[:6]
@@ -1016,7 +1153,7 @@ def apply_watchlist(catalog: dict, load_page, parsers: dict, today: str, log) ->
         page = {}
         chosen = item["sourceUrl"]
         if not raw.get("statusNote"):
-            for url in pricing_urls(item["sourceUrl"])[:2]:
+            for url in pricing_urls(item["sourceUrl"])[:3]:
                 page = load_page(url)
                 if page.get("ok") and not page.get("redirected_off_brand"):
                     plans = subscription_plans(page, parsers)

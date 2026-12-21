@@ -518,6 +518,7 @@ def main() -> None:
         discover_tiers,
         apply_watchlist,
         expand_countries,
+        ensure_service,
         mark_existing_availability,
         seek_candidates,
     )
@@ -626,8 +627,16 @@ def main() -> None:
     watchlist_summary = apply_watchlist(catalog, load_page, parsers, TODAY, log)
     discovery_summary = discover_services(catalog, load_page, parsers, TODAY, log)
     tier_summary = discover_tiers(catalog, pages, parsers, TODAY, log)
-    country_summary = expand_countries(catalog, load_page_fast, parsers, TODAY, log)
+    country_summary = expand_countries(catalog, load_page_fast, parsers, TODAY, log, render_page=load_page)
     apply_data_fixes(catalog)
+    for audit in catalog.get("audits") or []:
+        ensure_service(catalog, {
+            "id": audit.get("id"),
+            "name": audit.get("name"),
+            "category": audit.get("category") or "Other",
+            "emoji": audit.get("emoji") or "◫",
+            "sourceUrl": ((audit.get("sources") or [{}])[0].get("url") or "https://example.invalid"),
+        })
     mark_existing_availability(catalog, TODAY)
     coverage = coverage_report(catalog)
     (ROOT / "data" / "coverage.json").write_text(json.dumps(coverage, indent=2, ensure_ascii=False) + "\n")

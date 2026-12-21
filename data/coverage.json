@@ -5,10 +5,10 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 197,
   "serviceCountryPairs": {
-    "priced": 692,
-    "unavailable": 27,
-    "unchecked": 39469,
-    "total": 40188
+    "priced": 722,
+    "unavailable": 168,
+    "unchecked": 39706,
+    "total": 40596
   },
   "services": [
     {
@@ -210,9 +210,9 @@
     {
       "id": "appletv",
       "name": "Apple TV",
-      "pricedCountries": 9,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 195
+      "pricedCountries": 13,
+      "unavailableCountries": 58,
+      "uncheckedCountries": 133
     },
     {
       "id": "hulu",
@@ -315,9 +315,9 @@
     {
       "id": "spotify",
       "name": "Spotify",
-      "pricedCountries": 175,
+      "pricedCountries": 176,
       "unavailableCountries": 27,
-      "uncheckedCountries": 2
+      "uncheckedCountries": 1
     },
     {
       "id": "tidal",
@@ -329,9 +329,9 @@
     {
       "id": "applemusic",
       "name": "Apple Music",
-      "pricedCountries": 11,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 193
+      "pricedCountries": 16,
+      "unavailableCountries": 20,
+      "uncheckedCountries": 168
     },
     {
       "id": "amazonmusic",
@@ -343,9 +343,9 @@
     {
       "id": "deezer",
       "name": "Deezer",
-      "pricedCountries": 1,
+      "pricedCountries": 17,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 187
     },
     {
       "id": "audible",
@@ -406,16 +406,16 @@
     {
       "id": "applearcade",
       "name": "Apple Arcade",
-      "pricedCountries": 1,
+      "pricedCountries": 4,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 200
     },
     {
       "id": "appleone",
       "name": "Apple One",
       "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "unavailableCountries": 63,
+      "uncheckedCountries": 140
     },
     {
       "id": "luna",
@@ -826,9 +826,9 @@
     {
       "id": "nytimes",
       "name": "The New York Times",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "wsj",
@@ -1008,9 +1008,9 @@
     {
       "id": "flighty",
       "name": "Flighty Pro",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "getflix",
@@ -1162,9 +1162,9 @@
     {
       "id": "discordnitro",
       "name": "Discord Nitro",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "linkedinpremium",
@@ -1330,9 +1330,9 @@
     {
       "id": "metaverified",
       "name": "Meta Verified",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "squarespace",
@@ -1351,34 +1351,48 @@
     {
       "id": "motleyfool",
       "name": "The Motley Fool",
-      "pricedCountries": 1,
+      "pricedCountries": 0,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 204
     },
     {
       "id": "eufy",
       "name": "eufy Security",
-      "pricedCountries": 1,
+      "pricedCountries": 0,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 204
     },
     {
       "id": "hospitable",
       "name": "Hospitable",
-      "pricedCountries": 1,
+      "pricedCountries": 0,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 204
     },
     {
       "id": "topgolf",
       "name": "Topgolf",
+      "pricedCountries": 0,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 204
+    },
+    {
+      "id": "withings",
+      "name": "Withings",
+      "pricedCountries": 0,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 204
+    },
+    {
+      "id": "courseraplus",
+      "name": "Coursera Plus",
       "pricedCountries": 1,
       "unavailableCountries": 0,
       "uncheckedCountries": 203
     },
     {
-      "id": "withings",
-      "name": "Withings",
+      "id": "peloton",
+      "name": "Peloton",
       "pricedCountries": 1,
       "unavailableCountries": 0,
       "uncheckedCountries": 203
