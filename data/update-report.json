@@ -1,77 +1,16 @@
 {
   "checkedAt": "2026-12-21",
-  "pagesFetched": 503,
-  "pagesFailed": 25,
+  "pagesFetched": 955,
+  "pagesFailed": 30,
   "pricesChanged": 0,
-  "pricesReconfirmed": 859,
-  "pricesUnconfirmed": 1916,
-  "pricesSkipped": 15,
-  "pricesRechecked": 2790,
+  "pricesReconfirmed": 1792,
+  "pricesUnconfirmed": 2565,
+  "pricesSkipped": 33,
+  "pricesRechecked": 4390,
   "changes": [],
   "discovery": {
-    "candidatesChecked": 19,
-    "servicesAdded": [
-      {
-        "id": "courseraplus",
-        "name": "Coursera Plus",
-        "sourceUrl": "https://www.coursera.org/courseraplus",
-        "plans": [
-          {
-            "name": "Plus",
-            "amount": 199.0,
-            "currency": "USD",
-            "billing": "annual"
-          }
-        ],
-        "checkedAt": "2026-12-21"
-      },
-      {
-        "id": "peloton",
-        "name": "Peloton",
-        "sourceUrl": "https://www.onepeloton.com/membership",
-        "plans": [
-          {
-            "name": "Membership",
-            "amount": 49.99,
-            "currency": "USD",
-            "billing": "monthly"
-          }
-        ],
-        "checkedAt": "2026-12-21"
-      },
-      {
-        "id": "shopify",
-        "name": "Shopify",
-        "sourceUrl": "https://www.shopify.com/pricing",
-        "plans": [
-          {
-            "name": "Basic",
-            "amount": 29.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Grow",
-            "amount": 79.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Advanced",
-            "amount": 299.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Pro",
-            "amount": 89.0,
-            "currency": "USD",
-            "billing": "monthly"
-          }
-        ],
-        "checkedAt": "2026-12-21"
-      }
-    ],
+    "candidatesChecked": 16,
+    "servicesAdded": [],
     "servicesSkipped": [
       {
         "id": "duolingo",
@@ -146,32 +85,11 @@
   "tiers": {
     "tiersAdded": [
       {
-        "service": "mistral",
-        "country": "United States",
-        "tier": "basic",
-        "amount": 14.99,
-        "sourceUrl": "https://mistral.ai/pricing/"
-      },
-      {
-        "service": "bitwarden",
-        "country": "United States",
-        "tier": "personal",
-        "amount": 1.65,
-        "sourceUrl": "https://bitwarden.com/pricing/"
-      },
-      {
-        "service": "bitwarden",
-        "country": "United States",
-        "tier": "basic",
-        "amount": 4.0,
-        "sourceUrl": "https://bitwarden.com/pricing/"
-      },
-      {
-        "service": "bitwarden",
-        "country": "United States",
-        "tier": "advanced",
-        "amount": 6.0,
-        "sourceUrl": "https://bitwarden.com/pricing/"
+        "service": "goog1",
+        "country": "Barbados",
+        "tier": "startingat799mo",
+        "amount": 7.99,
+        "sourceUrl": "https://one.google.com/intl/en_bb/about/"
       },
       {
         "service": "setapp",
@@ -216,112 +134,35 @@
         "sourceUrl": "https://setapp.com/pricing"
       },
       {
-        "service": "unusualwhales",
+        "service": "monarch",
         "country": "United States",
-        "tier": "bundlepro",
-        "amount": 399.0,
-        "sourceUrl": "https://unusualwhales.com/pricing"
+        "tier": "annualplusplanannual",
+        "amount": 199.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
       },
       {
-        "service": "unusualwhales",
+        "service": "monarch",
         "country": "United States",
-        "tier": "bundlebasic",
-        "amount": 199.0,
-        "sourceUrl": "https://unusualwhales.com/pricing"
+        "tier": "monthlycoreplan",
+        "amount": 14.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
       },
       {
-        "service": "unusualwhales",
+        "service": "monarch",
         "country": "United States",
-        "tier": "apiadvanced",
-        "amount": 375.0,
-        "sourceUrl": "https://unusualwhales.com/pricing"
-      },
-      {
-        "service": "unusualwhales",
-        "country": "United States",
-        "tier": "apibasic",
-        "amount": 150.0,
-        "sourceUrl": "https://unusualwhales.com/pricing"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "1monthpro",
-        "amount": 900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "1monthprosubscription",
-        "amount": 900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "1yearproannual",
-        "amount": 6900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "1yearprosubscriptionannual",
-        "amount": 6900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "2yearproannual",
-        "amount": 8900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "windscribe",
-        "country": "United States",
-        "tier": "2yearprosubscriptionannual",
-        "amount": 8900.0,
-        "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "squarespace",
-        "country": "United States",
-        "tier": "advancedannuallyannual",
-        "amount": 1188.0,
-        "sourceUrl": "https://www.squarespace.com/pricing"
-      },
-      {
-        "service": "squarespace",
-        "country": "United States",
-        "tier": "plusannuallyannual",
-        "amount": 588.0,
-        "sourceUrl": "https://www.squarespace.com/pricing"
-      },
-      {
-        "service": "squarespace",
-        "country": "United States",
-        "tier": "coreannuallyannual",
-        "amount": 348.0,
-        "sourceUrl": "https://www.squarespace.com/pricing"
-      },
-      {
-        "service": "squarespace",
-        "country": "United States",
-        "tier": "basicannuallyannual",
-        "amount": 228.0,
-        "sourceUrl": "https://www.squarespace.com/pricing"
+        "tier": "annualcoreplanannual",
+        "amount": 99.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
       }
     ]
   },
   "countryExpansion": {
     "pairsConsidered": 2000,
-    "pairsResolved": 104,
-    "priced": 29,
-    "unavailable": 75,
-    "stillUnchecked": 1896,
-    "uncheckedRemaining": 39774,
+    "pairsResolved": 43,
+    "priced": 10,
+    "unavailable": 33,
+    "stillUnchecked": 1957,
+    "uncheckedRemaining": 38899,
     "runsRemainingEstimate": 20,
     "renderedPages": 80,
     "servicesWithoutCountrySource": [
@@ -516,479 +357,761 @@
       "youtubetv",
       "yt",
       "zoom"
-    ]
+    ],
+    "officialSources": {
+      "checkedAt": "2026-12-21",
+      "sourcesWorked": [
+        "HBO Max official availability list",
+        "Google One official availability list",
+        "HBO Max official country pages",
+        "Apple official apple-music country pages",
+        "Apple official apple-one country pages",
+        "Amazon Prime official marketplace pages",
+        "Google One official country pages"
+      ],
+      "maxAvailabilityListed": 121,
+      "maxUnavailable": 0,
+      "googleOneAvailabilityListed": 153,
+      "googleOneUnavailable": 0,
+      "pricedBySource": {
+        "disneyCountryPages": 0,
+        "maxCountryPages": 6,
+        "microsoftCountryPages": 0,
+        "applemusicCountryPages": 2,
+        "appletvCountryPages": 0,
+        "applearcadeCountryPages": 0,
+        "appleoneCountryPages": 3,
+        "amazonCountryPages": 1,
+        "googleOneCountryPages": 10
+      },
+      "googleOneRendered": 62,
+      "googlePlay": {
+        "listingsChecked": 25,
+        "pricesRecorded": 0,
+        "listingsWithoutClearSubscriptionPrice": 25
+      }
+    },
+    "unavailableReverted": 33
   },
   "watchlist": {
     "priced": [
       {
-        "name": "MLS Season Pass"
+        "id": "mlsseasonpass",
+        "name": "MLS Season Pass",
+        "plans": [
+          "MLS Season Pass"
+        ],
+        "sourceUrl": "https://tv.apple.com/channel/mls"
       },
       {
-        "name": "Curiosity Stream"
+        "id": "curiositystream",
+        "name": "Curiosity Stream",
+        "plans": [
+          "Standard",
+          "Smart Bundle"
+        ],
+        "sourceUrl": "https://curiositystream.com/subscribe"
       },
       {
-        "name": "TuneIn Premium"
+        "id": "tunein",
+        "name": "TuneIn Premium",
+        "plans": [
+          "Premium",
+          "Premium"
+        ],
+        "sourceUrl": "https://tunein.com"
       },
       {
-        "name": "Google Workspace"
+        "id": "googleworkspace",
+        "name": "Google Workspace",
+        "plans": [
+          "Starter",
+          "Standard",
+          "Plus"
+        ],
+        "sourceUrl": "https://workspace.google.com/pricing"
       },
       {
-        "name": "LastPass Premium"
+        "id": "lastpass",
+        "name": "LastPass Premium",
+        "plans": [
+          "Premium",
+          "Families",
+          "Plus"
+        ],
+        "sourceUrl": "https://www.lastpass.com/pricing"
       },
       {
-        "name": "Slack"
+        "id": "slack",
+        "name": "Slack",
+        "plans": [
+          "Pro",
+          "Business+"
+        ],
+        "sourceUrl": "https://slack.com/pricing"
       },
       {
-        "name": "IFTTT Pro"
+        "id": "ifttt",
+        "name": "IFTTT Pro",
+        "plans": [
+          "Starter",
+          "Pro",
+          "Pro+"
+        ],
+        "sourceUrl": "https://ifttt.com/plans"
       },
       {
-        "name": "Wispr Flow Pro"
+        "id": "wisprflow",
+        "name": "Wispr Flow Pro",
+        "plans": [
+          "Pro"
+        ],
+        "sourceUrl": "https://wisprflow.ai"
       },
       {
-        "name": "OpenBubbles"
+        "id": "openbubbles",
+        "name": "OpenBubbles",
+        "plans": [
+          "Hosted"
+        ],
+        "sourceUrl": "https://openbubbles.app"
       },
       {
-        "name": "Setapp"
+        "id": "setapp",
+        "name": "Setapp",
+        "plans": [
+          "Mac",
+          "Mac + iOS",
+          "Power User"
+        ],
+        "sourceUrl": "https://setapp.com/pricing"
       },
       {
-        "name": "Kindle Unlimited"
+        "id": "kindleunlimited",
+        "name": "Kindle Unlimited",
+        "plans": [
+          "Kindle+"
+        ],
+        "sourceUrl": "https://www.amazon.com/kindleunlimited"
       },
       {
-        "name": "Medium"
+        "id": "medium",
+        "name": "Medium",
+        "plans": [
+          "Medium Membership"
+        ],
+        "sourceUrl": "https://medium.com"
       },
       {
-        "name": "The New York Times"
+        "id": "nytimes",
+        "name": "The New York Times",
+        "plans": [
+          "All Access",
+          "All Access Family"
+        ],
+        "sourceUrl": "https://www.nytimes.com/subscription"
       },
       {
-        "name": "The Wall Street Journal"
+        "id": "wsj",
+        "name": "The Wall Street Journal",
+        "plans": [
+          "The Wall Street Journal",
+          "WSJ+"
+        ],
+        "sourceUrl": "https://www.wsj.com/subscribe"
       },
       {
-        "name": "MarketWatch"
+        "id": "marketwatch",
+        "name": "MarketWatch",
+        "plans": [
+          "MarketWatch"
+        ],
+        "sourceUrl": "https://www.marketwatch.com"
       },
       {
-        "name": "Apple News+"
+        "id": "applenews",
+        "name": "Apple News+",
+        "plans": [
+          "Apple News+"
+        ],
+        "sourceUrl": "https://www.apple.com/apple-news/"
       },
       {
-        "name": "Unusual Whales"
+        "id": "unusualwhales",
+        "name": "Unusual Whales",
+        "plans": [
+          "Bundle Pro",
+          "Bundle Basic",
+          "API Advanced",
+          "API Basic",
+          "Bundle Pro",
+          "Bundle Basic",
+          "API Advanced",
+          "API Basic"
+        ],
+        "sourceUrl": "https://unusualwhales.com"
       },
       {
-        "name": "RTINGS"
+        "id": "rtings",
+        "name": "RTINGS",
+        "plans": [
+          "Membership"
+        ],
+        "sourceUrl": "https://www.rtings.com"
       },
       {
-        "name": "CLEAR+"
+        "id": "clearplus",
+        "name": "CLEAR+",
+        "plans": [
+          "CLEAR+"
+        ],
+        "sourceUrl": "https://www.clearme.com"
       },
       {
-        "name": "Flighty Pro"
+        "id": "seatsaero",
+        "name": "Seats.aero",
+        "plans": [
+          "PRO"
+        ],
+        "sourceUrl": "https://seats.aero"
       },
       {
-        "name": "Private Internet Access"
+        "id": "flighty",
+        "name": "Flighty Pro",
+        "plans": [
+          "Pro"
+        ],
+        "sourceUrl": "https://flighty.com"
       },
       {
-        "name": "NordVPN"
+        "id": "pia",
+        "name": "Private Internet Access",
+        "plans": [
+          "VPN",
+          "VPN"
+        ],
+        "sourceUrl": "https://www.privateinternetaccess.com/pages/buy-vpn"
       },
       {
-        "name": "PureVPN"
+        "id": "nordvpn",
+        "name": "NordVPN",
+        "plans": [
+          "Basic",
+          "Complete",
+          "Prime"
+        ],
+        "sourceUrl": "https://nordvpn.com/pricing/"
       },
       {
-        "name": "Windscribe"
+        "id": "purevpn",
+        "name": "PureVPN",
+        "plans": [
+          "Standard",
+          "Plus",
+          "Max"
+        ],
+        "sourceUrl": "https://www.purevpn.com/order"
       },
       {
-        "name": "Identity Guard"
+        "id": "windscribe",
+        "name": "Windscribe",
+        "plans": [
+          "Pro",
+          "Pro"
+        ],
+        "sourceUrl": "https://windscribe.com/upgrade"
       },
       {
-        "name": "Oura"
+        "id": "identityguard",
+        "name": "Identity Guard",
+        "plans": [
+          "Basic Identity Protection",
+          "Standard Identity and Credit Protection",
+          "Ultra Premium Identity and Credit Protection"
+        ],
+        "sourceUrl": "https://www.identityguard.com"
       },
       {
-        "name": "WHOOP"
+        "id": "myq",
+        "name": "myQ",
+        "plans": [
+          "Basic",
+          "Essential",
+          "Essential annual",
+          "Ultra",
+          "Ultra annual"
+        ],
+        "sourceUrl": "https://www.myq.com"
       },
       {
-        "name": "Mito Health"
+        "id": "oura",
+        "name": "Oura",
+        "plans": [
+          "Membership",
+          "Membership"
+        ],
+        "sourceUrl": "https://ouraring.com/membership"
       },
       {
-        "name": "ClassPass"
+        "id": "whoop",
+        "name": "WHOOP",
+        "plans": [
+          "WHOOP One",
+          "WHOOP Peak",
+          "WHOOP Life"
+        ],
+        "sourceUrl": "https://www.whoop.com/membership/"
       },
       {
-        "name": "Brickseek"
+        "id": "mitohealth",
+        "name": "Mito Health",
+        "plans": [
+          "Membership",
+          "Membership"
+        ],
+        "sourceUrl": "https://mitohealth.com/membership"
       },
       {
-        "name": "Monarch Money"
+        "id": "classpass",
+        "name": "ClassPass",
+        "plans": [
+          "8 credits",
+          "28 credits",
+          "48 credits",
+          "80 credits",
+          "100 credits",
+          "150 credits"
+        ],
+        "sourceUrl": "https://classpass.com/pricing"
       },
       {
-        "name": "Reddit Premium"
+        "id": "brickseek",
+        "name": "Brickseek",
+        "plans": [
+          "Premium Membership",
+          "Extreme Membership"
+        ],
+        "sourceUrl": "https://brickseek.com"
       },
       {
-        "name": "Discord Nitro"
+        "id": "monarch",
+        "name": "Monarch Money",
+        "plans": [
+          "Core",
+          "Core",
+          "Plus"
+        ],
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
       },
       {
-        "name": "Upskillist Premium"
+        "id": "redditpremium",
+        "name": "Reddit Premium",
+        "plans": [
+          "Premium"
+        ],
+        "sourceUrl": "https://www.reddit.com/premium"
       },
       {
-        "name": "Any.do"
+        "id": "discordnitro",
+        "name": "Discord Nitro",
+        "plans": [
+          "Nitro Basic",
+          "Nitro"
+        ],
+        "sourceUrl": "https://discord.com/nitro"
       },
       {
-        "name": "Tessie"
+        "id": "upskillist",
+        "name": "Upskillist Premium",
+        "plans": [
+          "Premium"
+        ],
+        "sourceUrl": "https://upskillist.com"
       },
       {
-        "name": "Sunbird"
+        "id": "anydo",
+        "name": "Any.do",
+        "plans": [
+          "Premium",
+          "Family"
+        ],
+        "sourceUrl": "https://www.any.do/pricing"
       },
       {
-        "name": "Meta Verified"
+        "id": "tessie",
+        "name": "Tessie",
+        "plans": [
+          "Tessie",
+          "Tessie",
+          "Tessie Pro",
+          "Tessie Pro",
+          "Fleet"
+        ],
+        "sourceUrl": "https://www.tessie.com"
+      },
+      {
+        "id": "sunbird",
+        "name": "Sunbird",
+        "plans": [
+          "Sunbird",
+          "Sunbird"
+        ],
+        "sourceUrl": "https://www.sunbirdapp.com"
+      },
+      {
+        "id": "metaverified",
+        "name": "Meta Verified",
+        "plans": [
+          "Standard",
+          "Plus",
+          "Premium",
+          "Max"
+        ],
+        "sourceUrl": "https://www.meta.com/meta-verified/"
       }
     ],
-    "remaining": [
+    "unpriced": [
       {
         "id": "foxone",
         "name": "FOX One",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official FOX One page was read and did not publish a plan price."
+        "sourceUrl": "https://www.fox.com/fox-one",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "directvstream",
         "name": "DIRECTV Stream",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official DIRECTV Stream page still could not be read in a rendered browser."
+        "sourceUrl": "https://www.directv.com/stream/",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "bigtenplus",
         "name": "B1G+",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official B1G+ page was read and did not publish a plan price."
+        "sourceUrl": "https://www.bigtenplus.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "acrobat",
         "name": "Adobe Acrobat Premium",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Adobe Acrobat pricing page still did not publish a readable amount after rendering."
+        "sourceUrl": "https://www.adobe.com/acrobat/pricing/business.html",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "scribd",
         "name": "Scribd",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Scribd page was read and did not publish a plan price."
+        "sourceUrl": "https://www.scribd.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "washingtonpost",
         "name": "The Washington Post",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Washington Post subscribe page still could not be read in a rendered browser."
+        "sourceUrl": "https://subscribe.washingtonpost.com/",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "bloomberg",
         "name": "Bloomberg",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Bloomberg subscriptions page showed a robot check and did not publish a price."
+        "sourceUrl": "https://www.bloomberg.com/subscriptions",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "sfchronicle",
         "name": "San Francisco Chronicle",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official San Francisco Chronicle page was read and did not publish a plan price."
+        "sourceUrl": "https://www.sfchronicle.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "statesman",
         "name": "Austin American-Statesman",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Austin American-Statesman page was read and did not publish a plan price."
+        "sourceUrl": "https://www.statesman.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "journalstar",
         "name": "Lincoln Journal Star",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Lincoln Journal Star subscribe page was read and did not publish a plan price."
+        "sourceUrl": "https://journalstar.com/subscribe/",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "omahaworldherald",
         "name": "Omaha World-Herald",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Omaha World-Herald subscribe page was read and did not publish a plan price."
+        "sourceUrl": "https://omaha.com/subscribe/",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "ft",
         "name": "Financial Times",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Financial Times products page showed a security check and did not publish a price."
+        "sourceUrl": "https://www.ft.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "groundnews",
         "name": "Ground News",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Ground News subscribe page was read and did not publish a plan price."
+        "sourceUrl": "https://ground.news",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "motleyfool",
         "name": "The Motley Fool",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Motley Fool page was read and showed article and market figures, not a subscription plan price."
+        "sourceUrl": "https://www.fool.com",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "consumerreports",
         "name": "Consumer Reports",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Consumer Reports page was read and did not publish a membership price."
+        "sourceUrl": "https://www.consumerreports.org",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "black41flash",
         "name": "Black 41 Flash Reverse",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official subscribe URL returned a not-found page."
+        "sourceUrl": "https://black41flash.substack.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "patreon",
         "name": "Patreon",
-        "status": "no platform price",
-        "reason": "No platform price. Patreon creator prices vary by creator, and the official page does not publish one platform subscription price."
+        "sourceUrl": "https://www.patreon.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "on3",
         "name": "On3",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official On3 page was read and showed sports figures, not a subscription plan price."
+        "sourceUrl": "https://www.on3.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "247sports",
         "name": "247Sports",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official 247Sports page was read and did not publish a plan price."
+        "sourceUrl": "https://247sports.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "rivals",
         "name": "Rivals",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Rivals page was read and did not publish a plan price."
+        "sourceUrl": "https://www.rivals.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "amazongrocery",
         "name": "Amazon Grocery",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Amazon page was read and did not publish an Amazon Grocery plan price."
+        "sourceUrl": "https://www.amazon.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "targetcircle",
         "name": "Target Circle 360",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Target Circle 360 page could not be read. The Circle 360 URL returned no page."
+        "sourceUrl": "https://www.target.com/circle360",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "lyftpink",
         "name": "Lyft Pink",
-        "status": "unconfirmed",
+        "sourceUrl": "https://www.lyft.com/pink",
         "reason": "Price not yet confirmed. Official page checked publishes Lyft Go, not a Lyft Pink plan price."
       },
       {
         "id": "unitedwifi",
         "name": "United Wi-Fi",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official United Wi-Fi page still could not be read in a rendered browser."
-      },
-      {
-        "id": "seatsaero",
-        "name": "Seats.aero",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official seats.aero page was read and did not publish a plan price."
+        "sourceUrl": "https://www.united.com/en/us/fly/travel/inflight/wifi.html",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "pointme",
         "name": "point.me",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official point.me pricing page still could not be read in a rendered browser."
+        "sourceUrl": "https://www.point.me/pricing",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "maxmypoint",
         "name": "MaxMyPoint",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official MaxMyPoint page was read and did not publish a plan price."
+        "sourceUrl": "https://www.maxmypoint.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "getflix",
         "name": "Getflix",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Getflix pricing page publishes amounts, but neither the page nor the fetched checkout text states the currency."
+        "sourceUrl": "https://www.getflix.com.au/pricing",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "surfshark",
         "name": "Surfshark",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Surfshark page publishes introductory prices and says a renewal price applies, but it does not state the renewal amount."
+        "sourceUrl": "https://surfshark.com/pricing",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "blokada",
         "name": "Blokada",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Blokada page was read and did not publish a plan price."
+        "sourceUrl": "https://blokada.org",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "arlo",
         "name": "Arlo Secure",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Arlo page was read and did not publish a plan price."
+        "sourceUrl": "https://www.arlo.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "canary",
         "name": "Canary",
-        "status": "unconfirmed",
+        "sourceUrl": "https://canary.is",
         "reason": "Price not yet confirmed. Official Canary page shows camera prices, not a clear subscription plan price."
       },
       {
         "id": "eufy",
         "name": "eufy Security",
-        "status": "unconfirmed",
+        "sourceUrl": "https://www.eufy.com",
         "reason": "Price not yet confirmed. Official eufy page shows product prices, not a subscription plan price."
-      },
-      {
-        "id": "myq",
-        "name": "myQ",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official myQ page was read and did not publish a plan price."
       },
       {
         "id": "photobucket",
         "name": "Photobucket",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Photobucket page was read and did not publish a plan price."
+        "sourceUrl": "https://photobucket.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "amazonhalo",
         "name": "Amazon Halo",
-        "status": "discontinued",
-        "reason": "Discontinued. Amazon ended Halo on 31 July 2023 and no longer sells the subscription."
+        "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued",
+        "reason": "Price not yet confirmed. Amazon discontinued Halo on 31 July 2023 and no longer sells the subscription. Official notice: https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued"
       },
       {
         "id": "hospitable",
         "name": "Hospitable",
-        "status": "unconfirmed",
+        "sourceUrl": "https://hospitable.com",
         "reason": "Price not yet confirmed. Official Hospitable page was read and did not publish a clear plan price."
       },
       {
         "id": "rankbreeze",
         "name": "Rankbreeze",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Rankbreeze pricing page showed a robot check and did not publish a price."
+        "sourceUrl": "https://www.rankbreeze.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "linkedinpremium",
         "name": "LinkedIn Premium",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official LinkedIn Premium page requires sign-in and did not publish a price."
+        "sourceUrl": "https://www.linkedin.com/premium/",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "tesla",
         "name": "Tesla",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official Tesla connectivity page refused the request, and the rendered page did not publish a price."
+        "sourceUrl": "https://www.tesla.com/support/connectivity",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "topgolf",
         "name": "Topgolf",
-        "status": "unconfirmed",
+        "sourceUrl": "https://topgolf.com",
         "reason": "Price not yet confirmed. Official Topgolf page was read and did not publish a clear membership price."
       },
       {
         "id": "flighttracker",
         "name": "The Flight Tracker",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official site describes Flight Tracker Premium and does not publish a plan amount."
+        "sourceUrl": "https://www.theflighttracker.app/",
+        "reason": "Price not yet confirmed. Official Impala Studios site is https://www.theflighttracker.app/. The page describes Flight Tracker Premium but does not publish a plan amount."
       },
       {
         "id": "darksky",
         "name": "Dark Sky",
-        "status": "discontinued",
-        "reason": "Discontinued. Apple ended Dark Sky on 1 January 2023."
+        "sourceUrl": "https://www.apple.com/weather/",
+        "reason": "Price not yet confirmed. Apple discontinued Dark Sky on 1 January 2023. The app no longer sells a subscription, and its features moved to Apple Weather. No current Dark Sky pricing page exists."
       },
       {
         "id": "weatherchannel",
         "name": "The Weather Channel",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Weather Channel page was read and did not publish a plan price."
+        "sourceUrl": "https://weather.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "smartlauncher",
         "name": "Smart Launcher",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Smart Launcher page was read and did not publish a plan price."
+        "sourceUrl": "https://www.smartlauncher.net",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "spotangels",
         "name": "SpotAngels Plus",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official SpotAngels page was read and did not publish a plan price."
+        "sourceUrl": "https://www.spotangels.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "citizen",
         "name": "Citizen",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Citizen page was read and did not publish a plan price."
+        "sourceUrl": "https://citizen.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "ddknavigator",
         "name": "DDK Navigator",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official site describes a subscription and does not publish a plan amount."
+        "sourceUrl": "https://ddknav.com/",
+        "reason": "Price not yet confirmed. Official site https://ddknav.com/ describes a subscription and does not publish a plan amount. No separate app-store price was used."
       },
       {
         "id": "accuweather",
         "name": "AccuWeather",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official AccuWeather premium page still could not be read in a rendered browser."
+        "sourceUrl": "https://www.accuweather.com/en/premium",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "pdfeditor",
         "name": "PDF Editor",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official App Store listing did not publish a plan amount."
+        "sourceUrl": "https://apps.apple.com/us/app/pdf-editor-read-scan-sign/id6443583054",
+        "reason": "Price not yet confirmed. Official App Store listing for Rhophi Analytics PDF Editor: Read, Scan & Sign. The listing page did not publish a plan amount that could be recorded."
       },
       {
         "id": "truecaller",
         "name": "Truecaller",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Truecaller page was read and did not publish a plan price."
+        "sourceUrl": "https://www.truecaller.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "snorelab",
         "name": "SnoreLab",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official SnoreLab page was read and did not publish a plan price."
+        "sourceUrl": "https://www.snorelab.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "googlehome",
         "name": "Google Home",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Google Home page was read and did not publish a plan price."
+        "sourceUrl": "https://home.google.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "withings",
         "name": "Withings",
-        "status": "unconfirmed",
+        "sourceUrl": "https://www.withings.com",
         "reason": "Price not yet confirmed. Official Withings page shows device prices, not a subscription plan price."
       },
       {
         "id": "trackerdetect",
         "name": "Tracker Detect",
-        "status": "free",
-        "reason": "Free. Apple Tracker Detect does not sell a subscription."
+        "sourceUrl": "https://play.google.com/store/apps/details?id=com.apple.trackerdetect",
+        "reason": "Price not yet confirmed. Apple's official Tracker Detect app is free and does not sell a subscription. A separate Play listing titled Tracker Detect: AirTag Scanner is a different developer and was not used as a price source."
       },
       {
         "id": "cardpointers",
         "name": "CardPointers",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official CardPointers page was read and did not publish a plan price."
+        "sourceUrl": "https://cardpointers.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "bubblelevel",
         "name": "Bubble Level",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The Play listing does not publish a subscription amount."
+        "sourceUrl": "https://play.google.com/store/apps/details?id=bubblelevel.level.leveltool.leveler",
+        "reason": "Price not yet confirmed. The Play listing titled Bubble Level - Level Tool does not publish a subscription amount. Other apps with similar names were not used."
       },
       {
         "id": "byair",
         "name": "byAir Pro",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. The official byAir page still could not be read in a rendered browser."
+        "sourceUrl": "https://byair.app",
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "aktiia",
         "name": "Aktiia",
-        "status": "unconfirmed",
-        "reason": "Price not yet confirmed. Official Aktiia page was read and did not publish a plan price."
+        "sourceUrl": "https://aktiia.com",
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       }
     ]
   },
@@ -999,291 +1122,28 @@
     "territoriesInRegistry": 11,
     "distinctMarketsWithAnyOfficialPrice": 202,
     "serviceCountryPairs": {
-      "priced": 1176,
+      "priced": 1210,
       "unavailable": 487,
-      "unchecked": 38933,
+      "unchecked": 38899,
       "total": 40596
     }
   },
   "fixes": [],
-  "generatedAt": "2026-12-21T08:47:13Z",
-  "countrySources": {
-    "checkedAt": "2026-12-21",
-    "coverageBefore": {
-      "priced": 916,
-      "unavailable": 353,
-      "unchecked": 39327,
-      "total": 40596
-    },
-    "sourcesWorked": [
-      "HBO Max official availability list",
-      "Google One official availability list",
-      "Disney+ official country pages",
-      "HBO Max official country pages",
-      "Microsoft 365 official country pages",
-      "Apple official apple-music country pages",
-      "Apple official apple-tv country pages",
-      "Apple official apple-arcade country pages",
-      "Apple official apple-one country pages",
-      "Google One official country pages"
+  "generatedAt": "2026-12-21T14:10:52Z",
+  "cleanup": {
+    "revertedUnavailableWithoutOfficialEvidence": 33,
+    "removedJunkPrices": [
+      "Lyft Pink",
+      "Canary",
+      "eufy Security",
+      "Hospitable",
+      "Topgolf",
+      "Withings",
+      "Google One Starting at $7.99/mo",
+      "Setapp unconfirmed annual and AI tiers",
+      "Monarch duplicate plan names"
     ],
-    "worldwideUsd": "No official source in this pass said a service charges one price worldwide or prices every other country in USD.",
-    "maxAvailabilityListed": 121,
-    "maxUnavailable": 83,
-    "googleOneAvailabilityListed": 153,
-    "googleOneUnavailable": 51,
-    "googleOneSupported": [
-      "Afghanistan",
-      "Albania",
-      "Algeria",
-      "Angola",
-      "Antigua and Barbuda",
-      "Argentina",
-      "Armenia",
-      "Aruba",
-      "Australia",
-      "Austria",
-      "Azerbaijan",
-      "Bahamas",
-      "Bahrain",
-      "Bangladesh",
-      "Barbados",
-      "Belarus",
-      "Belgium",
-      "Belize",
-      "Benin",
-      "Bermuda",
-      "Bolivia",
-      "Bosnia and Herzegovina",
-      "Botswana",
-      "Brazil",
-      "British Virgin Islands",
-      "Bulgaria",
-      "Burkina Faso",
-      "Cambodia",
-      "Cameroon",
-      "Canada",
-      "Cape Verde",
-      "Cayman Islands",
-      "Chile",
-      "Colombia",
-      "Costa Rica",
-      "Croatia",
-      "Cyprus",
-      "Czech Republic",
-      "Denmark",
-      "Dominican Republic",
-      "Ecuador",
-      "Egypt",
-      "El Salvador",
-      "Estonia",
-      "Fiji",
-      "Finland",
-      "France",
-      "Gabon",
-      "Georgia",
-      "Germany",
-      "Ghana",
-      "Greece",
-      "Guatemala",
-      "Guinea",
-      "Guinea-Bissau",
-      "Haiti",
-      "Honduras",
-      "Hong Kong",
-      "Hungary",
-      "Iceland",
-      "India",
-      "Indonesia",
-      "Iraq",
-      "Ireland",
-      "Israel",
-      "Italy",
-      "Ivory Coast",
-      "Jamaica",
-      "Japan",
-      "Jordan",
-      "Kazakhstan",
-      "Kenya",
-      "Kuwait",
-      "Kyrgyzstan",
-      "Laos",
-      "Latvia",
-      "Lebanon",
-      "Liechtenstein",
-      "Lithuania",
-      "Luxembourg",
-      "Macao",
-      "Malaysia",
-      "Maldives",
-      "Mali",
-      "Malta",
-      "Marshall Islands",
-      "Mauritius",
-      "Mexico",
-      "Micronesia, Federated States of",
-      "Moldova",
-      "Monaco",
-      "Morocco",
-      "Mozambique",
-      "Namibia",
-      "Nepal",
-      "Netherlands",
-      "New Zealand",
-      "Nicaragua",
-      "Niger",
-      "Nigeria",
-      "North Macedonia",
-      "Norway",
-      "Oman",
-      "Pakistan",
-      "Palau",
-      "Panama",
-      "Papua New Guinea",
-      "Paraguay",
-      "Peru",
-      "Philippines",
-      "Poland",
-      "Portugal",
-      "Qatar",
-      "Romania",
-      "Rwanda",
-      "Samoa",
-      "San Marino",
-      "Saudi Arabia",
-      "Senegal",
-      "Serbia",
-      "Seychelles",
-      "Sierra Leone",
-      "Singapore",
-      "Slovakia",
-      "Slovenia",
-      "South Africa",
-      "South Korea",
-      "Spain",
-      "Sri Lanka",
-      "Sweden",
-      "Switzerland",
-      "Taiwan",
-      "Tajikistan",
-      "Tanzania",
-      "Thailand",
-      "Togo",
-      "Tonga",
-      "Trinidad and Tobago",
-      "Tunisia",
-      "Turkey",
-      "Turkmenistan",
-      "Uganda",
-      "Ukraine",
-      "United Arab Emirates",
-      "United Kingdom",
-      "United States",
-      "Uruguay",
-      "Uzbekistan",
-      "Venezuela",
-      "Vietnam",
-      "Yemen",
-      "Zambia",
-      "Zimbabwe"
-    ],
-    "pricedBySource": {
-      "disneyCountryPages": 61,
-      "maxCountryPages": 76,
-      "microsoftCountryPages": 3,
-      "applemusicCountryPages": 5,
-      "appletvCountryPages": 6,
-      "applearcadeCountryPages": 9,
-      "appleoneCountryPages": 10,
-      "amazonCountryPages": 0,
-      "googleOneCountryPages": 90
-    },
-    "googleOneRendered": 152,
-    "googlePlay": {
-      "listingsChecked": 25,
-      "pricesRecorded": 0,
-      "listingsWithoutClearSubscriptionPrice": 25
-    },
-    "disneyRetryAdded": 24,
-    "coverageAfter": {
-      "priced": 1176,
-      "unavailable": 487,
-      "unchecked": 38933,
-      "total": 40596
-    },
-    "microsoftRetryAdded": 2
-  },
-  "discoveryThisPass": {
-    "candidatesAdded": {
-      "addedFromDirectory": [],
-      "addedFromPublicLists": []
-    },
-    "servicesAdded": [],
-    "servicesSkipped": [
-      {
-        "id": "duolingo",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "calm",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "headspace",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "twitchturbo",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "masterclass",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "babbel",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "everand",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "skillshare",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "blinkist",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "economist",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "fubotv",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "starz",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "fitbit",
-        "reason": "official page unreadable"
-      },
-      {
-        "id": "busuu",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "quillbot",
-        "reason": "no unambiguous official plan price"
-      },
-      {
-        "id": "protonvpn",
-        "reason": "no unambiguous official plan price"
-      }
-    ]
+    "corrected": "myQ annual amounts had been stored as monthly; stored the monthly and annual prices the official page publishes.",
+    "kept": "Seats.aero PRO $12.99/month from the official seats.aero page."
   }
 }

@@ -1,12 +1,12 @@
 {
-  "cursor": 6464,
+  "cursor": 7505,
   "lastBatch": {
     "pairsConsidered": 2000,
-    "pairsResolved": 104,
-    "priced": 29,
-    "unavailable": 75,
-    "stillUnchecked": 1896,
-    "uncheckedRemaining": 39774,
+    "pairsResolved": 43,
+    "priced": 10,
+    "unavailable": 33,
+    "stillUnchecked": 1957,
+    "uncheckedRemaining": 38868,
     "runsRemainingEstimate": 20,
     "renderedPages": 80,
     "servicesWithoutCountrySource": [
@@ -202,6 +202,5 @@
       "yt",
       "zoom"
     ]
-  },
-  "wikiCursor": 17
+  }
 }

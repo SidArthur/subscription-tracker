@@ -5,9 +5,9 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 202,
   "serviceCountryPairs": {
-    "priced": 1176,
+    "priced": 1210,
     "unavailable": 487,
-    "unchecked": 38933,
+    "unchecked": 38899,
     "total": 40596
   },
   "services": [
@@ -189,9 +189,9 @@
     {
       "id": "max",
       "name": "HBO Max",
-      "pricedCountries": 79,
+      "pricedCountries": 85,
       "unavailableCountries": 83,
-      "uncheckedCountries": 42
+      "uncheckedCountries": 36
     },
     {
       "id": "netflix",
@@ -210,9 +210,9 @@
     {
       "id": "appletv",
       "name": "Apple TV",
-      "pricedCountries": 19,
+      "pricedCountries": 25,
       "unavailableCountries": 58,
-      "uncheckedCountries": 127
+      "uncheckedCountries": 121
     },
     {
       "id": "hulu",
@@ -329,9 +329,9 @@
     {
       "id": "applemusic",
       "name": "Apple Music",
-      "pricedCountries": 21,
+      "pricedCountries": 23,
       "unavailableCountries": 20,
-      "uncheckedCountries": 163
+      "uncheckedCountries": 161
     },
     {
       "id": "amazonmusic",
@@ -343,9 +343,9 @@
     {
       "id": "deezer",
       "name": "Deezer",
-      "pricedCountries": 17,
+      "pricedCountries": 18,
       "unavailableCountries": 0,
-      "uncheckedCountries": 187
+      "uncheckedCountries": 186
     },
     {
       "id": "audible",
@@ -406,16 +406,16 @@
     {
       "id": "applearcade",
       "name": "Apple Arcade",
-      "pricedCountries": 13,
+      "pricedCountries": 14,
       "unavailableCountries": 0,
-      "uncheckedCountries": 191
+      "uncheckedCountries": 190
     },
     {
       "id": "appleone",
       "name": "Apple One",
-      "pricedCountries": 11,
+      "pricedCountries": 16,
       "unavailableCountries": 63,
-      "uncheckedCountries": 130
+      "uncheckedCountries": 125
     },
     {
       "id": "luna",
@@ -427,9 +427,9 @@
     {
       "id": "goog1",
       "name": "Google One",
-      "pricedCountries": 91,
+      "pricedCountries": 101,
       "unavailableCountries": 51,
-      "uncheckedCountries": 62
+      "uncheckedCountries": 52
     },
     {
       "id": "icloud",
@@ -560,9 +560,9 @@
     {
       "id": "amazon",
       "name": "Amazon Prime",
-      "pricedCountries": 19,
+      "pricedCountries": 20,
       "unavailableCountries": 0,
-      "uncheckedCountries": 185
+      "uncheckedCountries": 184
     },
     {
       "id": "costco",
@@ -987,9 +987,9 @@
     {
       "id": "seatsaero",
       "name": "Seats.aero",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "pointme",
@@ -1085,9 +1085,9 @@
     {
       "id": "myq",
       "name": "myQ",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "photobucket",
