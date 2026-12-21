@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-21",
+  "pagesFetched": 328,
+  "pagesFailed": 9,
+  "pricesChanged": 6,
+  "pricesReconfirmed": 1561,
+  "pricesUnconfirmed": 815,
+  "pricesSkipped": 13,
+  "changes": [
+    {
+      "service": "spotify",
+      "country": "Denmark",
+      "tier": "individual",
+      "from": 119.0,
+      "to": 129.0,
+      "currency": "DKK",
+      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
+    },
+    {
+      "service": "spotify",
+      "country": "Denmark",
+      "tier": "duo",
+      "from": 169.0,
+      "to": 189.0,
+      "currency": "DKK",
+      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
+    },
+    {
+      "service": "spotify",
+      "country": "Denmark",
+      "tier": "family",
+      "from": 199.0,
+      "to": 229.0,
+      "currency": "DKK",
+      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
+    },
+    {
+      "service": "spotify",
+      "country": "Sweden",
+      "tier": "individual",
+      "from": 129.0,
+      "to": 149.0,
+      "currency": "SEK",
+      "sourceUrl": "https://www.spotify.com/se/premium/"
+    },
+    {
+      "service": "spotify",
+      "country": "Sweden",
+      "tier": "duo",
+      "from": 189.0,
+      "to": 199.0,
+      "currency": "SEK",
+      "sourceUrl": "https://www.spotify.com/se/premium/"
+    },
+    {
+      "service": "spotify",
+      "country": "Sweden",
+      "tier": "family",
+      "from": 219.0,
+      "to": 249.0,
+      "currency": "SEK",
+      "sourceUrl": "https://www.spotify.com/se/premium/"
+    }
+  ]
+}
