@@ -213,6 +213,31 @@ def amount_mentioned(text: str, amount: float) -> bool:
     return False
 
 
+def nearest_plan_amount(text: str, aliases: list[str], currency: str) -> float | None:
+    """Return the amount closest to the plan name, ignoring a later plan's price."""
+    lowered = text.lower()
+    symbols = CURRENCY_SYMBOLS.get(currency, [currency])
+    symbol_alt = "|".join(re.escape(symbol) for symbol in symbols + [currency])
+    best = None
+    for alias in aliases:
+        if len(alias) < 3:
+            continue
+        for match in re.finditer(re.escape(alias), lowered):
+            start = max(0, match.start() - 40)
+            window = text[start: match.end() + 90]
+            for amount_match in re.finditer(rf"(?:{symbol_alt})\s*([0-9][0-9.,]*)|([0-9][0-9.,]*)\s*(?:{symbol_alt})", window, re.I):
+                raw = amount_match.group(1) or amount_match.group(2)
+                parsed = parse_amount(raw)
+                if parsed is None:
+                    continue
+                # Distance from the plan name to this amount, in the original text.
+                amount_at = start + amount_match.start()
+                distance = min(abs(amount_at - match.start()), abs(amount_at - match.end()))
+                if best is None or distance < best[0]:
+                    best = (distance, parsed)
+    return None if best is None else best[1]
+
+
 def tier_aliases(price: dict) -> list[str]:
     names = []
     for value in (price.get("tierName"), price.get("tierId")):
@@ -353,7 +378,6 @@ def update_price(price: dict, page: dict) -> str:
         return "fetch_failed"
     if page.get("redirected_off_brand"):
         return "redirect_skipped"
-    haystack = page["html"] + "\n" + page["text"]
     aliases = tier_aliases(price)
     current = float(price["amount"])
     currency = price.get("currency") or "USD"
@@ -385,11 +409,17 @@ def update_price(price: dict, page: dict) -> str:
         price["notes"] = (note + f" Price rechecked {TODAY}; previous amount {current:g}.").strip()
         return "changed"
 
-    if amount_mentioned(haystack, current) and any(alias in page["text"].lower() for alias in aliases if len(alias) >= 3):
+    # A plan-specific amount that disagrees with the catalog is not a reconfirmation,
+    # even if the old amount still appears somewhere else on the page.
+    if parsed is not None and abs(parsed - current) >= 0.009:
+        return "unconfirmed"
+
+    if parsed is not None and abs(parsed - current) < 0.009:
         price["verifiedAt"] = TODAY
         return "reconfirmed"
 
-    if parsed is not None and abs(parsed - current) < 0.009:
+    nearest = nearest_plan_amount(page["text"], aliases, currency)
+    if nearest is not None and abs(nearest - current) < 0.009:
         price["verifiedAt"] = TODAY
         return "reconfirmed"
 

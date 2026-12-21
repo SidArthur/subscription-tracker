@@ -28,12 +28,28 @@ function catalogCheckedLabel(){
   return checked ? `Prices · ${checked} · ${status}` : "Pricing snapshot";
 }
 
+function liveFxActive(){
+  return Object.values(FX_STATUS).some(status => status === "Live provider FX" || status === "Cached provider FX");
+}
+
 function installCatalog(catalog){
+  const previousFx = {...FX};
+  const previousStatus = {...FX_STATUS};
+  const preserveFx = liveFxActive();
   BRANDS = catalog.brands || {};
   SOURCE_META = catalog.sourceMeta || {};
   BUNDLED_FX = {...(catalog.bundledFx || {})};
   FX = {...BUNDLED_FX};
   FX_STATUS = Object.fromEntries(Object.keys(FX).map(c => [c, c === "USD" ? "USD base" : "Bundled FX; date unverified"]));
+  if (preserveFx) {
+    Object.entries(previousFx).forEach(([currency, rate]) => {
+      const status = previousStatus[currency];
+      if (status === "Live provider FX" || status === "Cached provider FX" || currency === "USD") {
+        FX[currency] = rate;
+        FX_STATUS[currency] = status || FX_STATUS[currency];
+      }
+    });
+  }
   MARKET = catalog.market || {};
   D = cloneData(catalog.catalog || {lastUpdated: "", services: []});
   SERVICE_AUDITS = cloneData(catalog.audits || []);
@@ -414,9 +430,9 @@ function saveCountry(){
   if(!Object.keys(p).length){toast('Add at least one published plan price.');return}
   const market=markCustomMarket({c:name,fl,r,cur,sym,p});
   customData.countries[svc.id]=customData.countries[svc.id]||[];
-  const savedIndex=customData.countries[svc.id].findIndex(c=>c.c.toLowerCase()===name.toLowerCase());
+  const savedIndex=customData.countries[svc.id].findIndex(c=>c.c.toLowerCase()===name.toLowerCase()&&String(c.cur||"").toUpperCase()===cur);
   if(savedIndex>=0)customData.countries[svc.id][savedIndex]=market;else customData.countries[svc.id].push(market);
-  const existing=svc.countries.find(c=>c.c.toLowerCase()===name.toLowerCase());if(existing)Object.assign(existing,market,{p:{...existing.p,...p}});else svc.countries.push(market);
+  const existing=svc.countries.find(c=>c.c.toLowerCase()===name.toLowerCase()&&c.cur===cur);if(existing)Object.assign(existing,market,{p:{...existing.p,...p}});else svc.countries.push(market);
   dedupeServiceMarkets(svc);persistCustom();closeModal('moCountry');renderApp();toast(`${name} pricing saved on this device.`);
 }
 
