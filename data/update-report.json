@@ -1,65 +1,987 @@
 {
   "checkedAt": "2026-12-21",
   "pagesFetched": 328,
-  "pagesFailed": 9,
-  "pricesChanged": 6,
-  "pricesReconfirmed": 1561,
-  "pricesUnconfirmed": 815,
-  "pricesSkipped": 13,
-  "changes": [
-    {
-      "service": "spotify",
-      "country": "Denmark",
-      "tier": "individual",
-      "from": 119.0,
-      "to": 129.0,
-      "currency": "DKK",
-      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
+  "pagesFailed": 8,
+  "pricesChanged": 0,
+  "pricesReconfirmed": 491,
+  "pricesUnconfirmed": 1893,
+  "pricesSkipped": 11,
+  "pricesRechecked": 2395,
+  "changes": [],
+  "discovery": {
+    "candidatesChecked": 20,
+    "servicesAdded": [
+      {
+        "id": "youtubetv",
+        "name": "YouTube TV",
+        "sourceUrl": "https://tv.youtube.com/welcome/",
+        "plans": [
+          "Sports + News",
+          "YouTube TV",
+          "More premium TV",
+          "More entertainment",
+          "More live sports",
+          "More Spanish TV",
+          "More features and 4K",
+          "What plans does YouTube TV offer?"
+        ],
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "strava",
+        "name": "Strava",
+        "sourceUrl": "https://www.strava.com/subscribe",
+        "plans": [
+          "Individual Subscription",
+          "Family Subscription",
+          "Student Subscription"
+        ],
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "figma",
+        "name": "Figma",
+        "sourceUrl": "https://www.figma.com/pricing/",
+        "plans": [
+          "Professional",
+          "Organization",
+          "Enterprise"
+        ],
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "expressvpn",
+        "name": "ExpressVPN",
+        "sourceUrl": "https://www.expressvpn.com/order",
+        "plans": [
+          "Basic",
+          "Advanced",
+          "Express Pro"
+        ],
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "id": "courseraplus",
+        "name": "Coursera Plus",
+        "sourceUrl": "https://www.coursera.org/courseraplus",
+        "plans": [
+          "Offer Terms"
+        ],
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "servicesSkipped": [
+      {
+        "id": "duolingo",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "discordnitro",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "linkedinpremium",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "calm",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "headspace",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "kindleunlimited",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "twitchturbo",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "nordvpn",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "nytimes",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "masterclass",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "babbel",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "googleworkspace",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "slack",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "everand",
+        "reason": "no unambiguous official plan price"
+      },
+      {
+        "id": "skillshare",
+        "reason": "no unambiguous official plan price"
+      }
+    ]
+  },
+  "tiers": {
+    "tiersAdded": [
+      {
+        "service": "mistral",
+        "country": "United States",
+        "tier": "vibeteam",
+        "amount": 24.99,
+        "sourceUrl": "https://mistral.ai/pricing/"
+      },
+      {
+        "service": "mistral",
+        "country": "United States",
+        "tier": "vibepro",
+        "amount": 14.99,
+        "sourceUrl": "https://mistral.ai/pricing/"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwaymaxbilledyearly",
+        "amount": 912.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwaymaxbilledmonthly",
+        "amount": 95.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwayprobilledyearly",
+        "amount": 336.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwayprobilledmonthly",
+        "amount": 35.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwaystandardbilledyearly",
+        "amount": 144.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "runway",
+        "country": "United States",
+        "tier": "runwaystandardbilledmonthly",
+        "amount": 15.0,
+        "sourceUrl": "https://runway.com/pricing"
+      },
+      {
+        "service": "jasper",
+        "country": "United States",
+        "tier": "proplanannual",
+        "amount": 59.0,
+        "sourceUrl": "https://www.jasper.ai/pricing"
+      },
+      {
+        "service": "jasper",
+        "country": "United States",
+        "tier": "proplanmonthly",
+        "amount": 69.0,
+        "sourceUrl": "https://www.jasper.ai/pricing"
+      },
+      {
+        "service": "qobuz",
+        "country": "United States",
+        "tier": "qobuzstudiostudentmonthly",
+        "amount": 4.99,
+        "sourceUrl": "https://www.qobuz.com/us-en/music/streaming/offers/student"
+      },
+      {
+        "service": "qobuz",
+        "country": "United States",
+        "tier": "qobuzsublimefamilyyearly",
+        "amount": 29.17,
+        "sourceUrl": "https://www.qobuz.com/us-en/music/streaming/offers/household"
+      },
+      {
+        "service": "qobuz",
+        "country": "United States",
+        "tier": "qobuzstudiofamilyyearly",
+        "amount": 17.99,
+        "sourceUrl": "https://www.qobuz.com/us-en/music/streaming/offers/household"
+      },
+      {
+        "service": "qobuz",
+        "country": "United States",
+        "tier": "qobuzstudiofamilymonthly",
+        "amount": 21.9,
+        "sourceUrl": "https://www.qobuz.com/us-en/music/streaming/offers/household"
+      },
+      {
+        "service": "qobuz",
+        "country": "United States",
+        "tier": "yourfamilydeservesthebest",
+        "amount": 17.99,
+        "sourceUrl": "https://www.qobuz.com/us-en/music/streaming/offers/household"
+      },
+      {
+        "service": "bitwarden",
+        "country": "United States",
+        "tier": "enterprise",
+        "amount": 6.0,
+        "sourceUrl": "https://bitwarden.com/pricing/"
+      },
+      {
+        "service": "bitwarden",
+        "country": "United States",
+        "tier": "teams",
+        "amount": 4.0,
+        "sourceUrl": "https://bitwarden.com/pricing/"
+      },
+      {
+        "service": "samsclub",
+        "country": "Brazil",
+        "tier": "anuidadescioclub",
+        "amount": 95.0,
+        "sourceUrl": "https://sejasocio.samsclub.com.br/index.php/socioplus/"
+      },
+      {
+        "service": "samsclub",
+        "country": "Brazil",
+        "tier": "anuidadescioplus",
+        "amount": 175.0,
+        "sourceUrl": "https://sejasocio.samsclub.com.br/index.php/socioplus/"
+      },
+      {
+        "service": "samsclub",
+        "country": "Brazil",
+        "tier": "preferenoesperar",
+        "amount": 175.0,
+        "sourceUrl": "https://sejasocio.samsclub.com.br/index.php/socioplus/"
+      }
+    ]
+  },
+  "spotifyExpansion": {
+    "spotifyChecked": 118,
+    "spotifyAdded": 428,
+    "spotifyUnavailable": 27
+  },
+  "coverage": {
+    "countriesInRegistry": 204,
+    "unMembers": 193,
+    "unMembersWithAnyOfficialPrice": 186,
+    "territoriesInRegistry": 11,
+    "distinctMarketsWithAnyOfficialPrice": 197,
+    "serviceCountryPairs": {
+      "priced": 674,
+      "unavailable": 27,
+      "unchecked": 18883,
+      "total": 19584
     },
-    {
-      "service": "spotify",
-      "country": "Denmark",
-      "tier": "duo",
-      "from": 169.0,
-      "to": 189.0,
-      "currency": "DKK",
-      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
-    },
-    {
-      "service": "spotify",
-      "country": "Denmark",
-      "tier": "family",
-      "from": 199.0,
-      "to": 229.0,
-      "currency": "DKK",
-      "sourceUrl": "https://www.spotify.com/dk-en/premium/"
-    },
-    {
-      "service": "spotify",
-      "country": "Sweden",
-      "tier": "individual",
-      "from": 129.0,
-      "to": 149.0,
-      "currency": "SEK",
-      "sourceUrl": "https://www.spotify.com/se/premium/"
-    },
-    {
-      "service": "spotify",
-      "country": "Sweden",
-      "tier": "duo",
-      "from": 189.0,
-      "to": 199.0,
-      "currency": "SEK",
-      "sourceUrl": "https://www.spotify.com/se/premium/"
-    },
-    {
-      "service": "spotify",
-      "country": "Sweden",
-      "tier": "family",
-      "from": 219.0,
-      "to": 249.0,
-      "currency": "SEK",
-      "sourceUrl": "https://www.spotify.com/se/premium/"
-    }
-  ]
+    "services": [
+      {
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "claude",
+        "name": "Claude",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "grok",
+        "name": "Grok",
+        "pricedCountries": 128,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 76
+      },
+      {
+        "id": "cursor",
+        "name": "Cursor",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "gemini",
+        "name": "Google Gemini",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "copilot",
+        "name": "Microsoft Copilot",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "perplexity",
+        "name": "Perplexity",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "poe",
+        "name": "Poe",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "midjourney",
+        "name": "Midjourney",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "githubcopilot",
+        "name": "GitHub Copilot",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "mistral",
+        "name": "Mistral Vibe (formerly Le Chat)",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "elevenlabs",
+        "name": "ElevenLabs",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "runway",
+        "name": "Runway",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "replit",
+        "name": "Replit",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "devin",
+        "name": "Devin (including former Windsurf)",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "lovable",
+        "name": "Lovable",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "suno",
+        "name": "Suno",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "kimi",
+        "name": "Kimi",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "v0",
+        "name": "v0",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "bolt",
+        "name": "Bolt",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "base44",
+        "name": "Base44",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "heygen",
+        "name": "HeyGen",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "synthesia",
+        "name": "Synthesia",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "jasper",
+        "name": "Jasper",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "yt",
+        "name": "YouTube Premium",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "max",
+        "name": "HBO Max",
+        "pricedCountries": 3,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 201
+      },
+      {
+        "id": "netflix",
+        "name": "Netflix",
+        "pricedCountries": 6,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 198
+      },
+      {
+        "id": "disney",
+        "name": "Disney+",
+        "pricedCountries": 5,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 199
+      },
+      {
+        "id": "appletv",
+        "name": "Apple TV",
+        "pricedCountries": 9,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 195
+      },
+      {
+        "id": "hulu",
+        "name": "Hulu",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "peacock",
+        "name": "Peacock",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "paramount",
+        "name": "Paramount+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "crunchyroll",
+        "name": "Crunchyroll",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "dazn",
+        "name": "DAZN",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "mubi",
+        "name": "MUBI",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "britbox",
+        "name": "BritBox",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "discovery",
+        "name": "discovery+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "amcplus",
+        "name": "AMC+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "espn",
+        "name": "ESPN",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "jiohotstar",
+        "name": "JioHotstar",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "stan",
+        "name": "Stan",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "disneybundle",
+        "name": "Disney+, Hulu bundles",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "primevideo",
+        "name": "Prime Video",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "spotify",
+        "name": "Spotify",
+        "pricedCountries": 175,
+        "unavailableCountries": 27,
+        "uncheckedCountries": 2
+      },
+      {
+        "id": "tidal",
+        "name": "Tidal",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "applemusic",
+        "name": "Apple Music",
+        "pricedCountries": 11,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 193
+      },
+      {
+        "id": "amazonmusic",
+        "name": "Amazon Music Unlimited",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "deezer",
+        "name": "Deezer",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "audible",
+        "name": "Audible",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "qobuz",
+        "name": "Qobuz",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "xbox",
+        "name": "Xbox Game Pass",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "playstation",
+        "name": "PlayStation Plus",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "nintendo",
+        "name": "Nintendo Switch Online",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "geforcenow",
+        "name": "GeForce NOW",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "eaplay",
+        "name": "EA Play",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "ubisoft",
+        "name": "Ubisoft+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "applearcade",
+        "name": "Apple Arcade",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "appleone",
+        "name": "Apple One",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "luna",
+        "name": "Amazon Luna",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "goog1",
+        "name": "Google One",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "icloud",
+        "name": "iCloud+",
+        "pricedCountries": 167,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 37
+      },
+      {
+        "id": "ms365",
+        "name": "Microsoft 365",
+        "pricedCountries": 40,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 164
+      },
+      {
+        "id": "dropbox",
+        "name": "Dropbox",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "protondrive",
+        "name": "Proton Drive",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "mega",
+        "name": "MEGA",
+        "pricedCountries": 0,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 204
+      },
+      {
+        "id": "box",
+        "name": "Box",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "notion",
+        "name": "Notion",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "todoist",
+        "name": "Todoist",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "canva",
+        "name": "Canva",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "adobecc",
+        "name": "Adobe Creative Cloud",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "onepassword",
+        "name": "1Password",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "zoom",
+        "name": "Zoom Workplace",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "grammarly",
+        "name": "Grammarly",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "bitwarden",
+        "name": "Bitwarden",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "backblaze",
+        "name": "Backblaze Computer Backup",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "protonmail",
+        "name": "Proton Mail",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "mullvad",
+        "name": "Mullvad VPN",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "pcloud",
+        "name": "pCloud",
+        "pricedCountries": 0,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 204
+      },
+      {
+        "id": "amazon",
+        "name": "Amazon Prime",
+        "pricedCountries": 19,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 185
+      },
+      {
+        "id": "costco",
+        "name": "Costco",
+        "pricedCountries": 10,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 194
+      },
+      {
+        "id": "samsclub",
+        "name": "Sam's Club",
+        "pricedCountries": 2,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 202
+      },
+      {
+        "id": "walmartplus",
+        "name": "Walmart+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "uberone",
+        "name": "Uber One",
+        "pricedCountries": 7,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 197
+      },
+      {
+        "id": "dashpass",
+        "name": "DoorDash DashPass",
+        "pricedCountries": 3,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 201
+      },
+      {
+        "id": "instacart",
+        "name": "Instacart+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "grubhubplus",
+        "name": "Grubhub+",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "deliverooplus",
+        "name": "Deliveroo Plus",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "woltplus",
+        "name": "Wolt+",
+        "pricedCountries": 6,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 198
+      },
+      {
+        "id": "youtubemusic",
+        "name": "YouTube Music Premium",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "soundcloud",
+        "name": "SoundCloud Go",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "pandora",
+        "name": "Pandora",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "googleplaypass",
+        "name": "Google Play Pass",
+        "pricedCountries": 0,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 204
+      },
+      {
+        "id": "humblechoice",
+        "name": "Humble Choice",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "youtubetv",
+        "name": "YouTube TV",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "strava",
+        "name": "Strava",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      },
+      {
+        "id": "figma",
+        "name": "Figma",
+        "pricedCountries": 1,
+        "unavailableCountries": 0,
+        "uncheckedCountries": 203
+      }
+    ]
+  },
+  "fixes": [
+    "Renamed Grok",
+    "Renamed Cursor",
+    "Removed cursor.com/pricing from the Cursor audit sources",
+    "Renamed Deliveroo Plus Gold"
+  ],
+  "repairs": {
+    "spotifyCurrencyCorrectedToUsd": 354,
+    "duplicateStandardRemoved": 86,
+    "junkTiersRemoved": 2,
+    "servicesRemoved": [
+      "courseraplus",
+      "expressvpn"
+    ]
+  }
 }

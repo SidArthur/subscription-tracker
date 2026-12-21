@@ -28,12 +28,17 @@ a{color:inherit;text-decoration:none}
 
 /* Header */
 .site-header{height:72px;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:18px;padding:0 28px;background:rgba(255,255,255,.9);border-bottom:1px solid rgba(226,231,239,.92);backdrop-filter:blur(18px);box-shadow:var(--shadow-sm)}
+.price-date-bar{position:sticky;top:72px;z-index:99;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding:10px 28px;background:#101828;color:#fff}
+.price-date-bar .price-date-kicker{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#d0d5dd}
+.price-date-bar strong{font-size:18px;letter-spacing:-.03em}
+.price-date-bar .price-date-detail{color:#d0d5dd;font-size:12px;font-weight:600;white-space:normal}
+.price-date-bar .fx-separate{margin-left:auto;color:#98a2b3;font-size:11px;font-weight:700}
 .brand-lockup{display:flex;align-items:center;gap:11px;min-width:240px}
 .brand-mark{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(145deg,#101828,#344054);box-shadow:0 8px 18px rgba(16,24,40,.2);font-size:19px}
 .brand-name{font-size:16px;font-weight:800;letter-spacing:-.025em}
 .brand-tagline{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .header-center{flex:1;display:flex;justify-content:center}
-.coverage-summary{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:12px;font-weight:600}
+.coverage-summary{display:flex;align-items:center;gap:8px;color:var(--ink-2);font-size:12px;font-weight:600;white-space:nowrap}
 .coverage-summary b{font-size:13px;color:var(--ink)}
 .header-actions{display:flex;align-items:center;gap:8px}
 .status-pill,.data-pill{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--muted);font-size:10.5px;font-weight:700;white-space:nowrap}
@@ -49,7 +54,7 @@ a{color:inherit;text-decoration:none}
 
 /* Layout and navigation */
 .app-shell{width:min(1800px,100%);margin:0 auto;display:grid;grid-template-columns:268px minmax(0,1fr);gap:0}
-.sidebar{position:sticky;top:72px;height:calc(100vh - 72px);display:flex;flex-direction:column;padding:24px 18px 18px;background:var(--surface);border-right:1px solid var(--line);overflow:hidden}
+.sidebar{position:sticky;top:118px;height:calc(100vh - 118px);display:flex;flex-direction:column;padding:24px 18px 18px;background:var(--surface);border-right:1px solid var(--line);overflow:hidden}
 .sidebar-eyebrow{margin:0 8px 10px;color:var(--muted-2);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
 .service-search-wrap{position:relative;margin-bottom:16px}
 .service-search-wrap span{position:absolute;left:12px;top:9px;color:var(--muted-2)}
@@ -225,13 +230,17 @@ tbody tr:hover td{background:#fafbff}
   .header-center{display:none}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.field.search-field{grid-column:span 2}.metric-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:860px){
-  .site-header{height:64px;padding:0 15px}.brand-lockup{min-width:0}.brand-tagline,.data-pill{display:none}.menu-btn{display:grid}.app-shell{display:block}.sidebar{position:fixed;top:0;left:0;z-index:220;width:min(310px,88vw);height:100vh;transform:translateX(-105%);transition:.22s ease;box-shadow:var(--shadow-lg)}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;z-index:210;background:rgba(16,24,40,.45);backdrop-filter:blur(3px)}.main{padding:18px 14px 42px}.service-hero{min-height:0;padding:22px;display:block}.hero-actions{justify-content:flex-start;margin-top:18px}.metric-grid{gap:9px}.workspace-head{padding:17px}.filters{grid-template-columns:1fr 1fr;padding:12px 14px}.field.search-field{grid-column:1/-1}.results-meta{padding:8px 14px}.table-scroll{display:none}.mobile-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:var(--canvas)}.market-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}.market-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}.market-card-country{display:flex;align-items:center;gap:8px}.market-card-country b{display:block;font-size:12px}.market-card-country small{color:var(--muted);font-size:9px}.market-tier{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5}.market-tier:last-child{border-bottom:0}.market-tier-name{color:var(--muted);font-size:9.5px}.market-tier-price{text-align:right}.method-body{grid-template-columns:1fr}.compare-grid{grid-template-columns:repeat(2,1fr)}
+  .site-header{height:64px;padding:0 15px}.brand-lockup{min-width:0}.brand-tagline{display:none}.menu-btn{display:grid}.price-date-bar{top:64px;padding:10px 15px}.price-date-bar strong{font-size:16px}.price-date-bar .price-date-detail,.price-date-bar .fx-separate{width:100%;margin-left:0;white-space:normal}.app-shell{display:block}.sidebar{position:fixed;top:0;left:0;z-index:220;width:min(310px,88vw);height:100vh;transform:translateX(-105%);transition:.22s ease;box-shadow:var(--shadow-lg)}.sidebar.open{transform:translateX(0)}.mobile-overlay.show{display:block;position:fixed;inset:0;z-index:210;background:rgba(16,24,40,.45);backdrop-filter:blur(3px)}.main{padding:18px 14px 42px}.service-hero{min-height:0;padding:22px;display:block}.hero-actions{justify-content:flex-start;margin-top:18px}.metric-grid{gap:9px}.workspace-head{padding:17px}.filters{grid-template-columns:1fr 1fr;padding:12px 14px}.field.search-field{grid-column:1/-1}.results-meta{padding:8px 14px}.table-scroll{display:none}.mobile-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;background:var(--canvas)}.market-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm)}.market-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}.market-card-country{display:flex;align-items:center;gap:8px}.market-card-country b{display:block;font-size:12px}.market-card-country small{color:var(--muted);font-size:9px}.market-tier{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:10px 0;border-bottom:1px solid #edf0f5}.market-tier:last-child{border-bottom:0}.market-tier-name{color:var(--muted);font-size:9.5px}.market-tier-price{text-align:right}.method-body{grid-template-columns:1fr}.compare-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:560px){
   .brand-name{font-size:14px}.brand-mark{width:36px;height:36px}.status-pill{padding:6px 9px}.status-pill .fx-time{display:none}.service-hero h1{font-size:31px}.hero-title-row{align-items:flex-start}.hero-service-icon{width:46px;height:46px;border-radius:14px}.hero-description{font-size:12px}.metric-grid{grid-template-columns:1fr 1fr}.metric-card{min-height:112px;padding:14px}.metric-value{font-size:17px}.workspace-head{display:block}.workspace-actions{margin-top:11px}.filters{grid-template-columns:1fr}.field.search-field{grid-column:auto}.mobile-cards{grid-template-columns:1fr}.legend{display:none}.compare-dock{left:12px;right:12px;bottom:12px;justify-content:space-between}.compare-grid{grid-template-columns:1fr}.form-grid,.price-grid{grid-template-columns:1fr}.field-group.full{grid-column:auto}.modal{padding:10px}.modal-head,.modal-body,.modal-foot{padding-left:17px;padding-right:17px}.site-footer{display:block}.site-footer span{display:block;margin-bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.audit-status{font-size:10px;margin-top:6px;font-weight:700}.audit-status.verified{color:#18764d}.audit-status.unverified{color:#97621d}.audit-note{max-width:220px;white-space:normal;line-height:1.45}.audit-summary{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--ink-2)}.audit-summary summary{cursor:pointer;font-weight:700}.audit-summary p{margin-top:8px}
+.audit-status{font-size:11px;margin-top:6px;font-weight:750}.audit-status.verified{color:#18764d}.audit-status.unverified{color:#97621d}.audit-note{max-width:220px;white-space:normal;line-height:1.45}.audit-summary{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px;color:var(--ink-2)}.audit-summary summary{cursor:pointer;font-weight:700}.audit-summary p{margin-top:8px}
+.status-unavailable{color:#b42318;font-weight:800}
+.status-unchecked{color:#b54708;font-weight:800}
+.hero-price-date{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 12px;border-radius:12px;background:#101828;color:#fff;font-size:13px;font-weight:800}
+.hero-price-date span{color:#d0d5dd;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -244,10 +253,16 @@ tbody tr:hover td{background:#fafbff}
   <div class="header-center"><div class="coverage-summary" id="coverageSummary"></div></div>
   <div class="header-actions">
     <button class="status-pill" id="fx-badge" type="button" title="Refresh live exchange rates" aria-label="Refresh live exchange rates" onclick="fetchLiveFX(true)"><span class="status-dot"></span><span>Connecting FX</span><span class="fx-time"></span></button>
-    <button class="data-pill" id="snapshotBadge" type="button" title="Reload the latest price catalog" aria-label="Reload the latest price catalog" onclick="refreshCatalog(true)">Pricing snapshot</button>
+    <button class="data-pill" id="snapshotBadge" type="button" title="Reload the latest price catalog" aria-label="Reload the latest price catalog" onclick="refreshCatalog(true)">Reload catalog</button>
     <button class="icon-btn" type="button" title="Share this view" aria-label="Share this view" onclick="shareView()">↗</button>
   </div>
 </header>
+<div class="price-date-bar" id="priceDateBar" role="status">
+  <span class="price-date-kicker">Prices as of</span>
+  <strong id="priceDateValue">loading catalog</strong>
+  <span class="price-date-detail" id="priceDateDetail"></span>
+  <span class="fx-separate">Exchange rates are timed separately in Live FX</span>
+</div>
 
 <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar(false)"></div>
 <div class="app-shell">
@@ -281,6 +296,7 @@ tbody tr:hover td{background:#fafbff}
         <div class="field"><label class="sr-only" for="tierFilter">Plan</label><select class="control" id="tierFilter"><option value="">All plans</option></select></div>
         <div class="field"><label class="sr-only" for="periodFilter">Billing comparison</label><select class="control" id="periodFilter"><option value="billed">As billed</option><option value="monthly" selected>Monthly equivalent</option><option value="annual">Annual equivalent</option></select></div>
         <div class="field"><label class="sr-only" for="displayFilter">Currency display</label><select class="control" id="displayFilter"><option value="both">USD + local</option><option value="usd">USD only</option><option value="local">Local first</option></select></div>
+        <div class="field"><label class="sr-only" for="availabilityFilter">Country status</label><select class="control" id="availabilityFilter"><option value="all">All countries</option><option value="priced">Official price</option><option value="unavailable">Unavailable</option><option value="unchecked">Not yet checked</option></select></div>
       </div>
       <div class="field" style="padding:0 20px 12px"><label for="evidenceFilter">Evidence: </label><select class="control" id="evidenceFilter" style="width:auto"><option value="all">All records, including historical</option><option value="verified">Verified prices only</option></select></div>
       <div class="results-meta" id="resultsMeta"></div>
@@ -294,11 +310,11 @@ tbody tr:hover td{background:#fafbff}
         <div>
           <p><strong>What this index shows.</strong> Published subscription prices are stored in each market’s local currency, then converted with live foreign-exchange rates for comparison. Annual plans can be normalized to a monthly equivalent and monthly plans to an annual equivalent.</p>
           <p><strong>What can differ at checkout.</strong> Taxes, app-store billing, promotions, grandfathered plans, household rules, and payment-method requirements can change the final amount. Treat the index as a research tool and confirm a purchase on the provider’s official pricing page.</p>
-          <p><strong>Freshness.</strong> Exchange rates are fetched from a live USD market-rate endpoint on load, every 30 minutes while open, and after the device reconnects. The FX badge reports the provider’s own update time; if both live providers fail, the app clearly falls back to its bundled snapshot. Subscription prices are rechecked from official source pages on a schedule, written to the site catalog, and reloaded by this page on open and every 30 minutes. Each price keeps its source-check date or historical/unverified status. A current source check for one plan does not refresh other markets. Rankings require matching product, billing, channel, tax, eligibility and commitment metadata. Missing data means unverified or untracked, not necessarily unavailable.</p>
+          <p><strong>Freshness.</strong> Exchange rates are fetched from a live USD market-rate endpoint on load, every 30 minutes while open, and after the device reconnects. The FX badge reports the provider’s own update time; if both live providers fail, the app clearly falls back to its bundled snapshot. Subscription prices are rechecked from official source pages every day, written to the site catalog, and reloaded by this page on open and every 30 minutes. The catalog date and each service date come from those source checks. Each price keeps its own checked date. If prices in view were checked on different days, the latest date is shown with a count of older prices. Rankings require matching product, billing, channel, tax, eligibility and commitment metadata. A country with no official price is marked unavailable. A country that has not been checked yet is marked not yet checked.</p>
         </div>
         <ul class="method-list">
           <li>Cheapest and highest highlights follow your active filters.</li>
-          <li>Missing plans remain N/A instead of being estimated.</li>
+          <li>Missing official prices are marked unavailable or not yet checked, never estimated.</li>
           <li>Duplicate country records are removed automatically.</li>
           <li>Official provider links are available for every service.</li>
         </ul>

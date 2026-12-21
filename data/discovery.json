@@ -1,0 +1,25 @@
+{
+  "notes": "Candidate services similar to the current catalog. The daily updater fetches each official pricing URL and adds a service only when a plan name and amount can be read from that page.",
+  "services": [
+    {"id": "duolingo", "name": "Duolingo Super", "category": "Other", "emoji": "🦉", "sourceUrl": "https://www.duolingo.com/super", "similarTo": ["grammarly"]},
+    {"id": "discordnitro", "name": "Discord Nitro", "category": "Other", "emoji": "💬", "sourceUrl": "https://discord.com/nitro", "similarTo": ["twitch"]},
+    {"id": "linkedinpremium", "name": "LinkedIn Premium", "category": "Productivity", "emoji": "💼", "sourceUrl": "https://premium.linkedin.com/", "similarTo": ["grammarly"]},
+    {"id": "calm", "name": "Calm", "category": "Other", "emoji": "😌", "sourceUrl": "https://www.calm.com/freetrial/pricing", "similarTo": ["headspace"]},
+    {"id": "headspace", "name": "Headspace", "category": "Other", "emoji": "🧠", "sourceUrl": "https://www.headspace.com/subscriptions", "similarTo": ["calm"]},
+    {"id": "youtubetv", "name": "YouTube TV", "category": "Streaming", "emoji": "📺", "sourceUrl": "https://tv.youtube.com/welcome/", "similarTo": ["yt", "hulu"]},
+    {"id": "kindleunlimited", "name": "Kindle Unlimited", "category": "Membership", "emoji": "📚", "sourceUrl": "https://www.amazon.com/kindleunlimited", "similarTo": ["audible", "amazon"]},
+    {"id": "twitchturbo", "name": "Twitch Turbo", "category": "Streaming", "emoji": "🟣", "sourceUrl": "https://www.twitch.tv/turbo", "similarTo": ["yt"]},
+    {"id": "nordvpn", "name": "NordVPN", "category": "Other", "emoji": "🔒", "sourceUrl": "https://nordvpn.com/pricing/", "similarTo": ["mullvad"]},
+    {"id": "nytimes", "name": "The New York Times", "category": "Other", "emoji": "📰", "sourceUrl": "https://www.nytimes.com/subscription", "similarTo": []},
+    {"id": "strava", "name": "Strava", "category": "Other", "emoji": "🏃", "sourceUrl": "https://www.strava.com/subscribe", "similarTo": []},
+    {"id": "masterclass", "name": "MasterClass", "category": "Other", "emoji": "🎓", "sourceUrl": "https://www.masterclass.com/pricing", "similarTo": []},
+    {"id": "babbel", "name": "Babbel", "category": "Other", "emoji": "🗣️", "sourceUrl": "https://www.babbel.com/pricing", "similarTo": ["duolingo"]},
+    {"id": "googleworkspace", "name": "Google Workspace", "category": "Productivity", "emoji": "📧", "sourceUrl": "https://workspace.google.com/pricing", "similarTo": ["ms365", "goog1"]},
+    {"id": "figma", "name": "Figma", "category": "Productivity", "emoji": "🎨", "sourceUrl": "https://www.figma.com/pricing/", "similarTo": ["canva"]},
+    {"id": "slack", "name": "Slack", "category": "Productivity", "emoji": "💼", "sourceUrl": "https://slack.com/pricing", "similarTo": ["notion", "zoom"]},
+    {"id": "expressvpn", "name": "ExpressVPN", "category": "Other", "emoji": "🛡️", "sourceUrl": "https://www.expressvpn.com/order", "similarTo": ["mullvad", "nordvpn"]},
+    {"id": "everand", "name": "Everand", "category": "Membership", "emoji": "📖", "sourceUrl": "https://www.everand.com/pricing", "similarTo": ["audible"]},
+    {"id": "skillshare", "name": "Skillshare", "category": "Other", "emoji": "✏️", "sourceUrl": "https://www.skillshare.com/pricing", "similarTo": ["masterclass"]},
+    {"id": "courseraplus", "name": "Coursera Plus", "category": "Other", "emoji": "🎓", "sourceUrl": "https://www.coursera.org/courseraplus", "similarTo": ["masterclass"]}
+  ]
+}

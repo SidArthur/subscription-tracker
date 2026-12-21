@@ -66,17 +66,30 @@ SPOTIFY_PLAN_ALIASES = {
     "standard": ["standard", "premium standard"],
     "platinum": ["platinum", "premium platinum"],
     "duo": ["duo", "premium duo"],
-    "family": ["family", "premium family"],
-    "student": ["student", "premium student"],
-    "studentstandard": ["student", "premium student"],
+    "family": ["family", "premium family", "familiar", "famille", "familia"],
+    "student": ["student", "premium student", "estudiantes", "étudiants", "etudiants"],
 }
 SPOTIFY_PLAN_KEYS = {
     "individual": "individual",
+    "personnel": "individual",
+    "individuel": "individual",
     "standard": "standard",
     "platinum": "platinum",
     "duo": "duo",
     "family": "family",
+    "familiar": "family",
+    "famille": "family",
+    "familia": "family",
     "student": "student",
+    "estudiantes": "student",
+    "étudiants": "student",
+    "etudiants": "student",
+    "premium individual": "individual",
+    "premium duo": "duo",
+    "premium familiar": "family",
+    "premium family": "family",
+    "premium para estudiantes": "student",
+    "premium student": "student",
 }
 
 
@@ -303,15 +316,16 @@ def parse_spotify(html: str) -> dict[str, float]:
             prices["individual"] = amount
         if key == "individual":
             prices.setdefault("standard", amount)
-        if key == "student":
-            prices["studentstandard"] = amount
-
     # Plan cards show the trial first and the regular price immediately after it.
-    for match in re.finditer(r">\s*(Individual|Standard|Platinum|Duo|Family|Student)\s*</h3>(.{0,700})", html, re.I | re.S):
+    for match in re.finditer(
+        r">\s*(Individual|Personnel|Individuel|Standard|Platinum|Duo|Family|Familiar|Famille|Familia|Student|Estudiantes|Étudiants|Etudiants)\s*</h3>(.{0,900})",
+        html,
+        re.I | re.S,
+    ):
         key = SPOTIFY_PLAN_KEYS.get(match.group(1).lower())
         window = re.sub(r"<[^>]+>", " ", match.group(2))
         remember(key, money_amount(window))
-    for header, raw in re.findall(r'"header"\s*:\s*"(?:Premium )?([^"]+)"\s*,\s*"subheaderPrice"\s*:\s*"([^"]+)"', html):
+    for header, raw in re.findall(r'"header"\s*:\s*"(?:Premium )?(?:para )?([^"]+)"\s*,\s*"subheaderPrice"\s*:\s*"([^"]+)"', html):
         key = SPOTIFY_PLAN_KEYS.get(header.strip().lower())
         if key and key not in prices:
             remember(key, money_amount(raw))
@@ -374,6 +388,7 @@ def load_page(url: str) -> dict:
 
 
 def update_price(price: dict, page: dict) -> str:
+    price["recheckedAt"] = TODAY
     if not page.get("ok"):
         return "fetch_failed"
     if page.get("redirected_off_brand"):
@@ -385,6 +400,8 @@ def update_price(price: dict, page: dict) -> str:
     parsed = None
     if page.get("spotify"):
         tier = str(price.get("tierId") or "").lower()
+        if tier == "studentstandard":
+            tier = "student"
         if tier in page["spotify"]:
             parsed = page["spotify"][tier]
     if parsed is None:
@@ -448,7 +465,19 @@ def dedupe_sources(audit: dict) -> None:
 
 
 def main() -> None:
+    from expand import (
+        apply_data_fixes,
+        coverage_report,
+        discover_services,
+        discover_tiers,
+        expand_spotify,
+        mark_existing_availability,
+    )
+
     catalog = json.loads(CATALOG_PATH.read_text())
+    fixes = apply_data_fixes(catalog)
+    if fixes:
+        log("Applied data fixes: " + "; ".join(fixes))
     fx, fx_provider, fx_stamp = fetch_fx()
     catalog["bundledFx"] = {**catalog.get("bundledFx", {}), **fx}
     catalog["fxUpdatedAt"] = fx_stamp
@@ -496,6 +525,7 @@ def main() -> None:
         "pricesReconfirmed": 0,
         "pricesUnconfirmed": 0,
         "pricesSkipped": 0,
+        "pricesRechecked": 0,
         "changes": [],
     }
 
@@ -507,6 +537,7 @@ def main() -> None:
                 summary["pricesSkipped"] += 1
                 continue
             result = update_price(price, page)
+            summary["pricesRechecked"] += 1
             if result == "changed":
                 summary["pricesChanged"] += 1
                 confirmed += 1
@@ -534,13 +565,39 @@ def main() -> None:
             note = f" Auto-checked {TODAY}: {confirmed}/{total} recorded prices reconfirmed or updated from source pages."
             if note.strip() not in (audit.get("notes") or ""):
                 audit["notes"] = ((audit.get("notes") or "") + note).strip()
+        else:
+            audit["recheckedAt"] = TODAY
+
+    parsers = {
+        "parse_spotify": parse_spotify,
+        "extract_json_ld_offers": extract_json_ld_offers,
+        "nearby_amount": nearby_amount,
+        "money_amount": money_amount,
+    }
+    discovery_summary = discover_services(catalog, load_page, parsers, TODAY, log)
+    tier_summary = discover_tiers(catalog, pages, parsers, TODAY, log)
+    spotify_summary = expand_spotify(catalog, load_page, TODAY, log)
+    apply_data_fixes(catalog)
+    mark_existing_availability(catalog, TODAY)
+    coverage = coverage_report(catalog)
+    (ROOT / "data" / "coverage.json").write_text(json.dumps(coverage, indent=2, ensure_ascii=False) + "\n")
 
     catalog["checkedAt"] = TODAY
     catalog["generatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     catalog["catalog"]["lastUpdated"] = TODAY
     catalog["updateSummary"] = {key: summary[key] for key in summary if key != "changes"}
+    catalog["discoverySummary"] = discovery_summary
+    catalog["tierDiscoverySummary"] = {"tiersAdded": len(tier_summary.get("tiersAdded") or [])}
+    catalog["spotifyExpansion"] = spotify_summary
+    catalog["coverage"] = {
+        "countriesInRegistry": coverage["countriesInRegistry"],
+        "unMembers": coverage["unMembers"],
+        "unMembersWithAnyOfficialPrice": coverage["unMembersWithAnyOfficialPrice"],
+        "distinctMarketsWithAnyOfficialPrice": coverage["distinctMarketsWithAnyOfficialPrice"],
+        "serviceCountryPairs": coverage["serviceCountryPairs"],
+    }
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
-    REPORT_PATH.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    REPORT_PATH.write_text(json.dumps({**summary, "discovery": discovery_summary, "tiers": tier_summary, "spotifyExpansion": spotify_summary, "coverage": coverage, "fixes": fixes}, indent=2, ensure_ascii=False))
     log(json.dumps(catalog["updateSummary"], indent=2))
     log(f"Wrote {CATALOG_PATH}")
 

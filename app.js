@@ -11,6 +11,7 @@ let SERVICE_AUDITS = [];
 let CAT_ORDER = [];
 let CAT_EMOJI = {};
 let catalogMeta = {generatedAt: "", checkedAt: ""};
+let COUNTRIES = [];
 let catalogRefreshPromise = null;
 let svc = null;
 let ui = null;
@@ -23,9 +24,27 @@ if (!["127.0.0.1", "localhost"].includes(location.hostname)) {
 }
 
 function catalogCheckedLabel(){
-  const checked = catalogMeta.checkedAt || catalogMeta.generatedAt || D.lastUpdated;
-  const status = catalogMeta.updateSummary ? `${catalogMeta.updateSummary.pricesChanged || 0} updated` : (svc?.audit?.auditStatus || "catalog");
-  return checked ? `Prices · ${checked} · ${status}` : "Pricing snapshot";
+  return "Reload catalog";
+}
+
+function priceDates(service){
+  const dates = [];
+  (service?.countries || []).forEach(market => {
+    Object.values(market.priceMeta || {}).forEach(meta => {
+      const date = meta.recheckedAt || meta.verifiedAt;
+      if (date) dates.push(date);
+    });
+  });
+  return dates;
+}
+
+function describePriceDates(dates){
+  const unique = [...new Set(dates.filter(Boolean))].sort();
+  if (!unique.length) return {latest: catalogMeta.checkedAt || D.lastUpdated || "", older: 0, label: "No checked price date"};
+  const latest = unique[unique.length - 1];
+  const older = dates.filter(date => date && date < latest).length;
+  const label = older ? `${latest} · ${older} ${older === 1 ? "price" : "prices"} older` : latest;
+  return {latest, older, label};
 }
 
 function liveFxActive(){
@@ -58,8 +77,19 @@ function installCatalog(catalog){
   catalogMeta = {
     generatedAt: catalog.generatedAt || "",
     checkedAt: catalog.checkedAt || catalog.catalog?.lastUpdated || "",
-    updateSummary: catalog.updateSummary || null
+    updateSummary: catalog.updateSummary || null,
+    coverage: catalog.coverage || null
   };
+  COUNTRIES = catalog.countries?.countries || COUNTRIES;
+}
+
+async function loadCountries(){
+  try {
+    const response = await fetch("data/countries.json", {cache: "no-store"});
+    if (!response.ok) return;
+    const data = await response.json();
+    if (Array.isArray(data.countries) && data.countries.length) COUNTRIES = data.countries;
+  } catch (error) {}
 }
 
 async function fetchCatalogCandidate(url){
@@ -94,6 +124,7 @@ function bindAppEvents(){
   $("periodFilter").addEventListener("change", e => { ui.period = e.target.value; rerenderData(); });
   $("evidenceFilter").addEventListener("change", e => { ui.evidence = e.target.value; rerenderData(); });
   $("displayFilter").addEventListener("change", e => { ui.display = e.target.value; renderResults(); syncURL(); });
+  $("availabilityFilter").addEventListener("change", e => { ui.availability = e.target.value; rerenderData(); });
   document.querySelectorAll(".modal").forEach(modal => modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal.id); }));
   document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".modal.open").forEach(m => closeModal(m.id)); toggleSidebar(false); } });
 }
@@ -119,6 +150,7 @@ function applyLoadedCatalog(catalog, announce){
       tier: params.get("tier") || "",
       period: ["billed", "monthly", "annual"].includes(params.get("period")) ? params.get("period") : "monthly",
       display: ["both", "usd", "local"].includes(params.get("display")) ? params.get("display") : "both",
+      availability: ["all", "priced", "unavailable", "unchecked"].includes(params.get("availability")) ? params.get("availability") : "all",
       sort: {col: "country", dir: "asc"},
       compare: new Set()
     };
@@ -164,6 +196,10 @@ if(!customData.countries || typeof customData.countries!=='object') customData.c
 
 function brand(id){ return BRANDS[id] || {color:'#5b52e8', bg:'rgba(91,82,232,.10)', emoji:'📋'}; }
 const countryKey=name=>({uae:'united arab emirates','united states of america':'united states','türkiye':'turkey'}[String(name).trim().toLowerCase()]||String(name).trim().toLowerCase());
+function registryCountry(name){
+  const key=countryKey(name);
+  return COUNTRIES.find(country=>countryKey(country.name)===key||(country.aliases||[]).some(alias=>countryKey(alias)===key));
+}
 function applyServiceAudits(){
   const knownMarkets=new Map(D.services.flatMap(s=>s.countries).map(c=>[countryKey(c.c),c]));
   D.services.forEach(s=>s.countries.forEach(c=>{c.priceMeta={};Object.keys(c.p).forEach(id=>c.priceMeta[id]={status:'historical',snapshot:D.lastUpdated,notes:'Historical snapshot; current price and availability not verified.'});}));
@@ -172,14 +208,30 @@ function applyServiceAudits(){
     if(!service){service={id:a.id,name:a.name,cat:a.category,emoji:a.emoji||'◫',tiers:[],countries:[]};D.services.push(service);}
     service.audit=a;service.name=a.name||service.name;
     (a.prices||[]).forEach(p=>{
+      if(p.tierId==='studentstandard'){p={...p,tierId:'student',tierName:'Student'};}
       if(!Number.isFinite(p.amount)||p.amount<0||!p.sourceUrl||!p.verifiedAt)return;
       let tier=service.tiers.find(t=>t.id===p.tierId);
       if(!tier){tier={id:p.tierId,name:p.tierName,billing:p.billing};service.tiers.push(tier);}
-      let market=service.countries.find(c=>countryKey(c.c)===countryKey(p.country)&&c.cur===p.currency);
-      if(!market){const known=knownMarkets.get(countryKey(p.country))||{};market={c:p.country,fl:known.fl||'🌐',r:known.r||p.region||'Other',cur:p.currency,sym:p.symbol||known.sym||p.currency+' ',p:{},priceMeta:{}};service.countries.push(market);}
+      const registered=registryCountry(p.country);
+      const countryName=registered?.name||p.country;
+      let market=service.countries.find(c=>countryKey(c.c)===countryKey(countryName)&&c.cur===p.currency);
+      if(!market){const known=knownMarkets.get(countryKey(countryName))||{};market={c:countryName,fl:registered?.flag||known.fl||'🌐',r:registered?.region||known.r||p.region||'Other',cur:p.currency,sym:p.symbol||registered?.symbol||known.sym||p.currency+' ',p:{},priceMeta:{}};service.countries.push(market);}
       const historical=market.p[tier.id];
       market.p[tier.id]=p.amount;
+      market.availabilityStatus='priced';
       market.priceMeta[tier.id]={...p,status:'verified',historicalAmount:historical};
+    });
+    const availability=a.availability||{};
+    COUNTRIES.forEach(country=>{
+      const existing=service.countries.find(c=>countryKey(c.c)===countryKey(country.name));
+      const record=availability[country.name]||{};
+      if(existing&&Object.values(existing.priceMeta||{}).some(meta=>meta.status==='verified')){
+        existing.availabilityStatus='priced';
+        return;
+      }
+      const status=record.status==='unavailable'?'unavailable':record.status==='available'?'priced':'unchecked';
+      if(existing){existing.availabilityStatus=status;existing.availability=record;return;}
+      service.countries.push({c:country.name,fl:country.flag,r:country.region,cur:country.currency,sym:country.symbol,p:{},priceMeta:{},availabilityStatus:status,availability:record});
     });
     [...(a.existingCellAudit||[]),...(a.cellAudit||[]),...(a.unresolvedCells||[])].forEach(cell=>{
       const market=service.countries.find(c=>countryKey(c.c)===countryKey(cell.country)&&(!cell.currency&&!cell.originalCurrency||c.cur===(cell.currency||cell.originalCurrency)));
@@ -239,9 +291,17 @@ const persistCustom=()=>{try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(cust
 
 const marketKey=c=>c.c+'|'+c.cur;
 function visibleTiers(){return ui.tier?svc.tiers.filter(t=>t.id===ui.tier):svc.tiers}
+function marketAvailability(market){
+  if(market.availabilityStatus)return market.availabilityStatus;
+  if(visibleTiers().some(tier=>verifiedPrice(market,tier)))return 'priced';
+  return 'unchecked';
+}
 function filteredMarkets(){
   const q=ui.search.trim().toLowerCase();
-  return svc.countries.filter(c=>(!q||c.c.toLowerCase().includes(q)||c.cur.toLowerCase().includes(q))&&(!ui.region||c.r===ui.region)&&(ui.evidence!=='verified'||visibleTiers().some(t=>verifiedPrice(c,t))));
+  return svc.countries.filter(c=>{
+    const availability=marketAvailability(c);
+    return (!q||c.c.toLowerCase().includes(q)||c.cur.toLowerCase().includes(q))&&(!ui.region||c.r===ui.region)&&(ui.availability==='all'||ui.availability===availability)&&(ui.evidence!=='verified'||availability!=='priced'||visibleTiers().some(t=>verifiedPrice(c,t)));
+  });
 }
 function primaryTier(){return svc.tiers.find(t=>t.id===ui.tier)||svc.tiers.find(t=>svc.countries.some(c=>comparisonKey(c,t)))||svc.tiers[0]||{id:'unverified',name:'No verified plan',billing:'monthly'}}
 function priceMeta(market,tier){return market.priceMeta?.[tier.id]||{status:'historical'};}
@@ -255,7 +315,8 @@ function comparisonValue(market,tier){
 function safeLink(url){try{const u=new URL(url);return u.protocol==='https:'?esc(u.href):''}catch{return ''}}
 function priceStatusHTML(market,tier){
   const m=priceMeta(market,tier),verified=verifiedPrice(market,tier),url=safeLink(m.sourceUrl);
-  const label=verified?`Verified${m.availability==='legacy_existing_subscribers_only'?' · existing subscribers only':m.priceKind==='addon'?' · add-on only':''} ${esc(m.verifiedAt)}`:m.status==='custom'?'User-entered · unverified':'Historical · not verified';
+  const checked=m.recheckedAt||m.verifiedAt;
+  const label=verified?`Checked ${esc(checked)}${m.availability==='legacy_existing_subscribers_only'?' · existing subscribers only':m.priceKind==='addon'?' · add-on only':''}`:m.status==='custom'?'User-entered · unverified':'Historical · not verified';
   const details=verified?[m.tierName&&m.tierName!==tier.name?'Published plan: '+m.tierName:'',m.channel,m.tax==='included'?'Tax included':m.tax==='excluded'?'Tax extra':'Tax treatment unknown',m.eligibility,m.commitment,m.notes].filter(Boolean).join(' · '):(m.notes||'Current price and availability not verified.');
   return `<div class="audit-status ${verified?'verified':'unverified'}">${url?`<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`:label}</div><div class="price-local audit-note">${esc(details)}</div>`;
 }
@@ -283,8 +344,17 @@ function deltaHTML(value,tier,market){
   return `<div class="price-delta ${cls}">${pct<0?'↓':'↑'} ${Math.abs(pct).toFixed(0)}% vs US advertised</div>`;
 }
 function priceHTML(market,tier,ranges){
+  const availability=marketAvailability(market);
+  const verified=verifiedPrice(market,tier);
+  if(!verified&&availability==='unavailable'){
+    const checked=market.availability?.checkedAt?` · checked ${esc(market.availability.checkedAt)}`:'';
+    const url=safeLink(market.availability?.sourceUrl);
+    const historical=market.p[tier.id]!=null?`<div class="price-local">Earlier record kept, not a current offer</div>`:'';
+    return `<div class="status-unavailable">Unavailable in this country${checked}</div>${historical}${url?`<div class="price-local"><a href="${url}" target="_blank" rel="noreferrer">Official source ↗</a></div>`:''}`;
+  }
+  if(!verified&&availability==='unchecked'&&market.p[tier.id]==null)return '<div class="status-unchecked">Not yet checked</div>';
   if(ui.evidence==='verified'&&!verifiedPrice(market,tier))return '<span class="na">Unverified price hidden</span>';
-  const raw=market.p[tier.id];if(raw==null)return '<span class="na">Not verified / not tracked</span>';
+  const raw=market.p[tier.id];if(raw==null)return '<span class="na">No official price for this plan</span>';
   tier=effectiveTier(market,tier);
   const note=verifiedPrice(market,tier)?null:market.priceNotes?.[tier.id];
   const local=normalizeLocal(raw,tier),usd=toUSD(local,market.cur),range=ranges[tier.id];
@@ -303,8 +373,22 @@ function renderCoverage(){
   const currencies=new Set(D.services.flatMap(s=>s.countries.map(c=>c.cur))).size;
   const verified=D.services.reduce((n,s)=>n+s.countries.reduce((n,c)=>n+Object.values(c.priceMeta||{}).filter(m=>m.status==='verified').length,0),0);
   const restricted=D.services.reduce((n,s)=>n+s.countries.reduce((n,c)=>n+Object.values(c.priceMeta||{}).filter(m=>m.status==='verified'&&(m.excludeFromNewSubscriberRanking||m.priceKind==='addon')).length,0),0);
-  $('coverageSummary').innerHTML=`<b>${D.services.length}</b> services <span>·</span> <b>${entries.toLocaleString()}</b> market records <span>·</span> <b>${currencies}</b> currencies <span>·</span> <b>${verified-restricted}</b> verified eligible offers <span>·</span> <b>${restricted}</b> restricted/add-on offers`;
+  const coverage=catalogMeta.coverage||{};
+  const un=coverage.unMembersWithAnyOfficialPrice;
+  const pairs=coverage.serviceCountryPairs||{};
+  const countryLine=un?` · <b>${un}/${coverage.unMembers||193}</b> UN members priced`:'';
+  $('coverageSummary').innerHTML=`<b>${D.services.length}</b> services <span>·</span> <b>${verified.toLocaleString()}</b> verified prices${countryLine}`;
   $('snapshotBadge').textContent=catalogCheckedLabel();
+  renderPriceDate();
+}
+function renderPriceDate(service){
+  const dates=priceDates(service||null);
+  const catalogDates=D.services.flatMap(item=>priceDates(item));
+  const catalogDate=describePriceDates(catalogDates);
+  const serviceDate=service?describePriceDates(priceDates(service)):catalogDate;
+  const shown=service?serviceDate:catalogDate;
+  $('priceDateValue').textContent=shown.latest||'date unavailable';
+  $('priceDateDetail').textContent=shown.older?`${shown.older} ${shown.older===1?'price is':'prices are'} older than ${shown.latest}`:(catalogDate.latest?`Catalog checked ${catalogDate.latest}`:'');
 }
 function coverageLabel(service){
   if(service.audit)return `${service.countries.reduce((n,c)=>n+Object.values(c.priceMeta||{}).filter(m=>m.status==='verified').length,0)} verified prices`;
@@ -334,7 +418,12 @@ function auditSummaryHTML(){
 function renderHero(){
   const source=SOURCE_META[svc.id]||svc.audit?.sources?.[0],regions=new Set(svc.countries.map(c=>c.r)).size,currencies=new Set(svc.countries.map(c=>c.cur)).size;
   const sourceButton=source&&safeLink(source.url)?`<a class="btn btn-secondary" href="${safeLink(source.url)}" target="_blank" rel="noreferrer">Official pricing ↗</a>`:'';
-  $('serviceHero').innerHTML=`<div class="hero-copy"><div class="eyebrow">${esc(svc.cat)} price index</div><div class="hero-title-row"><div class="hero-service-icon">${esc(svc.emoji)}</div><h1 id="serviceTitle">${esc(svc.name)}</h1></div><p class="hero-description">${!svc.countries.length?'No verified price is currently recorded for this service. See the evidence audit below for the verification gap.':svc.description?esc(svc.description):`Explore tracked prices across ${svc.countries.length} ${svc.countries.length===1?'market':'markets'}, normalized with live exchange rates. Historical rows remain visible and are explicitly labeled. Only verified equivalent offers enter rankings; untracked markets are not evidence of unavailability.`}</p>${svc.id==='hulu'?huluSourcesHTML():''}${auditSummaryHTML()}<div class="hero-meta"><span class="hero-chip">🌍 ${svc.countries.length} ${svc.countries.length===1?'market':'markets'}</span><span class="hero-chip">◫ ${svc.tiers.length} ${svc.tiers.length===1?'paid plan':'paid plans'}</span><span class="hero-chip">◌ ${regions} ${regions===1?'region':'regions'}</span><span class="hero-chip">¤ ${currencies} ${currencies===1?'currency':'currencies'}</span><span class="hero-chip">✓ ${esc(coverageLabel(svc))}</span><span class="hero-chip">${svc.audit?'Audit ' + esc(svc.audit.checkedAt):'Historical snapshot ' + esc(D.lastUpdated)}</span></div></div><div class="hero-actions">${sourceButton}<button class="btn btn-primary" type="button" onclick="shareView()">Share this view ↗</button></div>`;
+  const dates=describePriceDates(priceDates(svc));
+  const priced=svc.countries.filter(c=>marketAvailability(c)==='priced').length;
+  const unavailable=svc.countries.filter(c=>marketAvailability(c)==='unavailable').length;
+  const unchecked=svc.countries.filter(c=>marketAvailability(c)==='unchecked').length;
+  $('serviceHero').innerHTML=`<div class="hero-copy"><div class="eyebrow">${esc(svc.cat)} price index</div><div class="hero-title-row"><div class="hero-service-icon">${esc(svc.emoji)}</div><h1 id="serviceTitle">${esc(svc.name)}</h1></div><div class="hero-price-date"><span>Prices as of</span>${esc(dates.label)}</div><p class="hero-description">${svc.description?esc(svc.description):`Official prices are shown with their checked date. Countries without an official price are marked unavailable. Countries that have not been checked remain labeled not yet checked.`}</p>${svc.id==='hulu'?huluSourcesHTML():''}${auditSummaryHTML()}<div class="hero-meta"><span class="hero-chip">🌍 ${priced} priced</span><span class="hero-chip">⊘ ${unavailable} unavailable</span><span class="hero-chip">? ${unchecked} not yet checked</span><span class="hero-chip">◫ ${svc.tiers.length} ${svc.tiers.length===1?'paid plan':'paid plans'}</span><span class="hero-chip">◌ ${regions} ${regions===1?'region':'regions'}</span><span class="hero-chip">¤ ${currencies} ${currencies===1?'currency':'currencies'}</span></div></div><div class="hero-actions">${sourceButton}<button class="btn btn-primary" type="button" onclick="shareView()">Share this view ↗</button></div>`;
+  renderPriceDate(svc);
 }
 function renderMetrics(){
   const markets=filteredMarkets(),tier=primaryTier();
@@ -349,14 +438,15 @@ function renderMetrics(){
 }
 function renderTierFilter(){
   $('tierFilter').innerHTML='<option value="">All plans</option>'+svc.tiers.map(t=>`<option value="${t.id}"${ui.tier===t.id?' selected':''}>${esc(t.name)}</option>`).join('');
-  $('evidenceFilter').value=ui.evidence;$('periodFilter').value=ui.period;$('displayFilter').value=ui.display;$('regionFilter').value=ui.region;$('countrySearch').value=ui.search;
+  $('evidenceFilter').value=ui.evidence;$('periodFilter').value=ui.period;$('displayFilter').value=ui.display;$('regionFilter').value=ui.region;$('countrySearch').value=ui.search;$('availabilityFilter').value=ui.availability||'all';
 }
 function renderResults(){
   const tiers=visibleTiers(),markets=filteredMarkets(),ranges=marketRanges(markets,tiers),sorted=sortedMarkets(markets),rankTier=primaryTier();
   const ranked=[...markets].filter(c=>comparisonValue(c,rankTier)!=null).sort((a,b)=>comparisonValue(a,rankTier)-comparisonValue(b,rankTier));
   const ranks=new Map(ranked.map((c,i)=>[marketKey(c),i+1]));
   $('workspaceSubtitle').textContent=`${svc.name} · ${ui.period==='monthly'?'monthly equivalents':ui.period==='annual'?'annual equivalents':'published billing periods'}`;
-  $('resultsMeta').innerHTML=`<span><b>${sorted.length}</b> of ${svc.countries.length} markets</span><span>Verified eligible ranking by <b>${esc(rankTier.name)}</b></span><div class="legend"><span><i class="legend-dot green"></i>Lowest</span><span><i class="legend-dot red"></i>Highest</span></div>`;
+  const viewDates=describePriceDates(sorted.flatMap(market=>Object.values(market.priceMeta||{}).map(meta=>meta.recheckedAt||meta.verifiedAt).filter(Boolean)));
+  $('resultsMeta').innerHTML=`<span><b>${sorted.length}</b> of ${svc.countries.length} countries</span><span>Prices as of <b>${esc(viewDates.latest||'—')}</b>${viewDates.older?` · ${viewDates.older} older`:''}</span><div class="legend"><span><i class="legend-dot green"></i>Lowest</span><span><i class="legend-dot red"></i>Highest</span></div>`;
   $('thead').innerHTML=`<tr><th class="no-sort compare-cell"><span class="sr-only">Compare</span></th><th class="no-sort">Rank</th><th onclick="setSort('country')" class="${ui.sort.col==='country'?'s'+ui.sort.dir:''}">Market</th><th onclick="setSort('region')" class="${ui.sort.col==='region'?'s'+ui.sort.dir:''}">Region</th>${tiers.map(t=>`<th onclick="setSort('${t.id}')" class="${ui.sort.col===t.id?'s'+ui.sort.dir:''}">${esc(t.name)}<span class="billing-note">${ui.period==='billed'?'see price billing notes':ui.period==='monthly'?'monthly equivalent':'annual equivalent'}</span></th>`).join('')}</tr>`;
   if(!sorted.length){
     const empty=`<div class="empty-state"><div class="empty-icon">⌕</div><h3>No markets found</h3><p>Try a different country, currency, region, or plan.</p></div>`;
@@ -388,7 +478,7 @@ function openCompare(){
   openModal('moCompare');
 }
 function syncURL(){
-  const p=new URLSearchParams();p.set('service',svc.id);if(ui.evidence==='verified')p.set('evidence','verified');if(ui.search)p.set('q',ui.search);if(ui.region)p.set('region',ui.region);if(ui.tier)p.set('tier',ui.tier);if(ui.period!=='monthly')p.set('period',ui.period);if(ui.display!=='both')p.set('display',ui.display);
+  const p=new URLSearchParams();p.set('service',svc.id);if(ui.evidence==='verified')p.set('evidence','verified');if(ui.search)p.set('q',ui.search);if(ui.region)p.set('region',ui.region);if(ui.tier)p.set('tier',ui.tier);if(ui.period!=='monthly')p.set('period',ui.period);if(ui.display!=='both')p.set('display',ui.display);if(ui.availability&&ui.availability!=='all')p.set('availability',ui.availability);
   history.replaceState(null,'',`${location.pathname}?${p.toString()}`);
 }
 async function shareView(){
@@ -502,7 +592,7 @@ async function fetchLiveFX(manual=false){
 }
 
 
-refreshCatalog().then(() => {
+loadCountries().then(() => refreshCatalog()).then(() => {
   fetchLiveFX();
   setInterval(() => fetchLiveFX(), FX_REFRESH_MS);
   setInterval(() => refreshCatalog(), CATALOG_REFRESH_MS);
