@@ -1,13 +1,13 @@
 {
   "countriesInRegistry": 204,
   "unMembers": 193,
-  "unMembersWithAnyOfficialPrice": 186,
+  "unMembersWithAnyOfficialPrice": 191,
   "territoriesInRegistry": 11,
-  "distinctMarketsWithAnyOfficialPrice": 197,
+  "distinctMarketsWithAnyOfficialPrice": 202,
   "serviceCountryPairs": {
-    "priced": 743,
-    "unavailable": 352,
-    "unchecked": 39501,
+    "priced": 916,
+    "unavailable": 353,
+    "unchecked": 39327,
     "total": 40596
   },
   "services": [
@@ -196,9 +196,9 @@
     {
       "id": "netflix",
       "name": "Netflix",
-      "pricedCountries": 6,
-      "unavailableCountries": 4,
-      "uncheckedCountries": 194
+      "pricedCountries": 175,
+      "unavailableCountries": 5,
+      "uncheckedCountries": 24
     },
     {
       "id": "disney",
@@ -805,9 +805,9 @@
     {
       "id": "kindleunlimited",
       "name": "Kindle Unlimited",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "medium",
@@ -833,9 +833,9 @@
     {
       "id": "wsj",
       "name": "The Wall Street Journal",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "bloomberg",
@@ -847,9 +847,9 @@
     {
       "id": "marketwatch",
       "name": "MarketWatch",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "sfchronicle",
@@ -1064,9 +1064,9 @@
     {
       "id": "identityguard",
       "name": "Identity Guard",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "arlo",
