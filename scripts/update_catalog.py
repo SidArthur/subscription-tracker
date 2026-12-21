@@ -627,7 +627,12 @@ def main() -> None:
     watchlist_summary = apply_watchlist(catalog, load_page, parsers, TODAY, log)
     discovery_summary = discover_services(catalog, load_page, parsers, TODAY, log)
     tier_summary = discover_tiers(catalog, pages, parsers, TODAY, log)
+    from country_sources import apply_availability_lists, expand_price_pages
+    official_sources = {"checkedAt": TODAY, "sourcesWorked": []}
+    apply_availability_lists(catalog, TODAY, official_sources)
+    expand_price_pages(catalog, TODAY, official_sources, render_google_one=True)
     country_summary = expand_countries(catalog, load_page_fast, parsers, TODAY, log, render_page=load_page)
+    country_summary["officialSources"] = {key: official_sources[key] for key in official_sources if key != "googleOneSupported"}
     apply_data_fixes(catalog)
     for audit in catalog.get("audits") or []:
         ensure_service(catalog, {

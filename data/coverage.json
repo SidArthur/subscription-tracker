@@ -5,9 +5,9 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 202,
   "serviceCountryPairs": {
-    "priced": 916,
-    "unavailable": 353,
-    "unchecked": 39327,
+    "priced": 1176,
+    "unavailable": 487,
+    "unchecked": 38933,
     "total": 40596
   },
   "services": [
@@ -189,9 +189,9 @@
     {
       "id": "max",
       "name": "HBO Max",
-      "pricedCountries": 3,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 201
+      "pricedCountries": 79,
+      "unavailableCountries": 83,
+      "uncheckedCountries": 42
     },
     {
       "id": "netflix",
@@ -203,16 +203,16 @@
     {
       "id": "disney",
       "name": "Disney+",
-      "pricedCountries": 5,
+      "pricedCountries": 66,
       "unavailableCountries": 0,
-      "uncheckedCountries": 199
+      "uncheckedCountries": 138
     },
     {
       "id": "appletv",
       "name": "Apple TV",
-      "pricedCountries": 13,
+      "pricedCountries": 19,
       "unavailableCountries": 58,
-      "uncheckedCountries": 133
+      "uncheckedCountries": 127
     },
     {
       "id": "hulu",
@@ -329,9 +329,9 @@
     {
       "id": "applemusic",
       "name": "Apple Music",
-      "pricedCountries": 16,
+      "pricedCountries": 21,
       "unavailableCountries": 20,
-      "uncheckedCountries": 168
+      "uncheckedCountries": 163
     },
     {
       "id": "amazonmusic",
@@ -406,16 +406,16 @@
     {
       "id": "applearcade",
       "name": "Apple Arcade",
-      "pricedCountries": 4,
+      "pricedCountries": 13,
       "unavailableCountries": 0,
-      "uncheckedCountries": 200
+      "uncheckedCountries": 191
     },
     {
       "id": "appleone",
       "name": "Apple One",
-      "pricedCountries": 1,
+      "pricedCountries": 11,
       "unavailableCountries": 63,
-      "uncheckedCountries": 140
+      "uncheckedCountries": 130
     },
     {
       "id": "luna",
@@ -427,9 +427,9 @@
     {
       "id": "goog1",
       "name": "Google One",
-      "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "pricedCountries": 91,
+      "unavailableCountries": 51,
+      "uncheckedCountries": 62
     },
     {
       "id": "icloud",
@@ -441,9 +441,9 @@
     {
       "id": "ms365",
       "name": "Microsoft 365",
-      "pricedCountries": 40,
+      "pricedCountries": 43,
       "unavailableCountries": 0,
-      "uncheckedCountries": 164
+      "uncheckedCountries": 161
     },
     {
       "id": "dropbox",
