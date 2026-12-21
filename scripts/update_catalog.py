@@ -332,6 +332,23 @@ def parse_spotify(html: str) -> dict[str, float]:
     return prices
 
 
+def extract_embedded_offers(html: str) -> list[tuple[str, float, str]]:
+    """Read plan names and amounts from embedded JSON on an official page."""
+    offers = []
+    patterns = [
+        r'"name"\s*:\s*"([^"]{2,48})"\s*,\s*"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?',
+        r'"title"\s*:\s*"([^"]{2,48})"\s*,\s*"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?',
+        r'"planName"\s*:\s*"([^"]{2,48})"\s*,\s*"amount"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?',
+        r'"displayName"\s*:\s*"([^"]{2,48})"\s*,\s*"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?',
+    ]
+    for pattern in patterns:
+        for name, raw in re.findall(pattern, html):
+            amount = parse_amount(raw)
+            if amount:
+                offers.append((name, amount, ""))
+    return offers
+
+
 def extract_json_ld_offers(html: str) -> list[tuple[str, float, str]]:
     offers = []
     for block in re.findall(r'(?is)<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', html):
@@ -383,7 +400,28 @@ def load_page(url: str) -> dict:
         "final_url": fetched["final_url"],
         "redirected_off_brand": redirected,
         "spotify": parse_spotify(html) if "spotify.com" in (urlparse(fetched["final_url"]).hostname or "") else {},
-        "offers": extract_json_ld_offers(html),
+        "offers": extract_json_ld_offers(html) + extract_embedded_offers(html),
+    }
+
+
+def load_page_fast(url: str) -> dict:
+    """Fetch an official page without a browser. Used for the country-coverage batch."""
+    if url.lower().endswith(".pdf"):
+        return {"url": url, "ok": False, "error": "pdf", "html": "", "text": "", "final_url": url}
+    try:
+        fetched = http_get(url, timeout=14)
+    except Exception as error:  # noqa: BLE001
+        return {"url": url, "ok": False, "error": str(error), "html": "", "text": "", "final_url": url}
+    html = fetched["body"]
+    return {
+        "url": url,
+        "ok": True,
+        "html": html,
+        "text": visible_text(html),
+        "final_url": fetched["final_url"],
+        "redirected_off_brand": host_changed(url, fetched["final_url"]),
+        "spotify": parse_spotify(html) if "spotify.com" in (urlparse(fetched["final_url"]).hostname or "") else {},
+        "offers": extract_json_ld_offers(html) + extract_embedded_offers(html),
     }
 
 
@@ -404,18 +442,26 @@ def update_price(price: dict, page: dict) -> str:
             tier = "student"
         if tier in page["spotify"]:
             parsed = page["spotify"][tier]
+    offer_amounts = []
     if parsed is None:
         for name, amount, offer_currency in page.get("offers") or []:
             if offer_currency and offer_currency != currency:
                 continue
             label = re.sub(r"[^a-z0-9+]+", " ", name.lower())
             if any(alias in label for alias in aliases if len(alias) >= 3):
-                parsed = amount
-                break
+                offer_amounts.append(amount)
+        unique_offers = list(dict.fromkeys(offer_amounts))
+        if len(unique_offers) == 1:
+            parsed = unique_offers[0]
     if parsed is None:
         parsed = nearby_amount(page["text"], aliases, currency)
 
-    dedicated = bool(page.get("spotify")) and str(price.get("tierId") or "").lower() in page["spotify"]
+    tier_key = str(price.get("tierId") or "").lower()
+    if tier_key == "studentstandard":
+        tier_key = "student"
+    dedicated = (bool(page.get("spotify")) and tier_key in page["spotify"]) or len(set(offer_amounts)) == 1
+    if parsed is not None and price.get("billing") == "annual" and current > 0 and parsed < current / 6:
+        return "unconfirmed"
     if dedicated and parsed is not None and abs(parsed - current) >= 0.009:
         # Amount changes are accepted only from a plan-specific parser.
         price["previousAmount"] = current
@@ -470,8 +516,10 @@ def main() -> None:
         coverage_report,
         discover_services,
         discover_tiers,
-        expand_spotify,
+        apply_watchlist,
+        expand_countries,
         mark_existing_availability,
+        seek_candidates,
     )
 
     catalog = json.loads(CATALOG_PATH.read_text())
@@ -574,9 +622,11 @@ def main() -> None:
         "nearby_amount": nearby_amount,
         "money_amount": money_amount,
     }
+    seek_summary = seek_candidates(load_page_fast, TODAY, log)
+    watchlist_summary = apply_watchlist(catalog, load_page_fast, parsers, TODAY, log)
     discovery_summary = discover_services(catalog, load_page, parsers, TODAY, log)
     tier_summary = discover_tiers(catalog, pages, parsers, TODAY, log)
-    spotify_summary = expand_spotify(catalog, load_page, TODAY, log)
+    country_summary = expand_countries(catalog, load_page_fast, parsers, TODAY, log)
     apply_data_fixes(catalog)
     mark_existing_availability(catalog, TODAY)
     coverage = coverage_report(catalog)
@@ -587,8 +637,16 @@ def main() -> None:
     catalog["catalog"]["lastUpdated"] = TODAY
     catalog["updateSummary"] = {key: summary[key] for key in summary if key != "changes"}
     catalog["discoverySummary"] = discovery_summary
-    catalog["tierDiscoverySummary"] = {"tiersAdded": len(tier_summary.get("tiersAdded") or [])}
-    catalog["spotifyExpansion"] = spotify_summary
+    catalog["seekSummary"] = seek_summary
+    catalog["watchlistSummary"] = {
+        "priced": len(watchlist_summary.get("priced") or []),
+        "unpriced": len(watchlist_summary.get("unpriced") or []),
+    }
+    catalog["tierDiscoverySummary"] = {"tiersAdded": [
+        {"service": item.get("service"), "tier": item.get("tier"), "name": item.get("tierName"), "country": item.get("country")}
+        for item in (tier_summary.get("tiersAdded") or [])
+    ]}
+    catalog["countryExpansion"] = country_summary
     catalog["coverage"] = {
         "countriesInRegistry": coverage["countriesInRegistry"],
         "unMembers": coverage["unMembers"],
@@ -596,8 +654,33 @@ def main() -> None:
         "distinctMarketsWithAnyOfficialPrice": coverage["distinctMarketsWithAnyOfficialPrice"],
         "serviceCountryPairs": coverage["serviceCountryPairs"],
     }
+    added_ids = {item.get("id") for item in discovery_summary.get("servicesAdded") or []}
+    report_services = []
+    for audit in catalog["audits"]:
+        if audit.get("id") not in added_ids:
+            continue
+        report_services.append({
+            "id": audit.get("id"),
+            "name": audit.get("name"),
+            "sourceUrl": (audit.get("sources") or [{}])[0].get("url"),
+            "plans": [
+                {"name": price.get("tierName"), "amount": price.get("amount"), "currency": price.get("currency"), "billing": price.get("billing")}
+                for price in audit.get("prices") or []
+            ],
+            "checkedAt": audit.get("checkedAt"),
+        })
+    discovery_summary = {**discovery_summary, "servicesAdded": report_services, "candidatesFound": seek_summary}
+    catalog["discoverySummary"] = discovery_summary
     CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
-    REPORT_PATH.write_text(json.dumps({**summary, "discovery": discovery_summary, "tiers": tier_summary, "spotifyExpansion": spotify_summary, "coverage": coverage, "fixes": fixes}, indent=2, ensure_ascii=False))
+    REPORT_PATH.write_text(json.dumps({
+        **summary,
+        "discovery": discovery_summary,
+        "tiers": tier_summary,
+        "countryExpansion": country_summary,
+        "watchlist": watchlist_summary,
+        "coverage": {key: coverage[key] for key in coverage if key != "services"},
+        "fixes": fixes,
+    }, indent=2, ensure_ascii=False))
     log(json.dumps(catalog["updateSummary"], indent=2))
     log(f"Wrote {CATALOG_PATH}")
 

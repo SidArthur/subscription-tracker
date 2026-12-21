@@ -1,5 +1,692 @@
 {
-  "updatedAt": null,
-  "notes": "Add services Sid has subscribed to here. Each entry needs an official source URL. The daily updater adds a service only when that official page publishes a plan price.",
-  "services": []
+  "updatedAt": "2026-12-21",
+  "notes": "Services Sid has subscribed to. The daily job adds each one. A price is recorded only when the official page publishes a plan amount.",
+  "services": [
+    {
+      "id": "mlsseasonpass",
+      "name": "MLS Season Pass",
+      "category": "Streaming",
+      "emoji": "⚽",
+      "sourceUrl": "https://tv.apple.com/channel/mls"
+    },
+    {
+      "id": "curiositystream",
+      "name": "Curiosity Stream",
+      "category": "Streaming",
+      "emoji": "🎬",
+      "sourceUrl": "https://curiositystream.com"
+    },
+    {
+      "id": "foxone",
+      "name": "FOX One",
+      "category": "Streaming",
+      "emoji": "📺",
+      "sourceUrl": "https://www.fox.com/fox-one"
+    },
+    {
+      "id": "directvstream",
+      "name": "DIRECTV Stream",
+      "category": "Streaming",
+      "emoji": "📺",
+      "sourceUrl": "https://www.directv.com/stream/"
+    },
+    {
+      "id": "bigtenplus",
+      "name": "B1G+",
+      "category": "Streaming",
+      "emoji": "🏈",
+      "sourceUrl": "https://www.bigtenplus.com"
+    },
+    {
+      "id": "tunein",
+      "name": "TuneIn Premium",
+      "category": "Music & Audio",
+      "emoji": "📻",
+      "sourceUrl": "https://tunein.com"
+    },
+    {
+      "id": "googleworkspace",
+      "name": "Google Workspace",
+      "category": "Productivity",
+      "emoji": "📧",
+      "sourceUrl": "https://workspace.google.com"
+    },
+    {
+      "id": "lastpass",
+      "name": "LastPass Premium",
+      "category": "Productivity",
+      "emoji": "🔐",
+      "sourceUrl": "https://www.lastpass.com"
+    },
+    {
+      "id": "acrobat",
+      "name": "Adobe Acrobat Premium",
+      "category": "Productivity",
+      "emoji": "📄",
+      "sourceUrl": "https://www.adobe.com/acrobat.html"
+    },
+    {
+      "id": "slack",
+      "name": "Slack",
+      "category": "Productivity",
+      "emoji": "💬",
+      "sourceUrl": "https://slack.com"
+    },
+    {
+      "id": "ifttt",
+      "name": "IFTTT Pro",
+      "category": "Productivity",
+      "emoji": "⚡",
+      "sourceUrl": "https://ifttt.com/plans"
+    },
+    {
+      "id": "wisprflow",
+      "name": "Wispr Flow Pro",
+      "category": "Productivity",
+      "emoji": "🎤",
+      "sourceUrl": "https://wisprflow.ai"
+    },
+    {
+      "id": "openbubbles",
+      "name": "OpenBubbles",
+      "category": "Other",
+      "emoji": "💬",
+      "sourceUrl": "https://openbubbles.app"
+    },
+    {
+      "id": "setapp",
+      "name": "Setapp",
+      "category": "Productivity",
+      "emoji": "📦",
+      "sourceUrl": "https://setapp.com"
+    },
+    {
+      "id": "scribd",
+      "name": "Scribd",
+      "category": "Other",
+      "emoji": "📚",
+      "sourceUrl": "https://www.scribd.com"
+    },
+    {
+      "id": "kindleunlimited",
+      "name": "Kindle Unlimited",
+      "category": "Other",
+      "emoji": "📚",
+      "sourceUrl": "https://www.amazon.com/kindleunlimited"
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "category": "Other",
+      "emoji": "✍️",
+      "sourceUrl": "https://medium.com"
+    },
+    {
+      "id": "washingtonpost",
+      "name": "The Washington Post",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.washingtonpost.com/subscribe/"
+    },
+    {
+      "id": "nytimes",
+      "name": "The New York Times",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.nytimes.com/subscription"
+    },
+    {
+      "id": "wsj",
+      "name": "The Wall Street Journal",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.wsj.com/subscribe"
+    },
+    {
+      "id": "bloomberg",
+      "name": "Bloomberg",
+      "category": "Other",
+      "emoji": "📈",
+      "sourceUrl": "https://www.bloomberg.com/subscriptions"
+    },
+    {
+      "id": "marketwatch",
+      "name": "MarketWatch",
+      "category": "Other",
+      "emoji": "📈",
+      "sourceUrl": "https://www.marketwatch.com"
+    },
+    {
+      "id": "sfchronicle",
+      "name": "San Francisco Chronicle",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.sfchronicle.com"
+    },
+    {
+      "id": "statesman",
+      "name": "Austin American-Statesman",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.statesman.com"
+    },
+    {
+      "id": "journalstar",
+      "name": "Lincoln Journal Star",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://journalstar.com"
+    },
+    {
+      "id": "omahaworldherald",
+      "name": "Omaha World-Herald",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://omaha.com"
+    },
+    {
+      "id": "applenews",
+      "name": "Apple News+",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.apple.com/apple-news/"
+    },
+    {
+      "id": "ft",
+      "name": "Financial Times",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://www.ft.com"
+    },
+    {
+      "id": "groundnews",
+      "name": "Ground News",
+      "category": "Other",
+      "emoji": "📰",
+      "sourceUrl": "https://ground.news"
+    },
+    {
+      "id": "motleyfool",
+      "name": "The Motley Fool",
+      "category": "Other",
+      "emoji": "📈",
+      "sourceUrl": "https://www.fool.com"
+    },
+    {
+      "id": "unusualwhales",
+      "name": "Unusual Whales",
+      "category": "Other",
+      "emoji": "🐋",
+      "sourceUrl": "https://unusualwhales.com"
+    },
+    {
+      "id": "consumerreports",
+      "name": "Consumer Reports",
+      "category": "Other",
+      "emoji": "🔎",
+      "sourceUrl": "https://www.consumerreports.org"
+    },
+    {
+      "id": "rtings",
+      "name": "RTINGS",
+      "category": "Other",
+      "emoji": "🔎",
+      "sourceUrl": "https://www.rtings.com"
+    },
+    {
+      "id": "black41flash",
+      "name": "Black 41 Flash Reverse",
+      "category": "Other",
+      "emoji": "🏈",
+      "sourceUrl": "https://black41flash.substack.com"
+    },
+    {
+      "id": "patreon",
+      "name": "Patreon",
+      "category": "Membership",
+      "emoji": "🎨",
+      "sourceUrl": "https://www.patreon.com"
+    },
+    {
+      "id": "on3",
+      "name": "On3",
+      "category": "Other",
+      "emoji": "🏈",
+      "sourceUrl": "https://www.on3.com"
+    },
+    {
+      "id": "247sports",
+      "name": "247Sports",
+      "category": "Other",
+      "emoji": "🏈",
+      "sourceUrl": "https://247sports.com"
+    },
+    {
+      "id": "rivals",
+      "name": "Rivals",
+      "category": "Other",
+      "emoji": "🏈",
+      "sourceUrl": "https://www.rivals.com"
+    },
+    {
+      "id": "amazongrocery",
+      "name": "Amazon Grocery",
+      "category": "Membership",
+      "emoji": "🛒",
+      "sourceUrl": "https://www.amazon.com"
+    },
+    {
+      "id": "targetcircle",
+      "name": "Target Circle 360",
+      "category": "Membership",
+      "emoji": "🎯",
+      "sourceUrl": "https://www.target.com/circle360"
+    },
+    {
+      "id": "lyftpink",
+      "name": "Lyft Pink",
+      "category": "Membership",
+      "emoji": "🚗",
+      "sourceUrl": "https://www.lyft.com/pink"
+    },
+    {
+      "id": "unitedwifi",
+      "name": "United Wi-Fi",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://www.united.com"
+    },
+    {
+      "id": "clearplus",
+      "name": "CLEAR+",
+      "category": "Other",
+      "emoji": "🛂",
+      "sourceUrl": "https://www.clearme.com"
+    },
+    {
+      "id": "seatsaero",
+      "name": "Seats.aero",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://seats.aero"
+    },
+    {
+      "id": "pointme",
+      "name": "point.me",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://www.point.me"
+    },
+    {
+      "id": "maxmypoint",
+      "name": "MaxMyPoint",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://www.maxmypoint.com"
+    },
+    {
+      "id": "flighty",
+      "name": "Flighty Pro",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://flighty.com"
+    },
+    {
+      "id": "getflix",
+      "name": "Getflix",
+      "category": "Other",
+      "emoji": "🔒",
+      "sourceUrl": "https://www.getflix.com.au"
+    },
+    {
+      "id": "pia",
+      "name": "Private Internet Access",
+      "category": "Other",
+      "emoji": "🔒",
+      "sourceUrl": "https://www.privateinternetaccess.com"
+    },
+    {
+      "id": "surfshark",
+      "name": "Surfshark",
+      "category": "Other",
+      "emoji": "🦈",
+      "sourceUrl": "https://surfshark.com"
+    },
+    {
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "category": "Other",
+      "emoji": "🔒",
+      "sourceUrl": "https://nordvpn.com"
+    },
+    {
+      "id": "purevpn",
+      "name": "PureVPN",
+      "category": "Other",
+      "emoji": "🔒",
+      "sourceUrl": "https://www.purevpn.com"
+    },
+    {
+      "id": "windscribe",
+      "name": "Windscribe",
+      "category": "Other",
+      "emoji": "🔒",
+      "sourceUrl": "https://windscribe.com/upgrade"
+    },
+    {
+      "id": "blokada",
+      "name": "Blokada",
+      "category": "Other",
+      "emoji": "🛡️",
+      "sourceUrl": "https://blokada.org"
+    },
+    {
+      "id": "identityguard",
+      "name": "Identity Guard",
+      "category": "Other",
+      "emoji": "🪪",
+      "sourceUrl": "https://www.identityguard.com"
+    },
+    {
+      "id": "arlo",
+      "name": "Arlo Secure",
+      "category": "Other",
+      "emoji": "📷",
+      "sourceUrl": "https://www.arlo.com"
+    },
+    {
+      "id": "canary",
+      "name": "Canary",
+      "category": "Other",
+      "emoji": "📷",
+      "sourceUrl": "https://canary.is"
+    },
+    {
+      "id": "eufy",
+      "name": "eufy Security",
+      "category": "Other",
+      "emoji": "📷",
+      "sourceUrl": "https://www.eufy.com"
+    },
+    {
+      "id": "myq",
+      "name": "myQ",
+      "category": "Other",
+      "emoji": "🚗",
+      "sourceUrl": "https://www.myq.com"
+    },
+    {
+      "id": "photobucket",
+      "name": "Photobucket",
+      "category": "Other",
+      "emoji": "🖼️",
+      "sourceUrl": "https://photobucket.com"
+    },
+    {
+      "id": "oura",
+      "name": "Oura",
+      "category": "Other",
+      "emoji": "💍",
+      "sourceUrl": "https://ouraring.com"
+    },
+    {
+      "id": "whoop",
+      "name": "WHOOP",
+      "category": "Other",
+      "emoji": "⌚",
+      "sourceUrl": "https://www.whoop.com"
+    },
+    {
+      "id": "mitohealth",
+      "name": "Mito Health",
+      "category": "Other",
+      "emoji": "🩺",
+      "sourceUrl": "https://mitohealth.com/membership"
+    },
+    {
+      "id": "classpass",
+      "name": "ClassPass",
+      "category": "Other",
+      "emoji": "💪",
+      "sourceUrl": "https://classpass.com"
+    },
+    {
+      "id": "amazonhalo",
+      "name": "Amazon Halo",
+      "category": "Other",
+      "emoji": "⌚",
+      "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued",
+      "statusNote": "Price not yet confirmed. Amazon discontinued Halo on 31 July 2023 and no longer sells the subscription. Official notice: https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued"
+    },
+    {
+      "id": "hospitable",
+      "name": "Hospitable",
+      "category": "Productivity",
+      "emoji": "🏠",
+      "sourceUrl": "https://hospitable.com"
+    },
+    {
+      "id": "brickseek",
+      "name": "Brickseek",
+      "category": "Other",
+      "emoji": "🛒",
+      "sourceUrl": "https://brickseek.com"
+    },
+    {
+      "id": "rankbreeze",
+      "name": "Rankbreeze",
+      "category": "Productivity",
+      "emoji": "📊",
+      "sourceUrl": "https://www.rankbreeze.com"
+    },
+    {
+      "id": "monarch",
+      "name": "Monarch Money",
+      "category": "Other",
+      "emoji": "💰",
+      "sourceUrl": "https://www.monarchmoney.com"
+    },
+    {
+      "id": "redditpremium",
+      "name": "Reddit Premium",
+      "category": "Other",
+      "emoji": "👽",
+      "sourceUrl": "https://www.reddit.com/premium"
+    },
+    {
+      "id": "discordnitro",
+      "name": "Discord Nitro",
+      "category": "Gaming",
+      "emoji": "💬",
+      "sourceUrl": "https://discord.com/nitro"
+    },
+    {
+      "id": "linkedinpremium",
+      "name": "LinkedIn Premium",
+      "category": "Productivity",
+      "emoji": "💼",
+      "sourceUrl": "https://www.linkedin.com/premium/"
+    },
+    {
+      "id": "tesla",
+      "name": "Tesla",
+      "category": "Other",
+      "emoji": "🚗",
+      "sourceUrl": "https://www.tesla.com"
+    },
+    {
+      "id": "upskillist",
+      "name": "Upskillist Premium",
+      "category": "Other",
+      "emoji": "🎓",
+      "sourceUrl": "https://upskillist.com"
+    },
+    {
+      "id": "topgolf",
+      "name": "Topgolf",
+      "category": "Other",
+      "emoji": "⛳",
+      "sourceUrl": "https://topgolf.com"
+    },
+    {
+      "id": "flighttracker",
+      "name": "The Flight Tracker",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://www.theflighttracker.app/",
+      "statusNote": "Price not yet confirmed. Official Impala Studios site is https://www.theflighttracker.app/. The page describes Flight Tracker Premium but does not publish a plan amount."
+    },
+    {
+      "id": "darksky",
+      "name": "Dark Sky",
+      "category": "Other",
+      "emoji": "🌦️",
+      "sourceUrl": "https://www.apple.com/weather/",
+      "statusNote": "Price not yet confirmed. Apple discontinued Dark Sky on 1 January 2023. The app no longer sells a subscription, and its features moved to Apple Weather. No current Dark Sky pricing page exists."
+    },
+    {
+      "id": "anydo",
+      "name": "Any.do",
+      "category": "Productivity",
+      "emoji": "✅",
+      "sourceUrl": "https://www.any.do/pricing"
+    },
+    {
+      "id": "weatherchannel",
+      "name": "The Weather Channel",
+      "category": "Other",
+      "emoji": "🌦️",
+      "sourceUrl": "https://weather.com"
+    },
+    {
+      "id": "smartlauncher",
+      "name": "Smart Launcher",
+      "category": "Other",
+      "emoji": "📱",
+      "sourceUrl": "https://www.smartlauncher.net"
+    },
+    {
+      "id": "spotangels",
+      "name": "SpotAngels Plus",
+      "category": "Other",
+      "emoji": "🅿️",
+      "sourceUrl": "https://www.spotangels.com"
+    },
+    {
+      "id": "citizen",
+      "name": "Citizen",
+      "category": "Other",
+      "emoji": "🚨",
+      "sourceUrl": "https://citizen.com"
+    },
+    {
+      "id": "ddknavigator",
+      "name": "DDK Navigator",
+      "category": "Other",
+      "emoji": "🧭",
+      "sourceUrl": "https://ddknav.com/",
+      "statusNote": "Price not yet confirmed. Official site https://ddknav.com/ describes a subscription and does not publish a plan amount. No separate app-store price was used."
+    },
+    {
+      "id": "accuweather",
+      "name": "AccuWeather",
+      "category": "Other",
+      "emoji": "🌦️",
+      "sourceUrl": "https://www.accuweather.com"
+    },
+    {
+      "id": "pdfeditor",
+      "name": "PDF Editor",
+      "category": "Productivity",
+      "emoji": "📄",
+      "sourceUrl": "https://apps.apple.com/us/app/pdf-editor-read-scan-sign/id6443583054",
+      "statusNote": "Price not yet confirmed. Official App Store listing for Rhophi Analytics PDF Editor: Read, Scan & Sign. The listing page did not publish a plan amount that could be recorded."
+    },
+    {
+      "id": "truecaller",
+      "name": "Truecaller",
+      "category": "Other",
+      "emoji": "📞",
+      "sourceUrl": "https://www.truecaller.com"
+    },
+    {
+      "id": "snorelab",
+      "name": "SnoreLab",
+      "category": "Other",
+      "emoji": "😴",
+      "sourceUrl": "https://www.snorelab.com"
+    },
+    {
+      "id": "googlehome",
+      "name": "Google Home",
+      "category": "Other",
+      "emoji": "🏠",
+      "sourceUrl": "https://home.google.com"
+    },
+    {
+      "id": "withings",
+      "name": "Withings",
+      "category": "Other",
+      "emoji": "🩺",
+      "sourceUrl": "https://www.withings.com"
+    },
+    {
+      "id": "trackerdetect",
+      "name": "Tracker Detect",
+      "category": "Other",
+      "emoji": "📍",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=com.apple.trackerdetect",
+      "statusNote": "Price not yet confirmed. Apple's official Tracker Detect app is free and does not sell a subscription. A separate Play listing titled Tracker Detect: AirTag Scanner is a different developer and was not used as a price source."
+    },
+    {
+      "id": "cardpointers",
+      "name": "CardPointers",
+      "category": "Other",
+      "emoji": "💳",
+      "sourceUrl": "https://cardpointers.com"
+    },
+    {
+      "id": "bubblelevel",
+      "name": "Bubble Level",
+      "category": "Other",
+      "emoji": "📐",
+      "sourceUrl": "https://play.google.com/store/apps/details?id=bubblelevel.level.leveltool.leveler",
+      "statusNote": "Price not yet confirmed. The Play listing titled Bubble Level - Level Tool does not publish a subscription amount. Other apps with similar names were not used."
+    },
+    {
+      "id": "byair",
+      "name": "byAir Pro",
+      "category": "Other",
+      "emoji": "✈️",
+      "sourceUrl": "https://byair.app"
+    },
+    {
+      "id": "tessie",
+      "name": "Tessie",
+      "category": "Other",
+      "emoji": "🚗",
+      "sourceUrl": "https://www.tessie.com"
+    },
+    {
+      "id": "sunbird",
+      "name": "Sunbird",
+      "category": "Other",
+      "emoji": "💬",
+      "sourceUrl": "https://www.sunbirdapp.com"
+    },
+    {
+      "id": "aktiia",
+      "name": "Aktiia",
+      "category": "Other",
+      "emoji": "🩺",
+      "sourceUrl": "https://aktiia.com"
+    },
+    {
+      "id": "metaverified",
+      "name": "Meta Verified",
+      "category": "Other",
+      "emoji": "✓",
+      "sourceUrl": "https://www.meta.com/meta-verified/"
+    }
+  ]
 }

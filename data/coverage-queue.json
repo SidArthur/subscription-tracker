@@ -1,0 +1,12 @@
+{
+  "cursor": 800,
+  "lastBatch": {
+    "pairsConsidered": 400,
+    "pairsResolved": 289,
+    "priced": 0,
+    "unavailable": 289,
+    "stillUnchecked": 111,
+    "uncheckedRemaining": 39000,
+    "runsRemainingEstimate": 135
+  }
+}
