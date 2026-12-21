@@ -14,7 +14,7 @@
       "name": "Curiosity Stream",
       "category": "Streaming",
       "emoji": "🎬",
-      "sourceUrl": "https://curiositystream.com"
+      "sourceUrl": "https://curiositystream.com/subscribe"
     },
     {
       "id": "foxone",
@@ -49,28 +49,28 @@
       "name": "Google Workspace",
       "category": "Productivity",
       "emoji": "📧",
-      "sourceUrl": "https://workspace.google.com"
+      "sourceUrl": "https://workspace.google.com/pricing"
     },
     {
       "id": "lastpass",
       "name": "LastPass Premium",
       "category": "Productivity",
       "emoji": "🔐",
-      "sourceUrl": "https://www.lastpass.com"
+      "sourceUrl": "https://www.lastpass.com/pricing"
     },
     {
       "id": "acrobat",
       "name": "Adobe Acrobat Premium",
       "category": "Productivity",
       "emoji": "📄",
-      "sourceUrl": "https://www.adobe.com/acrobat.html"
+      "sourceUrl": "https://www.adobe.com/acrobat/pricing.html"
     },
     {
       "id": "slack",
       "name": "Slack",
       "category": "Productivity",
       "emoji": "💬",
-      "sourceUrl": "https://slack.com"
+      "sourceUrl": "https://slack.com/pricing"
     },
     {
       "id": "ifttt",
@@ -98,7 +98,7 @@
       "name": "Setapp",
       "category": "Productivity",
       "emoji": "📦",
-      "sourceUrl": "https://setapp.com"
+      "sourceUrl": "https://setapp.com/pricing"
     },
     {
       "id": "scribd",
@@ -343,28 +343,28 @@
       "name": "Private Internet Access",
       "category": "Other",
       "emoji": "🔒",
-      "sourceUrl": "https://www.privateinternetaccess.com"
+      "sourceUrl": "https://www.privateinternetaccess.com/pages/buy-vpn"
     },
     {
       "id": "surfshark",
       "name": "Surfshark",
       "category": "Other",
       "emoji": "🦈",
-      "sourceUrl": "https://surfshark.com"
+      "sourceUrl": "https://surfshark.com/pricing"
     },
     {
       "id": "nordvpn",
       "name": "NordVPN",
       "category": "Other",
       "emoji": "🔒",
-      "sourceUrl": "https://nordvpn.com"
+      "sourceUrl": "https://nordvpn.com/pricing/"
     },
     {
       "id": "purevpn",
       "name": "PureVPN",
       "category": "Other",
       "emoji": "🔒",
-      "sourceUrl": "https://www.purevpn.com"
+      "sourceUrl": "https://www.purevpn.com/order"
     },
     {
       "id": "windscribe",
@@ -427,14 +427,14 @@
       "name": "Oura",
       "category": "Other",
       "emoji": "💍",
-      "sourceUrl": "https://ouraring.com"
+      "sourceUrl": "https://ouraring.com/membership"
     },
     {
       "id": "whoop",
       "name": "WHOOP",
       "category": "Other",
       "emoji": "⌚",
-      "sourceUrl": "https://www.whoop.com"
+      "sourceUrl": "https://www.whoop.com/membership/"
     },
     {
       "id": "mitohealth",
@@ -448,7 +448,7 @@
       "name": "ClassPass",
       "category": "Other",
       "emoji": "💪",
-      "sourceUrl": "https://classpass.com"
+      "sourceUrl": "https://classpass.com/pricing"
     },
     {
       "id": "amazonhalo",
@@ -484,7 +484,7 @@
       "name": "Monarch Money",
       "category": "Other",
       "emoji": "💰",
-      "sourceUrl": "https://www.monarchmoney.com"
+      "sourceUrl": "https://www.monarchmoney.com/pricing"
     },
     {
       "id": "redditpremium",

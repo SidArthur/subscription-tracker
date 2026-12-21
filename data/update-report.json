@@ -1,68 +1,26 @@
 {
   "checkedAt": "2026-12-21",
-  "pagesFetched": 421,
-  "pagesFailed": 9,
+  "pagesFetched": 495,
+  "pagesFailed": 27,
   "pricesChanged": 0,
-  "pricesReconfirmed": 850,
-  "pricesUnconfirmed": 1897,
-  "pricesSkipped": 13,
-  "pricesRechecked": 2760,
+  "pricesReconfirmed": 849,
+  "pricesUnconfirmed": 1906,
+  "pricesSkipped": 19,
+  "pricesRechecked": 2774,
   "changes": [],
   "discovery": {
-    "candidatesChecked": 20,
+    "candidatesChecked": 19,
     "servicesAdded": [
       {
-        "id": "squarespace",
-        "name": "Squarespace",
-        "sourceUrl": "https://www.squarespace.com/pricing",
+        "id": "shopify",
+        "name": "Shopify",
+        "sourceUrl": "https://www.shopify.com/pricing",
         "plans": [
           {
-            "name": "Advanced — Annually",
-            "amount": 1188.0,
-            "currency": "USD",
-            "billing": "annual"
-          },
-          {
-            "name": "Advanced —",
-            "amount": 139.0,
+            "name": "Turn plans into progress",
+            "amount": 1.0,
             "currency": "USD",
             "billing": "monthly"
-          },
-          {
-            "name": "Plus —",
-            "amount": 65.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Plus — Annually",
-            "amount": 588.0,
-            "currency": "USD",
-            "billing": "annual"
-          },
-          {
-            "name": "Core —",
-            "amount": 39.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Core — Annually",
-            "amount": 348.0,
-            "currency": "USD",
-            "billing": "annual"
-          },
-          {
-            "name": "Basic —",
-            "amount": 25.0,
-            "currency": "USD",
-            "billing": "monthly"
-          },
-          {
-            "name": "Basic — Annually",
-            "amount": 228.0,
-            "currency": "USD",
-            "billing": "annual"
           }
         ],
         "checkedAt": "2026-12-21"
@@ -139,40 +97,141 @@
       },
       {
         "id": "protonvpn",
-        "reason": "official page unreadable"
+        "reason": "no unambiguous official plan price"
       }
     ],
     "candidatesFound": {
-      "addedFromDirectory": [
-        "QuillBot",
-        "Squarespace",
-        "Shopify",
-        "Proton VPN"
-      ],
+      "addedFromDirectory": [],
       "addedFromPublicLists": []
     }
   },
   "tiers": {
-    "tiersAdded": []
+    "tiersAdded": [
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "1monthpro",
+        "amount": 900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "1monthprosubscription",
+        "amount": 900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "1yearproannual",
+        "amount": 6900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "1yearprosubscriptionannual",
+        "amount": 6900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "2yearproannual",
+        "amount": 8900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "2yearprosubscriptionannual",
+        "amount": 8900.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "billed900usdeverymonth",
+        "amount": 9.0,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "windscribe",
+        "country": "United States",
+        "tier": "billed69usdevery12months",
+        "amount": 5.75,
+        "sourceUrl": "https://windscribe.com/upgrade"
+      }
+    ]
   },
   "countryExpansion": {
-    "pairsConsidered": 400,
-    "pairsResolved": 289,
+    "pairsConsidered": 2000,
+    "pairsResolved": 0,
     "priced": 0,
-    "unavailable": 289,
-    "stillUnchecked": 111,
-    "uncheckedRemaining": 39000,
-    "runsRemainingEstimate": 135
+    "unavailable": 0,
+    "stillUnchecked": 2000,
+    "uncheckedRemaining": 39471,
+    "runsRemainingEstimate": 20
   },
   "watchlist": {
     "priced": [
+      {
+        "id": "slack",
+        "name": "Slack",
+        "sourceUrl": "https://slack.com/pricing",
+        "plans": [
+          "Pro 8.75 USD monthly",
+          "Business+ 18.0 USD monthly"
+        ]
+      },
+      {
+        "id": "setapp",
+        "name": "Setapp",
+        "sourceUrl": "https://setapp.com/pricing",
+        "plans": [
+          "Mac 14.99 USD monthly",
+          "Mac + iOS 18.99 USD monthly",
+          "Power User 22.99 USD monthly"
+        ]
+      },
+      {
+        "id": "unusualwhales",
+        "name": "Unusual Whales",
+        "sourceUrl": "https://unusualwhales.com/pricing",
+        "plans": [
+          "Bundle Pro 3960.0 USD annual",
+          "Bundle Basic 1980.0 USD annual",
+          "API Advanced 3780.0 USD annual",
+          "API Basic 1500.0 USD annual"
+        ]
+      },
+      {
+        "id": "nordvpn",
+        "name": "NordVPN",
+        "sourceUrl": "https://nordvpn.com/pricing/",
+        "plans": [
+          "Basic 139.08 USD annual",
+          "Complete 219.48 USD annual",
+          "Prime 296.28 USD annual"
+        ]
+      },
       {
         "id": "windscribe",
         "name": "Windscribe",
         "sourceUrl": "https://windscribe.com/upgrade",
         "plans": [
-          "Pro",
-          "Pro"
+          "Pro 9.0 USD monthly",
+          "Pro 69.0 USD annual"
+        ]
+      },
+      {
+        "id": "oura",
+        "name": "Oura",
+        "sourceUrl": "https://ouraring.com/membership",
+        "plans": [
+          "Membership 5.99 USD monthly",
+          "Membership 69.99 USD annual"
         ]
       },
       {
@@ -180,8 +239,17 @@
         "name": "Mito Health",
         "sourceUrl": "https://mitohealth.com/membership",
         "plans": [
-          "Membership",
-          "Membership"
+          "Membership 9.0 USD monthly",
+          "Membership 99.0 USD annual"
+        ]
+      },
+      {
+        "id": "brickseek",
+        "name": "Brickseek",
+        "sourceUrl": "https://brickseek.com/pricing",
+        "plans": [
+          "Premium Membership 19.99 USD monthly",
+          "Extreme Membership 39.99 USD monthly"
         ]
       },
       {
@@ -189,8 +257,8 @@
         "name": "Any.do",
         "sourceUrl": "https://www.any.do/pricing",
         "plans": [
-          "Premium",
-          "Family"
+          "Premium 7.99 USD monthly",
+          "Family 9.99 USD monthly"
         ]
       }
     ],
@@ -198,566 +266,442 @@
       {
         "id": "mlsseasonpass",
         "name": "MLS Season Pass",
-        "sourceUrl": "https://tv.apple.com/channel/mls",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "curiositystream",
         "name": "Curiosity Stream",
-        "sourceUrl": "https://curiositystream.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "foxone",
         "name": "FOX One",
-        "sourceUrl": "https://www.fox.com/fox-one",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "directvstream",
         "name": "DIRECTV Stream",
-        "sourceUrl": "https://www.directv.com/stream/",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "bigtenplus",
         "name": "B1G+",
-        "sourceUrl": "https://www.bigtenplus.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "tunein",
         "name": "TuneIn Premium",
-        "sourceUrl": "https://tunein.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "googleworkspace",
         "name": "Google Workspace",
-        "sourceUrl": "https://workspace.google.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "lastpass",
         "name": "LastPass Premium",
-        "sourceUrl": "https://www.lastpass.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "acrobat",
         "name": "Adobe Acrobat Premium",
-        "sourceUrl": "https://www.adobe.com/acrobat.html",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
-      },
-      {
-        "id": "slack",
-        "name": "Slack",
-        "sourceUrl": "https://slack.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "ifttt",
         "name": "IFTTT Pro",
-        "sourceUrl": "https://ifttt.com/plans",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "wisprflow",
         "name": "Wispr Flow Pro",
-        "sourceUrl": "https://wisprflow.ai",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "openbubbles",
         "name": "OpenBubbles",
-        "sourceUrl": "https://openbubbles.app",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
-      },
-      {
-        "id": "setapp",
-        "name": "Setapp",
-        "sourceUrl": "https://setapp.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "scribd",
         "name": "Scribd",
-        "sourceUrl": "https://www.scribd.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "kindleunlimited",
         "name": "Kindle Unlimited",
-        "sourceUrl": "https://www.amazon.com/kindleunlimited",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "medium",
         "name": "Medium",
-        "sourceUrl": "https://medium.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "washingtonpost",
         "name": "The Washington Post",
-        "sourceUrl": "https://www.washingtonpost.com/subscribe/",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "nytimes",
         "name": "The New York Times",
-        "sourceUrl": "https://www.nytimes.com/subscription",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed as a monthly plan. The official subscription page publishes All Access at $30 every four weeks after the first year, and All Access Family at $34 every four weeks. Those four-week amounts were not stored as monthly prices."
       },
       {
         "id": "wsj",
         "name": "The Wall Street Journal",
-        "sourceUrl": "https://www.wsj.com/subscribe",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "bloomberg",
         "name": "Bloomberg",
-        "sourceUrl": "https://www.bloomberg.com/subscriptions",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "marketwatch",
         "name": "MarketWatch",
-        "sourceUrl": "https://www.marketwatch.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "sfchronicle",
         "name": "San Francisco Chronicle",
-        "sourceUrl": "https://www.sfchronicle.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "statesman",
         "name": "Austin American-Statesman",
-        "sourceUrl": "https://www.statesman.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "journalstar",
         "name": "Lincoln Journal Star",
-        "sourceUrl": "https://journalstar.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "omahaworldherald",
         "name": "Omaha World-Herald",
-        "sourceUrl": "https://omaha.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "applenews",
         "name": "Apple News+",
-        "sourceUrl": "https://www.apple.com/apple-news/",
-        "reason": "Price not yet confirmed."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "ft",
         "name": "Financial Times",
-        "sourceUrl": "https://www.ft.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "groundnews",
         "name": "Ground News",
-        "sourceUrl": "https://ground.news",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "motleyfool",
         "name": "The Motley Fool",
-        "sourceUrl": "https://www.fool.com",
-        "reason": "Price not yet confirmed."
-      },
-      {
-        "id": "unusualwhales",
-        "name": "Unusual Whales",
-        "sourceUrl": "https://unusualwhales.com",
         "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
       },
       {
         "id": "consumerreports",
         "name": "Consumer Reports",
-        "sourceUrl": "https://www.consumerreports.org",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "rtings",
         "name": "RTINGS",
-        "sourceUrl": "https://www.rtings.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "black41flash",
         "name": "Black 41 Flash Reverse",
-        "sourceUrl": "https://black41flash.substack.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "patreon",
         "name": "Patreon",
-        "sourceUrl": "https://www.patreon.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "on3",
         "name": "On3",
-        "sourceUrl": "https://www.on3.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "247sports",
         "name": "247Sports",
-        "sourceUrl": "https://247sports.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "rivals",
         "name": "Rivals",
-        "sourceUrl": "https://www.rivals.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "amazongrocery",
         "name": "Amazon Grocery",
-        "sourceUrl": "https://www.amazon.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "targetcircle",
         "name": "Target Circle 360",
-        "sourceUrl": "https://www.target.com/circle360",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "lyftpink",
         "name": "Lyft Pink",
-        "sourceUrl": "https://www.lyft.com/pink",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "unitedwifi",
         "name": "United Wi-Fi",
-        "sourceUrl": "https://www.united.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "clearplus",
         "name": "CLEAR+",
-        "sourceUrl": "https://www.clearme.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "seatsaero",
         "name": "Seats.aero",
-        "sourceUrl": "https://seats.aero",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "pointme",
         "name": "point.me",
-        "sourceUrl": "https://www.point.me",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "maxmypoint",
         "name": "MaxMyPoint",
-        "sourceUrl": "https://www.maxmypoint.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "flighty",
         "name": "Flighty Pro",
-        "sourceUrl": "https://flighty.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "getflix",
         "name": "Getflix",
-        "sourceUrl": "https://www.getflix.com.au",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "pia",
         "name": "Private Internet Access",
-        "sourceUrl": "https://www.privateinternetaccess.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "surfshark",
         "name": "Surfshark",
-        "sourceUrl": "https://surfshark.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
-      },
-      {
-        "id": "nordvpn",
-        "name": "NordVPN",
-        "sourceUrl": "https://nordvpn.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "purevpn",
         "name": "PureVPN",
-        "sourceUrl": "https://www.purevpn.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "blokada",
         "name": "Blokada",
-        "sourceUrl": "https://blokada.org",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "identityguard",
         "name": "Identity Guard",
-        "sourceUrl": "https://www.identityguard.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "arlo",
         "name": "Arlo Secure",
-        "sourceUrl": "https://www.arlo.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "canary",
         "name": "Canary",
-        "sourceUrl": "https://canary.is",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "eufy",
         "name": "eufy Security",
-        "sourceUrl": "https://www.eufy.com",
-        "reason": "Price not yet confirmed."
+        "reason": "Price not yet confirmed. The official page showed product prices, not a subscription plan price."
       },
       {
         "id": "myq",
         "name": "myQ",
-        "sourceUrl": "https://www.myq.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "photobucket",
         "name": "Photobucket",
-        "sourceUrl": "https://photobucket.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
-      },
-      {
-        "id": "oura",
-        "name": "Oura",
-        "sourceUrl": "https://ouraring.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "whoop",
         "name": "WHOOP",
-        "sourceUrl": "https://www.whoop.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "classpass",
         "name": "ClassPass",
-        "sourceUrl": "https://classpass.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "amazonhalo",
         "name": "Amazon Halo",
-        "sourceUrl": "https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued",
         "reason": "Price not yet confirmed. Amazon discontinued Halo on 31 July 2023 and no longer sells the subscription. Official notice: https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued"
       },
       {
         "id": "hospitable",
         "name": "Hospitable",
-        "sourceUrl": "https://hospitable.com",
-        "reason": "Price not yet confirmed."
-      },
-      {
-        "id": "brickseek",
-        "name": "Brickseek",
-        "sourceUrl": "https://brickseek.com",
         "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
       },
       {
         "id": "rankbreeze",
         "name": "Rankbreeze",
-        "sourceUrl": "https://www.rankbreeze.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "monarch",
         "name": "Monarch Money",
-        "sourceUrl": "https://www.monarchmoney.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "redditpremium",
         "name": "Reddit Premium",
-        "sourceUrl": "https://www.reddit.com/premium",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "discordnitro",
         "name": "Discord Nitro",
-        "sourceUrl": "https://discord.com/nitro",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "linkedinpremium",
         "name": "LinkedIn Premium",
-        "sourceUrl": "https://www.linkedin.com/premium/",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "tesla",
         "name": "Tesla",
-        "sourceUrl": "https://www.tesla.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "upskillist",
         "name": "Upskillist Premium",
-        "sourceUrl": "https://upskillist.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "topgolf",
         "name": "Topgolf",
-        "sourceUrl": "https://topgolf.com",
-        "reason": "Price not yet confirmed."
+        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear membership price."
       },
       {
         "id": "flighttracker",
         "name": "The Flight Tracker",
-        "sourceUrl": "https://www.theflighttracker.app/",
         "reason": "Price not yet confirmed. Official Impala Studios site is https://www.theflighttracker.app/. The page describes Flight Tracker Premium but does not publish a plan amount."
       },
       {
         "id": "darksky",
         "name": "Dark Sky",
-        "sourceUrl": "https://www.apple.com/weather/",
         "reason": "Price not yet confirmed. Apple discontinued Dark Sky on 1 January 2023. The app no longer sells a subscription, and its features moved to Apple Weather. No current Dark Sky pricing page exists."
       },
       {
         "id": "weatherchannel",
         "name": "The Weather Channel",
-        "sourceUrl": "https://weather.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "smartlauncher",
         "name": "Smart Launcher",
-        "sourceUrl": "https://www.smartlauncher.net",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "spotangels",
         "name": "SpotAngels Plus",
-        "sourceUrl": "https://www.spotangels.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "citizen",
         "name": "Citizen",
-        "sourceUrl": "https://citizen.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "ddknavigator",
         "name": "DDK Navigator",
-        "sourceUrl": "https://ddknav.com/",
         "reason": "Price not yet confirmed. Official site https://ddknav.com/ describes a subscription and does not publish a plan amount. No separate app-store price was used."
       },
       {
         "id": "accuweather",
         "name": "AccuWeather",
-        "sourceUrl": "https://www.accuweather.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "pdfeditor",
         "name": "PDF Editor",
-        "sourceUrl": "https://apps.apple.com/us/app/pdf-editor-read-scan-sign/id6443583054",
         "reason": "Price not yet confirmed. Official App Store listing for Rhophi Analytics PDF Editor: Read, Scan & Sign. The listing page did not publish a plan amount that could be recorded."
       },
       {
         "id": "truecaller",
         "name": "Truecaller",
-        "sourceUrl": "https://www.truecaller.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "snorelab",
         "name": "SnoreLab",
-        "sourceUrl": "https://www.snorelab.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "googlehome",
         "name": "Google Home",
-        "sourceUrl": "https://home.google.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "withings",
         "name": "Withings",
-        "sourceUrl": "https://www.withings.com",
-        "reason": "Price not yet confirmed."
+        "reason": "Price not yet confirmed. The official page showed device prices, not a subscription plan price."
       },
       {
         "id": "trackerdetect",
         "name": "Tracker Detect",
-        "sourceUrl": "https://play.google.com/store/apps/details?id=com.apple.trackerdetect",
         "reason": "Price not yet confirmed. Apple's official Tracker Detect app is free and does not sell a subscription. A separate Play listing titled Tracker Detect: AirTag Scanner is a different developer and was not used as a price source."
       },
       {
         "id": "cardpointers",
         "name": "CardPointers",
-        "sourceUrl": "https://cardpointers.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "bubblelevel",
         "name": "Bubble Level",
-        "sourceUrl": "https://play.google.com/store/apps/details?id=bubblelevel.level.leveltool.leveler",
         "reason": "Price not yet confirmed. The Play listing titled Bubble Level - Level Tool does not publish a subscription amount. Other apps with similar names were not used."
       },
       {
         "id": "byair",
         "name": "byAir Pro",
-        "sourceUrl": "https://byair.app",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official page could not be read."
       },
       {
         "id": "tessie",
         "name": "Tessie",
-        "sourceUrl": "https://www.tessie.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "sunbird",
         "name": "Sunbird",
-        "sourceUrl": "https://www.sunbirdapp.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "aktiia",
         "name": "Aktiia",
-        "sourceUrl": "https://aktiia.com",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       },
       {
         "id": "metaverified",
         "name": "Meta Verified",
-        "sourceUrl": "https://www.meta.com/meta-verified/",
-        "reason": "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
       }
     ]
   },
@@ -768,10 +712,10 @@
     "territoriesInRegistry": 11,
     "distinctMarketsWithAnyOfficialPrice": 197,
     "serviceCountryPairs": {
-      "priced": 680,
-      "unavailable": 512,
-      "unchecked": 37568,
-      "total": 38760
+      "priced": 692,
+      "unavailable": 27,
+      "unchecked": 39469,
+      "total": 40188
     }
   },
   "fixes": []

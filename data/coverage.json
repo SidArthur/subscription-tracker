@@ -5,10 +5,10 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 197,
   "serviceCountryPairs": {
-    "priced": 680,
-    "unavailable": 512,
-    "unchecked": 37568,
-    "total": 38760
+    "priced": 692,
+    "unavailable": 27,
+    "unchecked": 39469,
+    "total": 40188
   },
   "services": [
     {
@@ -22,8 +22,8 @@
       "id": "claude",
       "name": "Claude",
       "pricedCountries": 1,
-      "unavailableCountries": 196,
-      "uncheckedCountries": 7
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
     },
     {
       "id": "grok",
@@ -36,22 +36,22 @@
       "id": "cursor",
       "name": "Cursor",
       "pricedCountries": 1,
-      "unavailableCountries": 89,
-      "uncheckedCountries": 114
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
     },
     {
       "id": "gemini",
       "name": "Google Gemini",
       "pricedCountries": 1,
-      "unavailableCountries": 92,
-      "uncheckedCountries": 111
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
     },
     {
       "id": "copilot",
       "name": "Microsoft Copilot",
       "pricedCountries": 1,
-      "unavailableCountries": 108,
-      "uncheckedCountries": 95
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
     },
     {
       "id": "perplexity",
@@ -763,9 +763,9 @@
     {
       "id": "slack",
       "name": "Slack",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "ifttt",
@@ -791,9 +791,9 @@
     {
       "id": "setapp",
       "name": "Setapp",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "scribd",
@@ -896,9 +896,9 @@
     {
       "id": "unusualwhales",
       "name": "Unusual Whales",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "consumerreports",
@@ -1036,9 +1036,9 @@
     {
       "id": "nordvpn",
       "name": "NordVPN",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "purevpn",
@@ -1099,9 +1099,9 @@
     {
       "id": "oura",
       "name": "Oura",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "whoop",
@@ -1134,9 +1134,9 @@
     {
       "id": "brickseek",
       "name": "Brickseek",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "rankbreeze",
@@ -1337,6 +1337,55 @@
     {
       "id": "squarespace",
       "name": "Squarespace",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "applenews",
+      "name": "Apple News+",
+      "pricedCountries": 0,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 204
+    },
+    {
+      "id": "motleyfool",
+      "name": "The Motley Fool",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "eufy",
+      "name": "eufy Security",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "hospitable",
+      "name": "Hospitable",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "topgolf",
+      "name": "Topgolf",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "withings",
+      "name": "Withings",
+      "pricedCountries": 1,
+      "unavailableCountries": 0,
+      "uncheckedCountries": 203
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
       "pricedCountries": 1,
       "unavailableCountries": 0,
       "uncheckedCountries": 203

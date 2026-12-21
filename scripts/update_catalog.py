@@ -623,7 +623,7 @@ def main() -> None:
         "money_amount": money_amount,
     }
     seek_summary = seek_candidates(load_page_fast, TODAY, log)
-    watchlist_summary = apply_watchlist(catalog, load_page_fast, parsers, TODAY, log)
+    watchlist_summary = apply_watchlist(catalog, load_page, parsers, TODAY, log)
     discovery_summary = discover_services(catalog, load_page, parsers, TODAY, log)
     tier_summary = discover_tiers(catalog, pages, parsers, TODAY, log)
     country_summary = expand_countries(catalog, load_page_fast, parsers, TODAY, log)

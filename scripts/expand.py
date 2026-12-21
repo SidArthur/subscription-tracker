@@ -603,7 +603,8 @@ def apply_data_fixes(catalog: dict) -> list[str]:
 
 
 QUEUE_PATH = ROOT / "data" / "coverage-queue.json"
-PAIR_BATCH = 400
+PAIR_BATCH = 2000
+MAX_COUNTRY_FETCHES = 700
 APPLE_SERVICES = {
     "applemusic": "apple-music",
     "appletv": "apple-tv",
@@ -640,6 +641,9 @@ SEEK_SEEDS = [
 WIKI_LISTS = [
     "https://en.wikipedia.org/wiki/List_of_streaming_media_services",
     "https://en.wikipedia.org/wiki/Comparison_of_music_streaming_services",
+    "https://en.wikipedia.org/wiki/List_of_VPN_services",
+    "https://en.wikipedia.org/wiki/Comparison_of_online_backup_services",
+    "https://en.wikipedia.org/wiki/List_of_video_game_subscription_services",
 ]
 
 
@@ -720,6 +724,30 @@ def explicit_unavailable(text: str, country: dict) -> bool:
     return False
 
 
+def country_page_plans(page: dict) -> list[dict]:
+    """Read plan prices that a country-specific official page publishes with a billing period."""
+    text = page.get("text") or ""
+    plans = []
+    seen = set()
+    pattern = re.compile(
+        r"\b(Premium|Family|Student|Duo|Individual|Personal|Standard|Plus|Basic|Pro)\b.{0,80}?([$€£])\s*([0-9]+(?:[.,][0-9]{2})?)\s*/\s*(?:month|Monat|mois|mes)",
+        re.I,
+    )
+    for match in pattern.finditer(text):
+        name = match.group(1).title()
+        raw = match.group(3).replace(",", ".")
+        try:
+            amount = float(raw)
+        except ValueError:
+            continue
+        key = (name, amount)
+        if key in seen or amount <= 0:
+            continue
+        seen.add(key)
+        plans.append(clean_plan({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": "monthly"}))
+    return plans[:6]
+
+
 def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, log) -> dict:
     """Check a rotating batch of unchecked service-country pairs from official pages."""
     registry = {country["name"]: country for country in country_registry()["countries"]}
@@ -729,6 +757,8 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         summary = {"pairsConsidered": 0, "pairsResolved": 0, "priced": 0, "unavailable": 0, "stillUnchecked": 0, "runsRemainingEstimate": 0}
         QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n")
         return summary
+    # Prefer official country pages, which can publish a local price or show that the market is not offered.
+    pairs = sorted(pairs, key=lambda pair: 0 if country_page_urls(pair[0], registry[pair[1]]) else 1)
     start = int(queue.get("cursor") or 0) % len(pairs)
     batch = [pairs[(start + index) % len(pairs)] for index in range(min(PAIR_BATCH, len(pairs)))]
     queue["cursor"] = (start + len(batch)) % max(len(pairs), 1)
@@ -743,7 +773,8 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             urls = [source] if source else []
             specific = False
         url_for[(service_id, country_name)] = (urls[0] if urls else "", specific)
-    unique_urls = list(dict.fromkeys(url for url, _specific in url_for.values() if url))
+    unique_urls = list(dict.fromkeys(url for url, _specific in url_for.values() if url))[:MAX_COUNTRY_FETCHES]
+    allowed = set(unique_urls)
     log(f"Checking {len(batch)} unchecked service-country pairs across {len(unique_urls)} official pages")
     pages = {}
     with ThreadPoolExecutor(max_workers=12) as pool:
@@ -760,6 +791,9 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         audit = audits.get(service_id)
         country = registry[country_name]
         url, specific = url_for[(service_id, country_name)]
+        if url not in allowed:
+            still += 1
+            continue
         page = pages.get(url) or {}
         availability = audit.setdefault("availability", {}) if audit else {}
         text = page.get("text") or ""
@@ -779,6 +813,8 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
                     continue
                 if tier_id in SPOTIFY_TIER_NAMES:
                     plans.append(clean_plan({"tierId": tier_id, "tierName": SPOTIFY_TIER_NAMES[tier_id], "amount": amount, "billing": "monthly"}))
+        elif specific:
+            plans = country_page_plans(page)
         elif specific and page.get("offers"):
             plans = [clean_plan({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": "monthly"}) for name, amount, _currency in page["offers"][:4]]
             plans = [plan for plan in plans if acceptable_plan_name(plan["tierName"])]
@@ -796,7 +832,7 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             else:
                 still += 1
                 continue
-        if plans and specific:
+        if plans and (specific or page_mentions_country(text, country)):
             source = page.get("final_url") or url
             if page.get("redirected_off_brand"):
                 still += 1
@@ -814,22 +850,20 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             availability[country_name] = {"status": "available", "checkedAt": today, "sourceUrl": source}
             priced += 1
             continue
-        if not specific and page_mentions_country(text, country):
-            still += 1
-            continue
-        if len(text) >= 1500:
+        # A global page that does not name this country is not evidence the service is unavailable.
+        # Mark unavailable only when an official country page says the market is not offered.
+        if specific and explicit_unavailable(text, country):
             availability[country_name] = {
                 "status": "unavailable",
                 "checkedAt": today,
                 "sourceUrl": page.get("final_url") or url,
-                "reason": "Official pricing page does not publish a price for this country.",
+                "reason": "Official country page shows this market is not offered.",
             }
             unavailable += 1
         else:
             still += 1
     resolved = priced + unavailable
     remaining = len(unchecked_pairs(catalog))
-    per_run = max(resolved, 1)
     summary = {
         "pairsConsidered": len(batch),
         "pairsResolved": resolved,
@@ -837,7 +871,7 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         "unavailable": unavailable,
         "stillUnchecked": still,
         "uncheckedRemaining": remaining,
-        "runsRemainingEstimate": (remaining + per_run - 1) // per_run,
+        "runsRemainingEstimate": (remaining + PAIR_BATCH - 1) // PAIR_BATCH,
     }
     QUEUE_PATH.write_text(json.dumps({"cursor": queue["cursor"], "lastBatch": summary}, indent=2) + "\n")
     log(f"Country batch resolved {resolved} pairs ({priced} priced, {unavailable} unavailable). About {summary['runsRemainingEstimate']} daily runs remain.")
@@ -860,16 +894,21 @@ def seek_candidates(load_page_fast, today: str, log) -> dict:
         if len(added) >= 6:
             break
     wiki_added = []
-    for wiki in WIKI_LISTS:
-        if len(wiki_added) >= 4:
+    wiki_cursor = int(load_json(QUEUE_PATH, {}).get("wikiCursor") or 0)
+    wiki_pages = WIKI_LISTS[wiki_cursor % len(WIKI_LISTS):] + WIKI_LISTS[:wiki_cursor % len(WIKI_LISTS)]
+    for wiki in wiki_pages:
+        if len(wiki_added) >= 8:
             break
         page = load_page_fast(wiki)
         if not page.get("ok"):
             continue
         attempts = 0
-        for href in re.findall(r'href="(https://[^"]+)"', page.get("html") or ""):
+        hrefs = re.findall(r'href="(https://[^"]+)"', page.get("html") or "")
+        start_at = wiki_cursor % max(len(hrefs), 1)
+        ordered = hrefs[start_at:] + hrefs[:start_at]
+        for href in ordered:
             attempts += 1
-            if attempts > 12:
+            if attempts > 24:
                 break
             host = official_host(href)
             if not host or host.endswith("wikipedia.org") or host.endswith("wikimedia.org") or host in known_hosts:
@@ -897,6 +936,9 @@ def seek_candidates(load_page_fast, today: str, log) -> dict:
             if len(wiki_added) >= 4:
                 break
     DISCOVERY_PATH.write_text(json.dumps(discovery, indent=2, ensure_ascii=False) + "\n")
+    queue = load_json(QUEUE_PATH, {"cursor": 0})
+    queue["wikiCursor"] = wiki_cursor + 17
+    QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n")
     log(f"Discovery list grew by {len(added) + len(wiki_added)} candidates")
     return {"addedFromDirectory": added, "addedFromPublicLists": wiki_added}
 
@@ -929,57 +971,89 @@ def clean_existing_plan_names(catalog: dict) -> list[str]:
     return list(dict.fromkeys(fixes))
 
 
-def apply_watchlist(catalog: dict, load_page_fast, parsers: dict, today: str, log) -> dict:
-    """Add every watchlist service. Prices are recorded only from a clear official plan price."""
+def pricing_urls(url: str) -> list[str]:
+    base = url.rstrip("/")
+    urls = [url]
+    if not re.search(r"/(pricing|plans|subscribe|subscription|membership|premium)(/|$)", url, re.I):
+        urls.extend([base + "/pricing", base + "/plans", base + "/subscribe", base + "/membership"])
+    return list(dict.fromkeys(urls))
+
+
+def subscription_plans(page: dict, parsers: dict) -> list[dict]:
+    text = page.get("text") or ""
+    if not re.search(r"\b(month|monthly|year|yearly|annual|plan|subscription|membership|/mo)\b", text, re.I):
+        return []
+    plans = [clean_plan(plan) for plan in extract_plan_prices(page, **parsers)]
+    kept = []
+    for plan in plans:
+        name = plan.get("tierName") or ""
+        if not acceptable_plan_name(name):
+            continue
+        if re.search(r"\b(watch|pump|monitor|camera|trial|footer|hardware)\b", name, re.I):
+            continue
+        kept.append(plan)
+    if re.search(r"then autorenews|save \d+%", text, re.I):
+        kept = [plan for plan in kept if plan.get("billing") == "annual"]
+    return kept[:6]
+
+
+def apply_watchlist(catalog: dict, load_page, parsers: dict, today: str, log) -> dict:
+    """Add or recheck every watchlist service. Prices come only from a clear official plan price."""
     watchlist = load_json(WATCHLIST_PATH, {"services": []})
-    existing = {audit.get("id") for audit in catalog.get("audits") or []}
-    existing.update(service.get("id") for service in catalog["catalog"]["services"])
+    audits = {audit.get("id"): audit for audit in catalog.get("audits") or []}
     us = next(country for country in country_registry()["countries"] if country["iso2"] == "US")
     priced, unpriced = [], []
     entries = [normalize_candidate(item) for item in watchlist.get("services") or []]
     entries = [item for item in entries if item]
     log(f"Checking {len(entries)} watchlist services")
-    pages = {}
-    with ThreadPoolExecutor(max_workers=10) as pool:
-        futures = {pool.submit(load_page_fast, item["sourceUrl"]): item["id"] for item in entries if item["id"] not in existing}
-        for future in as_completed(futures):
-            pages[futures[future]] = future.result()
     for item in entries:
-        if item["id"] in existing:
-            continue
         raw = next((row for row in watchlist.get("services") or [] if (row.get("id") or slug_tier(row.get("name") or "")) == item["id"]), {})
-        page = pages.get(item["id"]) or {}
+        audit = audits.get(item["id"])
+        if audit and audit.get("prices") and audit.get("auditStatus") != "unconfirmed":
+            priced.append({"id": item["id"], "name": item["name"], "plans": [price.get("tierName") for price in audit["prices"]], "sourceUrl": item["sourceUrl"]})
+            continue
         plans = []
-        if raw.get("statusNote"):
-            plans = []
-        elif page.get("ok") and not page.get("redirected_off_brand"):
-            plans = [clean_plan(plan) for plan in extract_plan_prices(page, **parsers)]
-            plans = [plan for plan in plans if acceptable_plan_name(plan["tierName"])]
-            if re.search(r"then autorenews|save \d+%", page.get("text") or "", re.I):
-                plans = [plan for plan in plans if plan.get("billing") == "annual"]
+        page = {}
+        chosen = item["sourceUrl"]
+        if not raw.get("statusNote"):
+            for url in pricing_urls(item["sourceUrl"])[:2]:
+                page = load_page(url)
+                if page.get("ok") and not page.get("redirected_off_brand"):
+                    plans = subscription_plans(page, parsers)
+                    if plans:
+                        chosen = page.get("final_url") or url
+                        break
         ensure_service(catalog, item)
         audit = ensure_audit(catalog, item)
+        audits[item["id"]] = audit
         audit["checkedAt"] = today
-        audit["sources"] = [{"url": item["sourceUrl"], "title": f"{item['name']} official page"}]
+        audit["sources"] = [{"url": chosen, "title": f"{item['name']} official page"}]
         if plans:
             currency = page_currency(page, "USD")
             country = dict(us)
             country["currency"] = currency
-            for plan in plans[:6]:
-                record = blank_price(country, plan, page.get("final_url") or item["sourceUrl"], today, item["id"])
+            audit["prices"] = []
+            service = next(service for service in catalog["catalog"]["services"] if service["id"] == item["id"])
+            service["tiers"] = []
+            for plan in plans:
+                record = blank_price(country, plan, chosen, today, item["id"])
                 record["currency"] = currency
-                audit.setdefault("prices", []).append(record)
+                audit["prices"].append(record)
                 add_plan_to_service(catalog, item["id"], plan)
             audit["auditStatus"] = "partial"
-            audit["notes"] = f"Added from Sid's subscription list on {today}. Prices are the amounts published on the official page."
-            priced.append({"id": item["id"], "name": item["name"], "plans": [plan["tierName"] for plan in plans[:6]], "sourceUrl": item["sourceUrl"]})
+            audit["notes"] = f"Official plan price read on {today} from {chosen}."
+            priced.append({"id": item["id"], "name": item["name"], "plans": [plan["tierName"] for plan in plans], "sourceUrl": chosen})
         else:
             audit["auditStatus"] = "unconfirmed"
             audit["prices"] = []
-            reason = raw.get("statusNote") or "Price not yet confirmed. The official page was checked and did not publish a clear plan price."
+            if raw.get("statusNote"):
+                reason = raw["statusNote"]
+            elif not page.get("ok"):
+                reason = "Price not yet confirmed. The official page could not be read."
+            else:
+                reason = "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
             audit["notes"] = reason
-            unpriced.append({"id": item["id"], "name": item["name"], "sourceUrl": item["sourceUrl"], "reason": reason})
-        existing.add(item["id"])
+            unpriced.append({"id": item["id"], "name": item["name"], "sourceUrl": chosen, "reason": reason})
     log(f"Watchlist: {len(priced)} with official prices, {len(unpriced)} listed without a confirmed price")
     return {"priced": priced, "unpriced": unpriced}
 
