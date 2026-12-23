@@ -1,12 +1,12 @@
 {
-  "cursor": 8558,
+  "cursor": 9611,
   "lastBatch": {
     "pairsConsidered": 2000,
-    "pairsResolved": 39,
+    "pairsResolved": 41,
     "priced": 1,
-    "unavailable": 38,
-    "stillUnchecked": 1961,
-    "uncheckedRemaining": 38859,
+    "unavailable": 40,
+    "stillUnchecked": 1959,
+    "uncheckedRemaining": 38857,
     "runsRemainingEstimate": 20,
     "renderedPages": 80,
     "servicesWithoutCountrySource": [

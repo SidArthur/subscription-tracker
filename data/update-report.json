@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-22",
-  "pagesFetched": 982,
-  "pagesFailed": 35,
+  "checkedAt": "2026-12-23",
+  "pagesFetched": 979,
+  "pagesFailed": 38,
   "pricesChanged": 0,
-  "pricesReconfirmed": 1810,
-  "pricesUnconfirmed": 2091,
-  "pricesSkipped": 576,
+  "pricesReconfirmed": 1830,
+  "pricesUnconfirmed": 2081,
+  "pricesSkipped": 566,
   "pricesRechecked": 4477,
   "changes": [],
   "discovery": {
@@ -84,6 +84,13 @@
   },
   "tiers": {
     "tiersAdded": [
+      {
+        "service": "mistral",
+        "country": "United States",
+        "tier": "vibemax",
+        "amount": 74.99,
+        "sourceUrl": "https://mistral.ai/pricing/"
+      },
       {
         "service": "goog1",
         "country": "Barbados",
@@ -174,37 +181,16 @@
         "tier": "2yearprosubscriptionannual",
         "amount": 8900.0,
         "sourceUrl": "https://windscribe.com/upgrade"
-      },
-      {
-        "service": "monarch",
-        "country": "United States",
-        "tier": "annualplusplanannual",
-        "amount": 199.99,
-        "sourceUrl": "https://www.monarchmoney.com/pricing"
-      },
-      {
-        "service": "monarch",
-        "country": "United States",
-        "tier": "monthlycoreplan",
-        "amount": 14.99,
-        "sourceUrl": "https://www.monarchmoney.com/pricing"
-      },
-      {
-        "service": "monarch",
-        "country": "United States",
-        "tier": "annualcoreplanannual",
-        "amount": 99.99,
-        "sourceUrl": "https://www.monarchmoney.com/pricing"
       }
     ]
   },
   "countryExpansion": {
     "pairsConsidered": 2000,
-    "pairsResolved": 39,
+    "pairsResolved": 41,
     "priced": 1,
-    "unavailable": 38,
-    "stillUnchecked": 1961,
-    "uncheckedRemaining": 38859,
+    "unavailable": 40,
+    "stillUnchecked": 1959,
+    "uncheckedRemaining": 38857,
     "runsRemainingEstimate": 20,
     "renderedPages": 80,
     "servicesWithoutCountrySource": [
@@ -401,7 +387,7 @@
       "zoom"
     ],
     "officialSources": {
-      "checkedAt": "2026-12-22",
+      "checkedAt": "2026-12-23",
       "sourcesWorked": [
         "HBO Max official availability list",
         "Google One official availability list",
@@ -596,288 +582,231 @@
     "unpriced": [
       {
         "id": "foxone",
-        "name": "FOX One",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "FOX One"
       },
       {
         "id": "directvstream",
-        "name": "DIRECTV Stream",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "DIRECTV Stream"
       },
       {
         "id": "bigtenplus",
-        "name": "B1G+",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "B1G+"
       },
       {
         "id": "acrobat",
-        "name": "Adobe Acrobat Premium",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "Adobe Acrobat Premium"
       },
       {
         "id": "scribd",
-        "name": "Scribd",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Scribd"
       },
       {
         "id": "washingtonpost",
-        "name": "The Washington Post",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "The Washington Post"
       },
       {
         "id": "bloomberg",
-        "name": "Bloomberg",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Bloomberg"
       },
       {
         "id": "sfchronicle",
-        "name": "San Francisco Chronicle",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "San Francisco Chronicle"
       },
       {
         "id": "statesman",
-        "name": "Austin American-Statesman",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Austin American-Statesman"
       },
       {
         "id": "journalstar",
-        "name": "Lincoln Journal Star",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "Lincoln Journal Star"
       },
       {
         "id": "omahaworldherald",
-        "name": "Omaha World-Herald",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Omaha World-Herald"
       },
       {
         "id": "ft",
-        "name": "Financial Times",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Financial Times"
       },
       {
         "id": "groundnews",
-        "name": "Ground News",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Ground News"
       },
       {
         "id": "motleyfool",
-        "name": "The Motley Fool",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "The Motley Fool"
       },
       {
         "id": "consumerreports",
-        "name": "Consumer Reports",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Consumer Reports"
       },
       {
         "id": "black41flash",
-        "name": "Black 41 Flash Reverse",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Black 41 Flash Reverse"
       },
       {
         "id": "patreon",
-        "name": "Patreon",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Patreon"
       },
       {
         "id": "on3",
-        "name": "On3",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "On3"
       },
       {
         "id": "247sports",
-        "name": "247Sports",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "247Sports"
       },
       {
         "id": "rivals",
-        "name": "Rivals",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Rivals"
       },
       {
         "id": "amazongrocery",
-        "name": "Amazon Grocery",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Amazon Grocery"
       },
       {
         "id": "targetcircle",
-        "name": "Target Circle 360",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "Target Circle 360"
       },
       {
         "id": "lyftpink",
-        "name": "Lyft Pink",
-        "reason": "Price not yet confirmed. Official page checked publishes Lyft Go, not a Lyft Pink plan price."
+        "name": "Lyft Pink"
       },
       {
         "id": "unitedwifi",
-        "name": "United Wi-Fi",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "United Wi-Fi"
       },
       {
         "id": "pointme",
-        "name": "point.me",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "point.me"
       },
       {
         "id": "maxmypoint",
-        "name": "MaxMyPoint",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "MaxMyPoint"
       },
       {
         "id": "getflix",
-        "name": "Getflix",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Getflix"
       },
       {
         "id": "surfshark",
-        "name": "Surfshark",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Surfshark"
       },
       {
         "id": "blokada",
-        "name": "Blokada",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Blokada"
       },
       {
         "id": "arlo",
-        "name": "Arlo Secure",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Arlo Secure"
       },
       {
         "id": "canary",
-        "name": "Canary",
-        "reason": "Price not yet confirmed. Official Canary page shows camera prices, not a clear subscription plan price."
+        "name": "Canary"
       },
       {
         "id": "eufy",
-        "name": "eufy Security",
-        "reason": "Price not yet confirmed. Official eufy page shows product prices, not a subscription plan price."
+        "name": "eufy Security"
       },
       {
         "id": "photobucket",
-        "name": "Photobucket",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Photobucket"
       },
       {
         "id": "amazonhalo",
-        "name": "Amazon Halo",
-        "reason": "Price not yet confirmed. Amazon discontinued Halo on 31 July 2023 and no longer sells the subscription. Official notice: https://www.aboutamazon.com/news/company-news/amazon-halo-discontinued"
+        "name": "Amazon Halo"
       },
       {
         "id": "hospitable",
-        "name": "Hospitable",
-        "reason": "Price not yet confirmed. Official Hospitable page was read and did not publish a clear plan price."
+        "name": "Hospitable"
       },
       {
         "id": "rankbreeze",
-        "name": "Rankbreeze",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Rankbreeze"
       },
       {
         "id": "linkedinpremium",
-        "name": "LinkedIn Premium",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "LinkedIn Premium"
       },
       {
         "id": "tesla",
-        "name": "Tesla",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "Tesla"
       },
       {
         "id": "topgolf",
-        "name": "Topgolf",
-        "reason": "Price not yet confirmed. Official Topgolf page was read and did not publish a clear membership price."
+        "name": "Topgolf"
       },
       {
         "id": "flighttracker",
-        "name": "The Flight Tracker",
-        "reason": "Price not yet confirmed. Official Impala Studios site is https://www.theflighttracker.app/. The page describes Flight Tracker Premium but does not publish a plan amount."
+        "name": "The Flight Tracker"
       },
       {
         "id": "darksky",
-        "name": "Dark Sky",
-        "reason": "Price not yet confirmed. Apple discontinued Dark Sky on 1 January 2023. The app no longer sells a subscription, and its features moved to Apple Weather. No current Dark Sky pricing page exists."
+        "name": "Dark Sky"
       },
       {
         "id": "weatherchannel",
-        "name": "The Weather Channel",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "The Weather Channel"
       },
       {
         "id": "smartlauncher",
-        "name": "Smart Launcher",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Smart Launcher"
       },
       {
         "id": "spotangels",
-        "name": "SpotAngels Plus",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "SpotAngels Plus"
       },
       {
         "id": "citizen",
-        "name": "Citizen",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Citizen"
       },
       {
         "id": "ddknavigator",
-        "name": "DDK Navigator",
-        "reason": "Price not yet confirmed. Official site https://ddknav.com/ describes a subscription and does not publish a plan amount. No separate app-store price was used."
+        "name": "DDK Navigator"
       },
       {
         "id": "accuweather",
-        "name": "AccuWeather",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "AccuWeather"
       },
       {
         "id": "pdfeditor",
-        "name": "PDF Editor",
-        "reason": "Price not yet confirmed. Official App Store listing for Rhophi Analytics PDF Editor: Read, Scan & Sign. The listing page did not publish a plan amount that could be recorded."
+        "name": "PDF Editor"
       },
       {
         "id": "truecaller",
-        "name": "Truecaller",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Truecaller"
       },
       {
         "id": "snorelab",
-        "name": "SnoreLab",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "SnoreLab"
       },
       {
         "id": "googlehome",
-        "name": "Google Home",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Google Home"
       },
       {
         "id": "withings",
-        "name": "Withings",
-        "reason": "Price not yet confirmed. Official Withings page shows device prices, not a subscription plan price."
+        "name": "Withings"
       },
       {
         "id": "trackerdetect",
-        "name": "Tracker Detect",
-        "reason": "Price not yet confirmed. Apple's official Tracker Detect app is free and does not sell a subscription. A separate Play listing titled Tracker Detect: AirTag Scanner is a different developer and was not used as a price source."
+        "name": "Tracker Detect"
       },
       {
         "id": "cardpointers",
-        "name": "CardPointers",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "CardPointers"
       },
       {
         "id": "bubblelevel",
-        "name": "Bubble Level",
-        "reason": "Price not yet confirmed. The Play listing titled Bubble Level - Level Tool does not publish a subscription amount. Other apps with similar names were not used."
+        "name": "Bubble Level"
       },
       {
         "id": "byair",
-        "name": "byAir Pro",
-        "reason": "Price not yet confirmed. The official page could not be read."
+        "name": "byAir Pro"
       },
       {
         "id": "aktiia",
-        "name": "Aktiia",
-        "reason": "Price not yet confirmed. The official pricing page was checked and did not publish a clear plan price."
+        "name": "Aktiia"
       }
     ]
   },
@@ -895,10 +824,10 @@
     }
   },
   "fixes": [],
-  "generatedAt": "2026-12-22T14:07:45Z",
+  "generatedAt": "2026-12-23T14:03:49Z",
   "cleanup": {
     "appStorePricesFound": [],
-    "revertedUnavailableWithoutOfficialEvidence": 38,
+    "revertedUnavailableWithoutOfficialEvidence": 40,
     "removedGuessedOrJunkPrices": [
       "Barbados Starting at $7.99/mo 7.99 BBD",
       "United States AI Expert — 21.59 USD",
@@ -907,9 +836,6 @@
       "United States AI Enthusiast — 22.99 USD",
       "United States Power User — 13.49 USD",
       "United States Mac — 8.99 USD",
-      "United States Annual Plus Plan 199.99 USD",
-      "United States Monthly Core Plan 14.99 USD",
-      "United States Annual Core Plan 99.99 USD",
       "United States 1 Month Pro 900.0 USD",
       "United States 1 Month Pro Subscription 900.0 USD",
       "United States 1 Year Pro 6900.0 USD",
@@ -920,6 +846,7 @@
       "Nigeria Single 21.95 USD",
       "Saudi Arabia Family 3.99 SAR",
       "Singapore Family 1.48 SGD"
-    ]
+    ],
+    "renamed": "Mistral Vibe Max renamed to the published plan name Pro Max at $74.99/month."
   }
 }
