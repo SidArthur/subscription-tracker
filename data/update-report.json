@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-12-23",
-  "pagesFetched": 979,
-  "pagesFailed": 38,
+  "checkedAt": "2026-12-24",
+  "pagesFetched": 978,
+  "pagesFailed": 39,
   "pricesChanged": 0,
-  "pricesReconfirmed": 1830,
-  "pricesUnconfirmed": 2081,
-  "pricesSkipped": 566,
-  "pricesRechecked": 4477,
+  "pricesReconfirmed": 1810,
+  "pricesUnconfirmed": 2093,
+  "pricesSkipped": 575,
+  "pricesRechecked": 4478,
   "changes": [],
   "discovery": {
     "candidatesChecked": 16,
@@ -181,16 +181,37 @@
         "tier": "2yearprosubscriptionannual",
         "amount": 8900.0,
         "sourceUrl": "https://windscribe.com/upgrade"
+      },
+      {
+        "service": "monarch",
+        "country": "United States",
+        "tier": "annualplusplanannual",
+        "amount": 199.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
+      },
+      {
+        "service": "monarch",
+        "country": "United States",
+        "tier": "monthlycoreplan",
+        "amount": 14.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
+      },
+      {
+        "service": "monarch",
+        "country": "United States",
+        "tier": "annualcoreplanannual",
+        "amount": 99.99,
+        "sourceUrl": "https://www.monarchmoney.com/pricing"
       }
     ]
   },
   "countryExpansion": {
     "pairsConsidered": 2000,
-    "pairsResolved": 41,
+    "pairsResolved": 39,
     "priced": 1,
-    "unavailable": 40,
-    "stillUnchecked": 1959,
-    "uncheckedRemaining": 38857,
+    "unavailable": 38,
+    "stillUnchecked": 1961,
+    "uncheckedRemaining": 38859,
     "runsRemainingEstimate": 20,
     "renderedPages": 80,
     "servicesWithoutCountrySource": [
@@ -387,7 +408,7 @@
       "zoom"
     ],
     "officialSources": {
-      "checkedAt": "2026-12-23",
+      "checkedAt": "2026-12-24",
       "sourcesWorked": [
         "HBO Max official availability list",
         "Google One official availability list",
@@ -824,10 +845,10 @@
     }
   },
   "fixes": [],
-  "generatedAt": "2026-12-23T14:03:49Z",
+  "generatedAt": "2026-12-24T14:08:38Z",
   "cleanup": {
     "appStorePricesFound": [],
-    "revertedUnavailableWithoutOfficialEvidence": 40,
+    "revertedUnavailableWithoutOfficialEvidence": 38,
     "removedGuessedOrJunkPrices": [
       "Barbados Starting at $7.99/mo 7.99 BBD",
       "United States AI Expert — 21.59 USD",
@@ -836,6 +857,9 @@
       "United States AI Enthusiast — 22.99 USD",
       "United States Power User — 13.49 USD",
       "United States Mac — 8.99 USD",
+      "United States Annual Plus Plan 199.99 USD",
+      "United States Monthly Core Plan 14.99 USD",
+      "United States Annual Core Plan 99.99 USD",
       "United States 1 Month Pro 900.0 USD",
       "United States 1 Month Pro Subscription 900.0 USD",
       "United States 1 Year Pro 6900.0 USD",
@@ -845,8 +869,9 @@
       "Nigeria Family 17.99 USD",
       "Nigeria Single 21.95 USD",
       "Saudi Arabia Family 3.99 SAR",
-      "Singapore Family 1.48 SGD"
-    ],
-    "renamed": "Mistral Vibe Max renamed to the published plan name Pro Max at $74.99/month."
+      "Singapore Family 1.48 SGD",
+      "United States Vibe Max 74.99 USD",
+      "United States Trending News 62.0 USD"
+    ]
   }
 }
