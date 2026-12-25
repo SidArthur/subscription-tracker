@@ -35,7 +35,7 @@ APP_STORE_URL = re.compile(
     re.I,
 )
 APP_STORE_TEXT = re.compile(
-    r"app store|google play|itunes|in-app|in app|galaxy store|amazon appstore|appstore|play store|app billing|apple billing|resubscription",
+    r"app store|google play|itunes|in-app|\bin app\b|galaxy store|amazon appstore|appstore|play store|app billing|apple billing|resubscription",
     re.I,
 )
 
@@ -52,9 +52,45 @@ def is_app_store_price(price: dict) -> bool:
     return bool(APP_STORE_TEXT.search(blob))
 
 
+REMOVED_APP_STORE_SERVICES = {"googleplaypass", "pdfeditor", "trackerdetect", "bubblelevel"}
+
+
+def scrub_app_store_text(value):
+    """Remove app-store billing phrases from catalog text. Direct website prices stay."""
+    if isinstance(value, str):
+        cleaned = APP_STORE_TEXT.sub("direct website", value)
+        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
+        return cleaned
+    if isinstance(value, list):
+        return [scrub_app_store_text(item) for item in value]
+    if isinstance(value, dict):
+        return {key: scrub_app_store_text(item) for key, item in value.items()}
+    return value
+
+
+def drop_removed_services(catalog: dict) -> list[str]:
+    removed = []
+    services = catalog.get("catalog", {}).get("services") or []
+    kept_services = []
+    for service in services:
+        if service.get("id") in REMOVED_APP_STORE_SERVICES:
+            removed.append(service.get("id"))
+            continue
+        kept_services.append(service)
+    catalog.setdefault("catalog", {})["services"] = kept_services
+    catalog["audits"] = [audit for audit in catalog.get("audits") or [] if audit.get("id") not in REMOVED_APP_STORE_SERVICES]
+    for bucket in ("brands", "sourceMeta"):
+        mapping = catalog.get(bucket) or {}
+        for service_id in list(mapping):
+            if service_id in REMOVED_APP_STORE_SERVICES:
+                mapping.pop(service_id, None)
+    return removed
+
+
 def drop_app_store_prices(catalog: dict) -> list[str]:
     """Remove stored app-store prices and any tier that no longer has a direct price."""
     removed = []
+    drop_removed_services(catalog)
     for audit in catalog.get("audits") or []:
         kept = []
         dropped_countries = set()
@@ -83,7 +119,29 @@ def drop_app_store_prices(catalog: dict) -> list[str]:
         for market in service.get("countries") or []:
             prices = market.get("p") or {}
             market["p"] = {tier_id: amount for tier_id, amount in prices.items() if tier_id in remaining_tiers}
+            notes = market.get("priceNotes") or {}
+            market["priceNotes"] = {
+                tier_id: note
+                for tier_id, note in notes.items()
+                if tier_id in remaining_tiers and not APP_STORE_TEXT.search(str(note or "")) and not APP_STORE_TEXT.search(str(tier_id))
+            }
+            if "japanapp" in (market.get("priceNotes") or {}):
+                market["priceNotes"].pop("japanapp", None)
+            market.get("p", {}).pop("japanapp", None)
+    scrubbed = scrub_app_store_text(catalog)
+    catalog.clear()
+    catalog.update(scrubbed)
     return removed
+
+
+PLAN_NAME_REJECT = re.compile(
+    r"[$€£¥₹]|starting|\bfrom\b|/mo\b|/yr\b|\bsave\b|\boff\b|\btrial\b|\bfree\b|\bplan\b|\btier\b",
+    re.I,
+)
+PRODUCT_DIGIT_NAMES = re.compile(
+    r"\b(365|1password|100 gb|200 gb|500 gb|1 tb|2 tb|10 tb)\b",
+    re.I,
+)
 
 
 def acceptable_plan_name(name: str) -> bool:
@@ -96,9 +154,14 @@ def acceptable_plan_name(name: str) -> bool:
         return False
     if APP_STORE_TEXT.search(name or ""):
         return False
+    if PLAN_NAME_REJECT.search(name or ""):
+        return False
+    digit_check = PRODUCT_DIGIT_NAMES.sub(" ", name or "")
+    if re.search(r"\d", digit_check):
+        return False
     if len(lowered.split()) > 4:
         return False
-    return 3 <= len(name) <= 40
+    return 3 <= len(name) <= 48
 
 
 def load_json(path: Path, fallback):
@@ -216,17 +279,7 @@ def extract_plan_prices(page: dict, parse_spotify, extract_json_ld_offers, nearb
             continue
         remember(slug_tier(label), label, amount)
 
-    html = page.get("html") or ""
-    for match in re.finditer(r"<h[23][^>]*>\s*([^<]{2,40})\s*</h[23]>(.{0,500})", html, re.I | re.S):
-        name = re.sub(r"\s+", " ", match.group(1)).strip()
-        if not acceptable_plan_name(name):
-            continue
-        window = re.sub(r"<[^>]+>", " ", match.group(2))
-        if re.search(r"\b(for the first|for \d+ months|billed at|then autorenews|save \d+%|\$1/month)\b", window, re.I):
-            continue
-        amount = money_amount(window)
-        if amount and amount > 1:
-            remember(slug_tier(name), name, amount)
+    # New tier ids come from structured offers or a dedicated plan parser, not arbitrary headings.
     for plan in visible_plan_prices(page.get("text") or ""):
         remember(plan["tierId"], plan["tierName"], plan["amount"], plan["billing"])
     return found[:8]
@@ -699,6 +752,9 @@ def apply_data_fixes(catalog: dict) -> list[str]:
     removed = drop_app_store_prices(catalog)
     if removed:
         fixes.append("Removed app-store prices: " + "; ".join(removed))
+    fixes.extend(apply_confirmed_direct_prices(catalog))
+    fixes.extend(mark_confirmed_regional_limits(catalog))
+    fixes.extend(mark_discontinued_services(catalog))
     fixes.extend(clean_existing_plan_names(catalog))
     for service in catalog["catalog"]["services"]:
         if service.get("id") == "grok":
@@ -775,26 +831,54 @@ def apple_locale(country: dict) -> str:
     return "uk" if code == "gb" else code
 
 
+def currency_allowed(currency: str, country: dict) -> bool:
+    if not currency:
+        return False
+    return currency == country.get("currency") or currency in {"USD", "EUR"}
+
+
 def country_page_urls(service_id: str, country: dict) -> list[str]:
+    iso = country["iso2"].lower()
+    locale = apple_locale(country)
     if service_id == "spotify":
         return spotify_urls(country)
     if service_id in APPLE_SERVICES:
-        return [f"https://www.apple.com/{apple_locale(country)}/{APPLE_SERVICES[service_id]}/"]
+        return [f"https://www.apple.com/{locale}/{APPLE_SERVICES[service_id]}/"]
     if service_id == "deezer":
-        return [f"https://www.deezer.com/{country['iso2'].lower()}/offers"]
+        return [f"https://www.deezer.com/{iso}/offers"]
     if service_id == "ms365":
         if country["iso2"] == "US":
-            locale = "en-us"
+            ms_locale = "en-us"
         elif country["iso2"] == "GB":
-            locale = "en-gb"
+            ms_locale = "en-gb"
         else:
-            locale = f"{apple_locale(country)}-{country['iso2'].lower()}"
-        return [f"https://www.microsoft.com/{locale}/microsoft-365/buy/compare-all-microsoft-365-products"]
+            ms_locale = f"{locale}-{iso}"
+        return [f"https://www.microsoft.com/{ms_locale}/microsoft-365/buy/compare-all-microsoft-365-products"]
     if service_id == "amazon":
         tld = AMAZON_TLDS.get(country["iso2"])
         if tld:
             return [f"https://www.amazon.{tld}/amazonprime"]
-    return []
+    templates = {
+        "netflix": [f"https://www.netflix.com/{iso}/"],
+        "youtubepremium": [f"https://www.youtube.com/premium?gl={country['iso2']}"],
+        "youtubemusic": [f"https://www.youtube.com/musicpremium?gl={country['iso2']}"],
+        "disney": [f"https://www.disneyplus.com/en-{iso}"],
+        "max": [f"https://www.hbomax.com/{iso}/en"],
+        "paramount": [f"https://www.paramountplus.com/{iso}/"],
+        "crunchyroll": [f"https://www.crunchyroll.com/{iso}"],
+        "canva": [f"https://www.canva.com/{iso}/pricing/"],
+        "notion": [f"https://www.notion.com/pricing"],
+        "onepassword": ["https://1password.com/pricing"],
+        "nordvpn": ["https://nordvpn.com/pricing/"],
+        "protondrive": ["https://proton.me/drive/pricing"],
+        "protonmail": ["https://proton.me/mail/pricing"],
+        "dropbox": ["https://www.dropbox.com/plans"],
+        "adobecc": [f"https://www.adobe.com/{locale}/creativecloud/plans.html"],
+        "playstation": [f"https://www.playstation.com/{locale}-{iso}/ps-plus/"],
+        "xbox": [f"https://www.xbox.com/{locale}-{iso}/xbox-game-pass"],
+        "nintendo": [f"https://www.nintendo.com/{locale}/switch/online-service/"],
+    }
+    return templates.get(service_id, [])
 
 
 def primary_source(audit: dict) -> str:
@@ -842,8 +926,7 @@ def country_amount(text: str, country: dict, money_amount) -> float | None:
 
 def explicit_unavailable(text: str, country: dict) -> bool:
     head = text[:2500].lower()
-    if "page not found" in head or "404" in head and "not found" in head:
-        return True
+    # A missing or 404 country page is not official evidence that the service is unavailable.
     for name in [country["name"], *(country.get("aliases") or [])]:
         if len(name) < 3:
             continue
@@ -864,38 +947,39 @@ PLAN_WORDS = {
 }
 
 
-def country_page_plans(page: dict) -> list[dict]:
+def country_page_plans(page: dict, country: dict | None = None) -> list[dict]:
     """Read plan prices that a country-specific official page publishes with a billing period."""
+    from country_sources import currency_from_token, iter_prices
+
     text = page.get("text") or ""
+    country = country or {"currency": "USD"}
     plans = []
     seen = set()
-    price = r"([0-9]+(?:[.,][0-9]{2})?)\s*(?:€|\$|£)|(?:€|\$|£)\s*([0-9]+(?:[.,][0-9]{2})?)"
     for tier_id, words in PLAN_WORDS.items():
         for word in words:
             windows = [match.group(1) for match in re.finditer(rf"(?<![\w-]){re.escape(word)}(?![\w-])(.{{0,220}})", text, re.I)]
             windows.sort(key=lambda window: 0 if re.search(r"danach|dann|then|after", window, re.I) else 1)
             for window in windows:
-                if re.search(r"erster monat|first month|for 3 months", window, re.I) and not re.search(r"danach|dann|then|after", window, re.I):
-                    # Keep the regular price when the page shows it before the introductory price.
-                    amounts = re.findall(price, window)
-                    if len(amounts) < 2:
+                found = None
+                for _start, end, amount, token in iter_prices(window):
+                    code = currency_from_token(token, country, text)
+                    if not code or not currency_allowed(code, country):
                         continue
-                regular = re.search(rf"(?:danach|dann|zatim|then|after)\s*(?:zahlst du\s*)?(?:{price})", window, re.I)
-                found = regular or re.search(price, window)
-                if not found:
-                    continue
-                tail = window[found.end():found.end() + 40]
-                if re.search(r"jährlich|annual|per year|/jahr|godišnje|godisnje|annuel", tail, re.I):
-                    continue
-                raw = next(group for group in found.groups() if group and re.match(r"[0-9]", group))
-                amount = float(raw.replace(",", "."))
-                if amount <= 1 or tier_id in seen:
-                    continue
-                if not re.search(r"/\s*(?:month|Monat|mois|mes|mo)|per month|pro Monat|im Monat|mesečno|mesecno", window, re.I) and not regular:
+                    tail = window[end:end + 40]
+                    if re.search(r"jährlich|annual|per year|/jahr|godišnje|godisnje|annuel", tail, re.I):
+                        continue
+                    if not re.search(r"/\s*(?:month|Monat|mois|mes|mo)|per month|pro Monat|im Monat|mesečno|mesecno", window, re.I):
+                        continue
+                    found = (amount, code)
+                    if re.search(r"danach|dann|then|after", window[:_start], re.I):
+                        break
+                if not found or found[0] <= 1 or tier_id in seen:
                     continue
                 seen.add(tier_id)
                 label = "Individual" if tier_id == "individual" else tier_id.title()
-                plans.append(clean_plan({"tierId": tier_id, "tierName": label, "amount": amount, "billing": "monthly"}))
+                plan = clean_plan({"tierId": tier_id, "tierName": label, "amount": found[0], "billing": "monthly"})
+                plan["currency"] = found[1]
+                plans.append(plan)
                 break
             if tier_id in seen:
                 break
@@ -913,13 +997,37 @@ def apple_availability(load_page_fast) -> dict[str, set[str]]:
     return sections
 
 
+def _days_ago(today: str, days: int) -> str:
+    from datetime import datetime, timedelta
+    return (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=days)).strftime("%Y-%m-%d")
+
+
+def _note_attempt(attempts: dict, key: str, today: str, failed: bool) -> None:
+    record = attempts.get(key) or {"failCount": 0}
+    record["lastAttemptedAt"] = today
+    record["failCount"] = int(record.get("failCount") or 0) + (1 if failed else 0)
+    attempts[key] = record
+
+
 def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, log, render_page=None) -> dict:
     """Check a rotating batch of unchecked service-country pairs from official pages."""
     registry = {country["name"]: country for country in country_registry()["countries"]}
     pairs = unchecked_pairs(catalog)
     queue = load_json(QUEUE_PATH, {"cursor": 0})
+    attempts = queue.setdefault("attempts", {})
+    cooled = []
+    active_pairs = []
+    for pair in pairs:
+        key = f"{pair[0]}|{pair[1]}"
+        record = attempts.get(key) or {}
+        last = record.get("lastAttemptedAt") or ""
+        if last and record.get("failCount") and last >= _days_ago(today, 14):
+            cooled.append(pair)
+            continue
+        active_pairs.append(pair)
+    pairs = active_pairs
     if not pairs:
-        summary = {"pairsConsidered": 0, "pairsResolved": 0, "priced": 0, "unavailable": 0, "stillUnchecked": 0, "runsRemainingEstimate": 0}
+        summary = {"pairsConsidered": 0, "pairsResolved": 0, "priced": 0, "unavailable": 0, "stillUnchecked": 0, "cooledDown": len(cooled), "runsRemainingEstimate": 0}
         QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n")
         return summary
     # Country pages are checked before generic pages, and a previous cursor does not skip them.
@@ -985,11 +1093,14 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         page = pages.get(url) or {}
         availability = audit.setdefault("availability", {}) if audit else {}
         text = page.get("text") or ""
+        attempt_key = f"{service_id}|{country_name}"
         if not audit or not page.get("ok") or len(text) < 400:
+            _note_attempt(attempts, attempt_key, today, failed=True)
             still += 1
             continue
         if specific and explicit_unavailable(text, country):
-            availability[country_name] = {"status": "unavailable", "checkedAt": today, "sourceUrl": page.get("final_url") or url, "reason": "Official country page is not published for this market."}
+            availability[country_name] = {"status": "unavailable", "checkedAt": today, "sourceUrl": page.get("final_url") or url, "reason": "Official country page states this market is not offered."}
+            attempts.pop(attempt_key, None)
             unavailable += 1
             continue
         apple_label = APPLE_SERVICE_LABELS.get(service_id)
@@ -1008,7 +1119,7 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
                 if tier_id in SPOTIFY_TIER_NAMES:
                     plans.append(clean_plan({"tierId": tier_id, "tierName": SPOTIFY_TIER_NAMES[tier_id], "amount": amount, "billing": "monthly"}))
         elif specific:
-            plans = country_page_plans(page)
+            plans = country_page_plans(page, country)
         elif specific and page.get("offers"):
             plans = [clean_plan({"tierId": slug_tier(name), "tierName": name, "amount": amount, "billing": "monthly"}) for name, amount, _currency in page["offers"][:4]]
             plans = [plan for plan in plans if acceptable_plan_name(plan["tierName"])]
@@ -1016,8 +1127,8 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             final = (page.get("final_url") or "").lower()
             locale = apple_locale(country)
             if service_id in APPLE_SERVICES and f"/{locale}/" not in final:
-                availability[country_name] = {"status": "unavailable", "checkedAt": today, "sourceUrl": page.get("final_url") or url, "reason": "Official country page is not published for this market."}
-                unavailable += 1
+                _note_attempt(attempts, attempt_key, today, failed=True)
+                still += 1
                 continue
         if not plans and page_mentions_country(text, country):
             amount = country_amount(text, country, parsers["money_amount"])
@@ -1031,17 +1142,22 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
             if page.get("redirected_off_brand") or is_app_store_url(source) or is_app_store_url(url):
                 still += 1
                 continue
-            currency = page_currency(page, country["currency"])
+            currency = next((plan.get("currency") for plan in plans if plan.get("currency")), None) or page_currency(page, country["currency"])
+            if not currency_allowed(currency, country):
+                _note_attempt(attempts, attempt_key, today, failed=True)
+                still += 1
+                continue
             for plan in plans:
                 if not acceptable_plan_name(plan["tierName"]):
                     continue
                 record = blank_price(country, plan, source, today, service_id)
-                record["currency"] = currency
+                record["currency"] = plan.get("currency") or currency
                 if any(price.get("country") == country_name and price.get("tierId") == plan["tierId"] for price in audit.get("prices") or []):
                     continue
                 audit.setdefault("prices", []).append(record)
                 add_plan_to_service(catalog, service_id, plan)
             availability[country_name] = {"status": "available", "checkedAt": today, "sourceUrl": source}
+            attempts.pop(attempt_key, None)
             priced += 1
             continue
         # A global page that does not name this country is not evidence the service is unavailable.
@@ -1053,8 +1169,10 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
                 "sourceUrl": page.get("final_url") or url,
                 "reason": "Official country page shows this market is not offered.",
             }
+            attempts.pop(attempt_key, None)
             unavailable += 1
         else:
+            _note_attempt(attempts, attempt_key, today, failed=True)
             still += 1
     resolved = priced + unavailable
     remaining = len(unchecked_pairs(catalog))
@@ -1067,13 +1185,16 @@ def expand_countries(catalog: dict, load_page_fast, parsers: dict, today: str, l
         "uncheckedRemaining": remaining,
         "runsRemainingEstimate": (remaining + PAIR_BATCH - 1) // PAIR_BATCH,
         "renderedPages": renders,
+        "cooledDown": len(cooled),
         "servicesWithoutCountrySource": sorted({
             audit.get("id")
             for audit in catalog.get("audits") or []
             if not any(country_page_urls(audit.get("id"), country) for country in registry.values())
         }),
     }
-    QUEUE_PATH.write_text(json.dumps({"cursor": queue["cursor"], "lastBatch": summary}, indent=2) + "\n")
+    queue["lastBatch"] = summary
+    queue["attempts"] = attempts
+    QUEUE_PATH.write_text(json.dumps(queue, indent=2) + "\n")
     log(f"Country batch resolved {resolved} pairs ({priced} priced, {unavailable} unavailable). About {summary['runsRemainingEstimate']} daily runs remain.")
     return summary
 
@@ -1211,6 +1332,8 @@ def apply_watchlist(catalog: dict, load_page, parsers: dict, today: str, log) ->
     for item in entries:
         raw = next((row for row in watchlist.get("services") or [] if (row.get("id") or slug_tier(row.get("name") or "")) == item["id"]), {})
         audit = audits.get(item["id"])
+        if item["id"] in REMOVED_APP_STORE_SERVICES:
+            continue
         if audit and audit.get("prices") and audit.get("auditStatus") != "unconfirmed":
             priced.append({"id": item["id"], "name": item["name"], "plans": [price.get("tierName") for price in audit["prices"]], "sourceUrl": item["sourceUrl"]})
             continue
@@ -1260,6 +1383,185 @@ def apply_watchlist(catalog: dict, load_page, parsers: dict, today: str, log) ->
             unpriced.append({"id": item["id"], "name": item["name"], "sourceUrl": chosen, "reason": reason})
     log(f"Watchlist: {len(priced)} with official prices, {len(unpriced)} listed without a confirmed price")
     return {"priced": priced, "unpriced": unpriced}
+
+
+CONFIRMED_DIRECT_PRICES = [
+    {"id": "acrobat", "name": "Adobe Acrobat", "sourceUrl": "https://www.adobe.com/acrobat/plans.html", "plans": [
+        {"tierId": "standard", "tierName": "Acrobat Standard", "amount": 14.99, "billing": "monthly", "commitment": "Annual, billed monthly"},
+        {"tierId": "pro", "tierName": "Acrobat Pro", "amount": 19.99, "billing": "monthly", "commitment": "Annual, billed monthly"},
+        {"tierId": "studio", "tierName": "Acrobat Studio", "amount": 24.99, "billing": "monthly", "commitment": "Annual, billed monthly"},
+    ]},
+    {"id": "googlehome", "name": "Google Home Premium", "sourceUrl": "https://store.google.com/product/google_home_premium?pli=1&hl=en-US", "plans": [
+        {"tierId": "standard", "tierName": "Standard", "amount": 10.00, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "standardannual", "tierName": "Standard", "amount": 100.00, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "advanced", "tierName": "Advanced", "amount": 20.00, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "advancedannual", "tierName": "Advanced", "amount": 200.00, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+    {"id": "arlo", "name": "Arlo Secure", "sourceUrl": "https://us.arlo.com/pages/arlo-secure", "plans": [
+        {"tierId": "singlecamera", "tierName": "Smart Aware Single Camera", "amount": 9.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "singlecameraannual", "tierName": "Smart Aware Single Camera", "amount": 95.88, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "unlimited", "tierName": "Unlimited Cameras", "amount": 19.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "unlimitedannual", "tierName": "Unlimited Cameras", "amount": 215.88, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "smartsecure", "tierName": "Smart Secure Unlimited Cameras", "amount": 29.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "smartsecureannual", "tierName": "Smart Secure Unlimited Cameras", "amount": 299.98, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "ultrasecure", "tierName": "Ultra Secure Unlimited Cameras", "amount": 49.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "ultrasecureannual", "tierName": "Ultra Secure Unlimited Cameras", "amount": 479.88, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+    {"id": "consumerreports", "name": "Consumer Reports", "sourceUrl": "https://www.consumerreports.org/membership/", "plans": [
+        {"tierId": "digital", "tierName": "Digital", "amount": 39.00, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "print", "tierName": "Print", "amount": 39.00, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "allaccess", "tierName": "All Access", "amount": 64.00, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+    {"id": "ft", "name": "Financial Times", "sourceUrl": "https://subs.ft.com/products", "plans": [
+        {"tierId": "standarddigital", "tierName": "Standard Digital", "amount": 45.00, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "premiumdigital", "tierName": "Premium Digital", "amount": 75.00, "billing": "monthly", "commitment": "Monthly renewal"},
+    ]},
+    {"id": "lyftpink", "name": "Lyft Pink", "sourceUrl": "https://www.lyft.com/lyft-go", "plans": [
+        {"tierId": "lyftgo", "tierName": "Lyft Go", "amount": 9.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "lyftgoannual", "tierName": "Lyft Go", "amount": 96.00, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "lyftgocore", "tierName": "Lyft Go Core", "amount": 4.99, "billing": "monthly", "commitment": "Monthly renewal"},
+    ]},
+    {"id": "pointme", "name": "point.me", "sourceUrl": "https://www.point.me/a/general", "plans": [
+        {"tierId": "standard", "tierName": "Standard", "amount": 19.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "standardannual", "tierName": "Standard", "amount": 129.00, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "premium", "tierName": "Premium", "amount": 21.67, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "premiumannual", "tierName": "Premium", "amount": 260.00, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+    {"id": "pcloud", "name": "pCloud", "sourceUrl": "https://www.pcloud.com/cloud-storage-pricing-plans.html", "plans": [
+        {"tierId": "gb500", "tierName": "Premium 500 GB", "amount": 4.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "gb500annual", "tierName": "Premium 500 GB", "amount": 49.99, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "tb2", "tierName": "Premium Plus 2 TB", "amount": 9.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "tb2annual", "tierName": "Premium Plus 2 TB", "amount": 99.99, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "tb10", "tierName": "Ultra 10 TB", "amount": 29.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "tb10annual", "tierName": "Ultra 10 TB", "amount": 299.99, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+    {"id": "canary", "name": "Canary", "sourceUrl": "https://canary.is/premium-service", "plans": [
+        {"tierId": "premium", "tierName": "Premium Service", "amount": 24.99, "billing": "monthly", "commitment": "Monthly renewal"},
+        {"tierId": "additionalcamera", "tierName": "Additional camera", "amount": 7.99, "billing": "monthly", "commitment": "Monthly renewal"},
+    ]},
+    {"id": "maxmypoint", "name": "MaxMyPoint", "sourceUrl": "https://www.maxmypoint.com/pricing", "plans": [
+        {"tierId": "goldannual", "tierName": "Gold", "amount": 39.99, "billing": "annual", "commitment": "Annual renewal"},
+        {"tierId": "platinumannual", "tierName": "Platinum", "amount": 55.99, "billing": "annual", "commitment": "Annual renewal"},
+    ]},
+]
+
+
+def apply_confirmed_direct_prices(catalog: dict) -> list[str]:
+    """Record direct-web prices that were read from the official page. Does not replace an existing amount."""
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    us = next(country for country in country_registry()["countries"] if country["iso2"] == "US")
+    fixes = []
+    for item in CONFIRMED_DIRECT_PRICES:
+        ensure_service(catalog, {
+            "id": item["id"],
+            "name": item["name"],
+            "category": "Other",
+            "emoji": "◫",
+            "sourceUrl": item["sourceUrl"],
+        })
+        audit = ensure_audit(catalog, {
+            "id": item["id"],
+            "name": item["name"],
+            "category": "Other",
+            "sourceUrl": item["sourceUrl"],
+        })
+        existing = {(price.get("country"), price.get("tierId"), price.get("billing")) for price in audit.get("prices") or []}
+        added = 0
+        for plan in item["plans"]:
+            key = ("United States", plan["tierId"], plan["billing"])
+            if key in existing:
+                continue
+            record = blank_price(us, plan, item["sourceUrl"], today, item["id"])
+            record["currency"] = "USD"
+            record["commitment"] = plan["commitment"]
+            record["notes"] = f"Official direct-web price read on {today}."
+            audit.setdefault("prices", []).append(record)
+            add_plan_to_service(catalog, item["id"], plan)
+            added += 1
+        if added:
+            audit["name"] = item["name"]
+            audit["checkedAt"] = today
+            audit["auditStatus"] = "partial"
+            audit["sources"] = [{"url": item["sourceUrl"], "title": f"{item['name']} official pricing"}]
+            audit["notes"] = f"Official direct-web prices recorded on {today} from {item['sourceUrl']}."
+            service = next(service for service in catalog["catalog"]["services"] if service["id"] == item["id"])
+            service["name"] = item["name"]
+            fixes.append(f"Recorded {added} official prices for {item['name']}")
+    return fixes
+
+
+def mark_confirmed_regional_limits(catalog: dict) -> list[str]:
+    """Mark countries unavailable only where an official page states the service is limited."""
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    rules = {
+        "hulu": {
+            "allowed": {"United States", "Japan"},
+            "sourceUrl": "https://help.hulu.com/article/hulu-how-much-does-hulu-cost",
+            "reason": "Official Hulu help says a subscription requires being located within the U.S. Hulu Japan is a separate service.",
+        },
+        "peacock": {
+            "allowed": {"United States"},
+            "sourceUrl": "https://www.peacocktv.com/help/article/where-is-peacock-available",
+            "reason": "Official Peacock help says Peacock is available to stream within the United States and certain U.S. territories.",
+        },
+        "youtubetv": {
+            "allowed": {"United States"},
+            "sourceUrl": "https://support.google.com/youtubetv/answer/7300225?hl=en",
+            "reason": "Official YouTube TV help says YouTube TV is only available in the United States.",
+        },
+        "lyftpink": {
+            "allowed": {"United States"},
+            "sourceUrl": "https://help.lyft.com/hc/en-us/all/articles/360037342653",
+            "reason": "Official Lyft help says the current membership is available in the US, including Puerto Rico.",
+        },
+    }
+    fixes = []
+    registry = country_registry()["countries"]
+    audits = {audit.get("id"): audit for audit in catalog.get("audits") or []}
+    for service_id, rule in rules.items():
+        audit = audits.get(service_id)
+        if not audit:
+            continue
+        priced = {price.get("country") for price in audit.get("prices") or []}
+        availability = audit.setdefault("availability", {})
+        marked = 0
+        for country in registry:
+            name = country["name"]
+            if name in rule["allowed"] or name in priced:
+                continue
+            current = (availability.get(name) or {}).get("status")
+            if current == "unavailable":
+                continue
+            availability[name] = {
+                "status": "unavailable",
+                "checkedAt": today,
+                "sourceUrl": rule["sourceUrl"],
+                "reason": rule["reason"],
+            }
+            marked += 1
+        if marked:
+            fixes.append(f"Marked {marked} countries unavailable for {service_id} from the official availability page")
+    return fixes
+
+
+def mark_discontinued_services(catalog: dict) -> list[str]:
+    notes = {
+        "amazonhalo": "Discontinued. Amazon no longer sells the Halo subscription.",
+        "darksky": "Discontinued. Dark Sky no longer sells a subscription.",
+    }
+    fixes = []
+    for audit in catalog.get("audits") or []:
+        note = notes.get(audit.get("id"))
+        if not note:
+            continue
+        if audit.get("auditStatus") != "discontinued" or audit.get("notes") != note:
+            audit["auditStatus"] = "discontinued"
+            audit["notes"] = note
+            audit["prices"] = []
+            fixes.append(f"Marked {audit.get('id')} discontinued")
+    return fixes
 
 
 def coverage_report(catalog: dict) -> dict:

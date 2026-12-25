@@ -20,15 +20,16 @@ let eventsBound = false;
 const CATALOG_REFRESH_MS = 30 * 60 * 1000;
 const CATALOG_BRANCH = "cursor/auto-update-notify-c6a2";
 const CATALOG_URLS = [
+  "data/catalog-slim.json",
+  `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/catalog-slim.json`,
   "data/catalog.json",
   `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/catalog.json`,
-  "https://raw.githubusercontent.com/SidArthur/subscription-tracker/main/data/catalog.json",
 ];
 const COUNTRY_URLS = [
   "data/countries.json",
   `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/countries.json`,
-  "https://raw.githubusercontent.com/SidArthur/subscription-tracker/main/data/countries.json",
 ];
+const AUDIT_CACHE = {};
 
 function catalogCheckedLabel(){
   return "Reload catalog";
@@ -78,7 +79,7 @@ function installCatalog(catalog){
   }
   MARKET = catalog.market || {};
   D = cloneData(catalog.catalog || {lastUpdated: "", services: []});
-  SERVICE_AUDITS = cloneData(catalog.audits || []);
+  SERVICE_AUDITS = cloneData(catalog.audits || auditsFromSlim(catalog));
   CAT_ORDER = catalog.catOrder || [];
   CAT_EMOJI = catalog.catEmoji || {};
   catalogMeta = {
@@ -111,7 +112,24 @@ async function fetchCatalogCandidate(url){
     const response = await fetch(url, {signal: ctrl.signal, cache: "no-store"});
     if (!response.ok) throw new Error("catalog " + response.status);
     const data = await response.json();
-    if (!data || !data.catalog || !Array.isArray(data.audits)) throw new Error("catalog shape");
+    if (!data || !data.catalog) throw new Error("catalog shape");
+    if (!Array.isArray(data.audits) && !data.priceIndex) {
+      const indexUrls = [
+        url.replace("catalog-slim.json", "price-index.json").replace("catalog.json", "price-index.json"),
+      ];
+      for (const indexUrl of indexUrls) {
+        try {
+          const indexResponse = await fetch(indexUrl, {cache: "no-store"});
+          if (!indexResponse.ok) continue;
+          const index = await indexResponse.json();
+          data.priceIndex = index.priceIndex;
+          data.availabilityIndex = index.availabilityIndex;
+          data.auditIndex = index.auditIndex || data.auditIndex;
+          break;
+        } catch (error) {}
+      }
+    }
+    if (!Array.isArray(data.audits) && !data.priceIndex) throw new Error("catalog shape");
     return data;
   } finally {
     clearTimeout(timer);
@@ -119,8 +137,13 @@ async function fetchCatalogCandidate(url){
 }
 
 async function loadNewestCatalog(){
-  const settled = await Promise.allSettled(CATALOG_URLS.map(fetchCatalogCandidate));
-  const catalogs = settled.filter(item => item.status === "fulfilled").map(item => item.value);
+  const catalogs = [];
+  for (const url of CATALOG_URLS) {
+    try {
+      catalogs.push(await fetchCatalogCandidate(url));
+      if (url.startsWith("data/")) break;
+    } catch (error) {}
+  }
   if (!catalogs.length) throw new Error("No price catalog could be loaded");
   catalogs.sort((a, b) => String(b.generatedAt || "").localeCompare(String(a.generatedAt || "")));
   return catalogs[0];
@@ -132,13 +155,57 @@ function bindAppEvents(){
   $("serviceSearch").addEventListener("input", e => { ui.serviceSearch = e.target.value; renderServiceNav(); });
   $("countrySearch").addEventListener("input", e => { ui.search = e.target.value; rerenderData(); });
   $("regionFilter").addEventListener("change", e => { ui.region = e.target.value; rerenderData(); });
-  $("tierFilter").addEventListener("change", e => { ui.tier = e.target.value; ui.sort = {col: e.target.value || "country", dir: "asc"}; rerenderData(); });
+  $("tierFilter").addEventListener("change", e => { ui.tier = e.target.value; ui.sort = {col: e.target.value || primaryTier().id, dir: "asc"}; rerenderData(); });
   $("periodFilter").addEventListener("change", e => { ui.period = e.target.value; rerenderData(); });
   $("evidenceFilter").addEventListener("change", e => { ui.evidence = e.target.value; rerenderData(); });
   $("displayFilter").addEventListener("change", e => { ui.display = e.target.value; renderResults(); syncURL(); });
   $("availabilityFilter").addEventListener("change", e => { ui.availability = e.target.value; rerenderData(); });
+  $("filtersToggle")?.addEventListener("click", () => {
+    const bar = $("filterBar");
+    const open = bar.classList.toggle("filters-open");
+    $("filtersToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  });
   document.querySelectorAll(".modal").forEach(modal => modal.addEventListener("click", e => { if (e.target === modal) closeModal(modal.id); }));
   document.addEventListener("keydown", e => { if (e.key === "Escape") { document.querySelectorAll(".modal.open").forEach(m => closeModal(m.id)); toggleSidebar(false); } });
+}
+
+function auditsFromSlim(catalog){
+  const prices = catalog.priceIndex || {};
+  const availability = catalog.availabilityIndex || {};
+  const meta = catalog.auditIndex || {};
+  return Object.keys({...prices, ...availability, ...meta}).map(id => ({
+    id,
+    name: meta[id]?.name,
+    category: meta[id]?.category,
+    emoji: meta[id]?.emoji,
+    auditStatus: meta[id]?.auditStatus,
+    checkedAt: meta[id]?.checkedAt,
+    recheckedAt: meta[id]?.recheckedAt,
+    prices: prices[id] || [],
+    availability: availability[id] || {},
+    sources: [],
+    notes: ""
+  }));
+}
+
+async function loadServiceAudit(serviceId){
+  if (AUDIT_CACHE[serviceId]) return AUDIT_CACHE[serviceId];
+  const urls = [
+    `data/audits/${serviceId}.json`,
+    `https://raw.githubusercontent.com/SidArthur/subscription-tracker/${CATALOG_BRANCH}/data/audits/${serviceId}.json`
+  ];
+  for (const url of urls) {
+    try {
+      const response = await fetch(url, {cache: "no-store"});
+      if (!response.ok) continue;
+      const audit = await response.json();
+      if (audit && audit.id) {
+        AUDIT_CACHE[serviceId] = audit;
+        return audit;
+      }
+    } catch (error) {}
+  }
+  return null;
 }
 
 function applyLoadedCatalog(catalog, announce){
@@ -162,12 +229,13 @@ function applyLoadedCatalog(catalog, announce){
       tier: params.get("tier") || "",
       period: ["billed", "monthly", "annual"].includes(params.get("period")) ? params.get("period") : "monthly",
       display: ["both", "usd", "local"].includes(params.get("display")) ? params.get("display") : "both",
-      availability: ["all", "priced", "unavailable", "unchecked"].includes(params.get("availability")) ? params.get("availability") : "all",
-      sort: {col: "country", dir: "asc"},
+      availability: ["all", "priced", "unavailable", "unchecked"].includes(params.get("availability")) ? params.get("availability") : "priced",
+      sort: {col: params.get("tier") || "", dir: "asc"},
       compare: new Set()
     };
   }
   if (ui.tier && !svc.tiers.some(t => t.id === ui.tier)) ui.tier = "";
+  if (!ui.sort.col || ui.sort.col === "country") ui.sort = {col: primaryTier().id, dir: "asc"};
   if (ui.region && !REGION_ORDER.includes(ui.region)) ui.region = "";
   bindAppEvents();
   renderApp();
@@ -319,19 +387,33 @@ function filteredMarkets(){
 function primaryTier(){return svc.tiers.find(t=>t.id===ui.tier)||svc.tiers.find(t=>svc.countries.some(c=>comparisonKey(c,t)))||svc.tiers[0]||{id:'unverified',name:'No verified plan',billing:'monthly'}}
 function priceMeta(market,tier){return market.priceMeta?.[tier.id]||{status:'historical'};}
 function verifiedPrice(market,tier){const m=priceMeta(market,tier);return m.status==='verified'&&m.sourceUrl&&m.verifiedAt;}
-function comparisonKey(market,tier){const m=priceMeta(market,tier);return verifiedPrice(market,tier)&&!m.excludeFromNewSubscriberRanking&&m.priceKind!=='addon'&&m.equivalenceKey?[m.equivalenceKey,m.billing||tier.billing,m.tax||'unknown',m.channel||'unknown',m.eligibility||'unknown',m.commitment||'unknown'].join('|'):null;}
+function comparisonKey(market,tier){return comparisonValue(market,tier)==null?null:tier.id;}
 function comparisonValue(market,tier){
-  const candidates=svc.countries.filter(c=>comparisonKey(c,tier));
-  const reference=candidates.find(c=>c.c==='United States')||candidates[0];
-  return reference&&comparisonKey(market,tier)===comparisonKey(reference,tier)?normalizedUSD(market,tier):null;
+  if(!verifiedPrice(market,tier))return null;
+  const meta=priceMeta(market,tier);
+  if(meta.excludeFromNewSubscriberRanking||meta.priceKind==='addon')return null;
+  return normalizedUSD(market,effectiveTier(market,tier));
+}
+function differenceNote(market,tier){
+  const meta=priceMeta(market,tier);
+  const us=svc.countries.find(country=>country.c==='United States');
+  const reference=us?priceMeta(us,tier):null;
+  const bits=[];
+  if(reference&&meta.eligibility&&reference.eligibility&&meta.eligibility!==reference.eligibility)bits.push(meta.eligibility);
+  if(/audiobook/i.test(meta.notes||'')||/audiobook/i.test(meta.eligibility||''))bits.push('Plan differs');
+  return bits[0]||'';
 }
 function safeLink(url){try{const u=new URL(url);return u.protocol==='https:'?esc(u.href):''}catch{return ''}}
 function priceStatusHTML(market,tier){
   const m=priceMeta(market,tier),verified=verifiedPrice(market,tier),url=safeLink(m.sourceUrl);
   const checked=m.recheckedAt||m.verifiedAt;
-  const label=verified?`Checked ${esc(checked)}${m.availability==='legacy_existing_subscribers_only'?' · existing subscribers only':m.priceKind==='addon'?' · add-on only':''}`:m.status==='custom'?'User-entered · unverified':'Historical · not verified';
-  const details=verified?[m.tierName&&m.tierName!==tier.name?'Published plan: '+m.tierName:'',m.channel,m.tax==='included'?'Tax included':m.tax==='excluded'?'Tax extra':'Tax treatment unknown',m.eligibility,m.commitment,m.notes].filter(Boolean).join(' · '):(m.notes||'Current price and availability not verified.');
-  return `<div class="audit-status ${verified?'verified':'unverified'}">${url?`<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`:label}</div><div class="price-local audit-note">${esc(details)}</div>`;
+  if(!verified)return `<div class="price-local">${m.status==='custom'?'User-entered':'Not verified'}</div>`;
+  const label=`✓ ${esc(checked||'')}`;
+  return `<div class="price-check">${url?`<a href="${url}" target="_blank" rel="noreferrer" data-audit="${esc(svc.id)}" data-tier="${esc(tier.id)}" data-country="${esc(market.c)}">${label}</a>`:label}</div>`;
+}
+function detailText(market,tier){
+  const m=priceMeta(market,tier);
+  return [m.channel,m.tax==='included'?'Tax included':m.tax==='excluded'?'Tax extra':'',m.eligibility,m.commitment,m.notes].filter(Boolean).join(' · ');
 }
 function marketRanges(markets,tiers){
   const ranges={};
@@ -376,7 +458,8 @@ function priceHTML(market,tier,ranges){
   let main,secondary;
   if(ui.display==='local'){main=`${formatLocal(market,local)}${periodSuffix(tier)}`;secondary=`${formatUSD(usd)} USD equivalent`;}
   else {main=`${formatUSD(usd)}${periodSuffix(tier)}`;secondary=ui.display==='both'?`${formatLocal(market,raw)}${billedSuffix(tier)}`:'';}
-  return `<div class="${cls}"><div class="price-main">${main}</div>${secondary?`<div class="price-local">${secondary}</div>`:''}${market.cur!=='USD'?`<div class="price-local">${esc(FX_STATUS[market.cur]||'FX unavailable')}</div>`:''}${deltaHTML(usd,tier,market)}${priceStatusHTML(market,tier)}${note?`<div class="price-local">${esc(note)}</div>`:''}</div>`;
+  const diff=differenceNote(market,tier);
+  return `<div class="${cls}"><div class="price-main">${main}</div>${secondary?`<div class="price-local">${secondary}</div>`:''}${priceStatusHTML(market,tier)}${diff?`<div class="price-diff">${esc(diff)}</div>`:''}${note?`<div class="price-local">${esc(note)}</div>`:''}</div>`;
 }
 
 // ── PRODUCT RENDERING ────────────────────────────────────────────────────
@@ -415,19 +498,32 @@ function renderServiceNav(){
   $('categoryList').innerHTML=categories.map(cat=>`<button class="cat-pill${ui.category===cat?' active':''}" type="button" onclick="setCategory('${esc(cat)}')">${cat==='All'?'◎':CAT_EMOJI[cat]||'◫'} ${esc(cat)}</button>`).join('');
   const q=ui.serviceSearch.toLowerCase();
   const services=D.services.filter(s=>(ui.category==='All'||s.cat===ui.category)&&(!q||s.name.toLowerCase().includes(q)));
-  const serviceButton=s=>`<button class="service-tab${s.id===svc.id?' active':''}" type="button" onclick="selectService('${s.id}')"><span class="service-icon">${esc(s.emoji)}</span><span class="service-copy"><b>${esc(s.name)}</b><small>${s.countries.length} ${s.countries.length===1?'market':'markets'} · ${s.tiers.length} ${s.tiers.length===1?'plan':'plans'}</small></span></button>`;
+  const serviceButton=s=>{const priced=s.countries.filter(c=>c.availabilityStatus==='priced'||Object.values(c.priceMeta||{}).some(m=>m.status==='verified')).length;return `<button class="service-tab${s.id===svc.id?' active':''}" type="button" onclick="selectService('${s.id}')"><span class="service-icon">${esc(s.emoji)}</span><span class="service-copy"><b>${esc(s.name)}</b><small>${priced} priced · ${s.tiers.length} ${s.tiers.length===1?'plan':'plans'}</small></span></button>`;};
   const knownCats=new Set(CAT_ORDER);
   const groups=[...CAT_ORDER.map(cat=>({cat,services:services.filter(s=>s.cat===cat)})),{cat:'Other',services:services.filter(s=>!knownCats.has(s.cat))}].filter(group=>group.services.length);
   $('serviceList').innerHTML=groups.length?groups.map(group=>`<section class="service-group" aria-label="${esc(group.cat)} services"><div class="service-group-head"><span>${CAT_EMOJI[group.cat]||'◫'} ${esc(group.cat)}</span><span>${group.services.length}</span></div>${group.services.map(serviceButton).join('')}</section>`).join(''):`<div class="empty-state"><p>No services found.</p></div>`;
 }
 function huluSourcesHTML(){
-  return `<div class="hero-description"><p><strong>Availability.</strong> US Hulu is limited to the United States, with Puerto Rico and eligible US military-base exceptions; those exceptions are not additional countries. Hulu Japan works only in Japan and requires a separate account.</p><p><strong>Japan billing transition.</strong> The new rates apply to new subscriptions from 1 Oct 2026 and existing subscriptions from the first billing date on or after 1 Oct, except existing iTunes subscribers (first billing date on or after 1 Nov 2026) and existing Google Play subscribers (first billing date on or after 31 Oct 2026). Hulu | Disney+ bundles, Hulu tickets and specified partner subscriptions are excluded from this price change; see the linked notice.</p><p><strong>Source notes.</strong> Verified 18 Oct 2026: <a href="https://help.hulu.com/article/hulu-how-much-does-hulu-cost?cmp=11961" target="_blank" rel="noreferrer">US Premium price</a> · <a href="https://www.hulu.com/premium-no-ads?cmp=9224" target="_blank" rel="noreferrer">US With Ads price</a> · <a href="https://www.hulu.com/live-tv" target="_blank" rel="noreferrer">US Live TV regular price</a> · <a href="https://help.hulu.com/article/hulu-cant-use-internationally?language=en_US" target="_blank" rel="noreferrer">US availability</a> · <a href="https://news.hulu.jp/hulu_svod_rev_2026/" target="_blank" rel="noreferrer">Japan prices and billing channels</a> · <a href="https://www.hulu.jp/about/" target="_blank" rel="noreferrer">Japan service</a> · <a href="https://help.hulu.jp/hc/en-us/articles/360044168254-Can-I-access-Hulu-Japan-from-outside-of-Japan" target="_blank" rel="noreferrer">Japan availability</a> · <a href="https://help.disneyplus.com/en-GB/article/disneyplus-en-me-hulu-disney" target="_blank" rel="noreferrer">Hulu on Disney+</a>. Provider sources describe their own prices and terms; they are biased sources for product evaluation. Disney+ country-by-country prices and availability have not been verified here.</p></div>`;
+  return `<details class="service-notes"><summary>Hulu availability and sources</summary><p><strong>Availability.</strong> US Hulu is limited to the United States, with Puerto Rico and eligible US military-base exceptions. Hulu Japan works only in Japan and requires a separate account.</p><p><strong>Source notes.</strong> <a href="https://help.hulu.com/article/hulu-how-much-does-hulu-cost?cmp=11961" target="_blank" rel="noreferrer">US Premium price</a> · <a href="https://www.hulu.com/premium-no-ads?cmp=9224" target="_blank" rel="noreferrer">US With Ads price</a> · <a href="https://www.hulu.com/live-tv" target="_blank" rel="noreferrer">US Live TV regular price</a> · <a href="https://help.hulu.com/article/hulu-getting-started" target="_blank" rel="noreferrer">US availability</a> · <a href="https://news.hulu.jp/hulu_svod_rev_2026/" target="_blank" rel="noreferrer">Japan prices</a> · <a href="https://www.hulu.jp/about/" target="_blank" rel="noreferrer">Japan service</a>.</p></details>`;
 }
 function auditSummaryHTML(){
   const audit=svc.audit,verified=svc.countries.reduce((n,c)=>n+Object.values(c.priceMeta||{}).filter(m=>m.status==='verified').length,0),total=svc.countries.reduce((n,c)=>n+Object.keys(c.p).length,0);
   const restricted=svc.countries.reduce((n,c)=>n+Object.values(c.priceMeta||{}).filter(m=>m.status==='verified'&&(m.excludeFromNewSubscriberRanking||m.priceKind==='addon')).length,0);
   const sources=[...new Map((audit?.sources||[]).map(s=>[s.url,s])).values()].map(s=>{const url=safeLink(s.url);return url?`<a href="${url}" target="_blank" rel="noreferrer">${esc(s.title||'Source')} ↗</a>`:''}).filter(Boolean).join(' · ');
-  return `<details class="audit-summary"><summary>Evidence audit: ${verified} verified / ${total} recorded prices${audit?' · '+esc(audit.auditStatus):' · pending verification'}</summary><p>${restricted?`${restricted} verified offers are restricted to existing subscribers or are add-ons; excluded from new-subscriber rankings. `:''}${esc(audit?.notes||'No current source review is recorded. Historical prices are retained for reference, not presented as confirmed current offers.')}</p>${sources?`<p>${sources}</p>`:''}<p>Provider pages establish their own specifications and prices; they are biased sources for product evaluation. Availability, billing channel, eligibility, tax and commitment can affect the amount you pay. Rankings compare advertised amounts, not all-in checkout costs. A source check does not verify every historical market.</p></details>`;
+  return `<details class="audit-summary" data-service="${esc(svc.id)}"><summary>Evidence audit: ${verified} verified / ${total} recorded prices${audit?' · '+esc(audit.auditStatus):' · pending verification'}</summary><div class="audit-body"><p>Open this section to load the source notes for ${esc(svc.name)}.</p></div></details>`;
+}
+async function fillAuditDetails(details){
+  const body=details.querySelector('.audit-body');
+  if(!body||details.dataset.loaded==='1')return;
+  const audit=await loadServiceAudit(svc.id);
+  if(audit){
+    svc.audit={...(svc.audit||{}),...audit};
+    const uniqueSources=[...new Map((audit.sources||[]).map(s=>[s.url,s])).values()];
+    const sources=uniqueSources.slice(0,8).map(s=>{const url=safeLink(s.url);if(!url)return '';let label=s.title||'Source';try{const parsed=new URL(s.url);label=`${parsed.hostname.replace(/^www\./,'')}${parsed.pathname==='/'?'':parsed.pathname}`;}catch(error){}return `<a href="${url}" target="_blank" rel="noreferrer">${esc(label)} ↗</a>`;}).filter(Boolean).join(' · ');
+    const extra=uniqueSources.length>8?` · ${uniqueSources.length-8} more official sources`:'';
+    body.innerHTML=`<p>${esc(audit.notes||'No current source review is recorded.')}</p>${sources?`<p>${sources}${extra}</p>`:''}<p>Rankings compare verified direct-web prices for the selected plan, converted to monthly US dollars.</p>`;
+  } else body.innerHTML='<p>The evidence file could not be loaded.</p>';
+  details.dataset.loaded='1';
 }
 function renderHero(){
   const source=SOURCE_META[svc.id]||svc.audit?.sources?.[0],regions=new Set(svc.countries.map(c=>c.r)).size,currencies=new Set(svc.countries.map(c=>c.cur)).size;
@@ -438,7 +534,10 @@ function renderHero(){
   const priced=svc.countries.filter(c=>marketAvailability(c)==='priced').length;
   const unavailable=svc.countries.filter(c=>marketAvailability(c)==='unavailable').length;
   const unchecked=svc.countries.filter(c=>marketAvailability(c)==='unchecked').length;
-  $('serviceHero').innerHTML=`<div class="hero-copy"><div class="eyebrow">${esc(svc.cat)} price index</div><div class="hero-title-row"><div class="hero-service-icon">${esc(svc.emoji)}</div><h1 id="serviceTitle">${esc(svc.name)}</h1></div><div class="hero-price-date"><span>${unconfirmed?'Price status':'Prices as of'}</span>${unconfirmed?esc(statusLabel):esc(dates.label)}</div><p class="hero-description">${unconfirmed?esc(svc.audit?.notes||'Price not yet confirmed.'):(svc.description?esc(svc.description):`Official prices are shown with their checked date. Countries without an official price are marked unavailable. Countries that have not been checked remain labeled not yet checked.`)}</p>${svc.id==='hulu'?huluSourcesHTML():''}${auditSummaryHTML()}<div class="hero-meta"><span class="hero-chip">🌍 ${priced} priced</span><span class="hero-chip">⊘ ${unavailable} unavailable</span><span class="hero-chip">? ${unchecked} not yet checked</span><span class="hero-chip">◫ ${svc.tiers.length} ${svc.tiers.length===1?'paid plan':'paid plans'}</span><span class="hero-chip">◌ ${regions} ${regions===1?'region':'regions'}</span><span class="hero-chip">¤ ${currencies} ${currencies===1?'currency':'currencies'}</span></div></div><div class="hero-actions">${sourceButton}<button class="btn btn-primary" type="button" onclick="shareView()">Share this view ↗</button></div>`;
+  const description=unconfirmed?esc(svc.audit?.notes||'Price not yet confirmed.'):(svc.description?esc(svc.description):'Official prices are shown with their checked date. Countries without an official price stay marked unavailable or not yet checked.');
+  $('serviceHero').innerHTML=`<div class="hero-copy"><div class="eyebrow">${esc(svc.cat)} price index</div><div class="hero-title-row"><div class="hero-service-icon">${esc(svc.emoji)}</div><h1 id="serviceTitle">${esc(svc.name)}</h1></div><details class="service-notes"><summary>Service notes</summary><p class="hero-description">${description}</p></details>${svc.id==='hulu'?huluSourcesHTML():''}${auditSummaryHTML()}<div class="hero-meta"><span class="hero-chip">🌍 ${priced} priced</span><span class="hero-chip">⊘ ${unavailable} unavailable</span><span class="hero-chip">? ${unchecked} not yet checked</span><span class="hero-chip">◫ ${svc.tiers.length} ${svc.tiers.length===1?'paid plan':'paid plans'}</span><span class="hero-chip">◌ ${regions} ${regions===1?'region':'regions'}</span><span class="hero-chip">¤ ${currencies} ${currencies===1?'currency':'currencies'}</span></div></div><div class="hero-actions">${sourceButton}</div>`;
+  const auditDetails=$('serviceHero').querySelector('.audit-summary');
+  auditDetails?.addEventListener('toggle',()=>{if(auditDetails.open)fillAuditDetails(auditDetails);});
   renderPriceDate(svc);
 }
 function renderMetrics(){
@@ -468,14 +567,46 @@ function renderResults(){
     const empty=`<div class="empty-state"><div class="empty-icon">⌕</div><h3>No markets found</h3><p>Try a different country, currency, region, or plan.</p></div>`;
     $('tbody').innerHTML=`<tr><td colspan="${tiers.length+4}">${empty}</td></tr>`;$('mobileCards').innerHTML=empty;renderCompareDock();return;
   }
-  $('tbody').innerHTML=sorted.map(c=>`<tr><td class="compare-cell"><input class="check" type="checkbox" aria-label="Compare ${esc(c.c)}" ${ui.compare.has(marketKey(c))?'checked':''} onchange="toggleCompare(decodeURIComponent('${token(marketKey(c))}'),this.checked)"></td><td><span class="rank">${ranks.get(marketKey(c))||'—'}</span></td><td><div class="country-cell"><span class="flag">${esc(c.fl)}</span><span><span class="country-name">${esc(c.c)}</span><span class="country-sub">${esc(c.cur)} pricing</span></span></div></td><td><span class="region-tag">${esc(c.r)}</span></td>${tiers.map(t=>`<td class="price-cell">${priceHTML(c,t,ranges)}</td>`).join('')}</tr>`).join('');
-  $('mobileCards').innerHTML=sorted.map(c=>`<article class="market-card"><div class="market-card-head"><div class="market-card-country"><span class="flag">${esc(c.fl)}</span><span><b>#${ranks.get(marketKey(c))||'—'} ${esc(c.c)}</b><small>${esc(c.r)} · ${esc(c.cur)}</small></span></div><input class="check" type="checkbox" aria-label="Compare ${esc(c.c)}" ${ui.compare.has(marketKey(c))?'checked':''} onchange="toggleCompare(decodeURIComponent('${token(marketKey(c))}'),this.checked)"></div>${tiers.map(t=>`<div class="market-tier"><div class="market-tier-name">${esc(t.name)}</div><div class="market-tier-price">${priceHTML(c,t,ranges)}</div></div>`).join('')}</article>`).join('');
+  $('tbody').innerHTML=sorted.map(c=>{
+    const unavailable=marketAvailability(c)==='unavailable'&&!tiers.some(t=>verifiedPrice(c,t));
+    const checked=c.availability?.checkedAt?` · checked ${esc(c.availability.checkedAt)}`:'';
+    const url=safeLink(c.availability?.sourceUrl);
+    const priceCells=unavailable?`<td class="price-cell unavailable-merge" colspan="${tiers.length}">Unavailable${checked}${url?` · <a href="${url}" target="_blank" rel="noreferrer">Source ↗</a>`:''}</td>`:tiers.map(t=>`<td class="price-cell">${priceHTML(c,t,ranges)}</td>`).join('');
+    return `<tr><td class="compare-cell"><input class="check" type="checkbox" aria-label="Compare ${esc(c.c)}" ${ui.compare.has(marketKey(c))?'checked':''} onchange="toggleCompare(decodeURIComponent('${token(marketKey(c))}'),this.checked)"></td><td><span class="rank">${ranks.get(marketKey(c))||'—'}</span></td><td><div class="country-cell"><span class="flag">${esc(c.fl)}</span><span><span class="country-name">${esc(c.c)} · ${esc(c.cur)}</span></span></div></td><td><span class="region-tag">${esc(c.r)}</span></td>${priceCells}</tr>`;
+  }).join('');
+  $('mobileCards').innerHTML=sorted.map(c=>{
+    const unavailable=marketAvailability(c)==='unavailable'&&!tiers.some(t=>verifiedPrice(c,t));
+    const checked=c.availability?.checkedAt?` · checked ${esc(c.availability.checkedAt)}`:'';
+    const url=safeLink(c.availability?.sourceUrl);
+    const body=unavailable?`<div class="unavailable-merge">Unavailable${checked}${url?` · <a href="${url}" target="_blank" rel="noreferrer">Source ↗</a>`:''}</div>`:tiers.map(t=>`<div class="market-tier"><div class="market-tier-name">${esc(t.name)}</div><div class="market-tier-price">${priceHTML(c,t,ranges)}</div></div>`).join('');
+    return `<article class="market-card"><div class="market-card-head"><div class="market-card-country"><span class="flag">${esc(c.fl)}</span><span><b>#${ranks.get(marketKey(c))||'—'} ${esc(c.c)} · ${esc(c.cur)}</b><small>${esc(c.r)}</small></span></div><input class="check" type="checkbox" aria-label="Compare ${esc(c.c)}" ${ui.compare.has(marketKey(c))?'checked':''} onchange="toggleCompare(decodeURIComponent('${token(marketKey(c))}'),this.checked)"></div>${body}</article>`;
+  }).join('');
+  document.querySelectorAll('[data-audit]').forEach(link=>{
+    const open=async event=>{
+      const audit=await loadServiceAudit(link.dataset.audit);
+      const price=(audit?.prices||[]).find(item=>item.country===link.dataset.country&&item.tierId===link.dataset.tier);
+      showDetail(link, price?[price.channel,price.tax,price.eligibility,price.commitment,price.notes].filter(Boolean).join(' · '):'Source details load from the evidence file.');
+    };
+    link.addEventListener('mouseenter', open);
+    link.addEventListener('click', open);
+  });
   renderCompareDock();
 }
 function renderApp(){setBrand();renderCoverage();renderServiceNav();renderTierFilter();renderHero();renderMetrics();renderResults();syncURL()}
 
 // ── INTERACTIONS ─────────────────────────────────────────────────────────
-function selectService(id){const next=D.services.find(s=>s.id===id);if(!next)return;svc=next;ui.tier='';ui.sort={col:'country',dir:'asc'};ui.compare.clear();setBrand();renderApp();toggleSidebar(false)}
+function selectService(id){const next=D.services.find(s=>s.id===id);if(!next)return;svc=next;ui.tier='';ui.sort={col:primaryTier().id,dir:'asc'};ui.compare.clear();setBrand();renderApp();toggleSidebar(false)}
+function showDetail(anchor,text){
+  document.querySelector('.detail-pop')?.remove();
+  const pop=document.createElement('div');
+  pop.className='detail-pop';
+  pop.textContent=text||'No extra billing details.';
+  document.body.appendChild(pop);
+  const box=anchor.getBoundingClientRect();
+  pop.style.left=`${Math.min(box.left, window.innerWidth-300)}px`;
+  pop.style.top=`${box.bottom+8}px`;
+  setTimeout(()=>pop.remove(),4000);
+}
 function setCategory(cat){ui.category=cat;renderServiceNav()}
 function setSort(col){ui.sort=ui.sort.col===col?{col,dir:ui.sort.dir==='asc'?'desc':'asc'}:{col,dir:'asc'};renderResults()}
 function rerenderData(){renderMetrics();renderResults();syncURL()}
@@ -494,7 +625,7 @@ function openCompare(){
   openModal('moCompare');
 }
 function syncURL(){
-  const p=new URLSearchParams();p.set('service',svc.id);if(ui.evidence==='verified')p.set('evidence','verified');if(ui.search)p.set('q',ui.search);if(ui.region)p.set('region',ui.region);if(ui.tier)p.set('tier',ui.tier);if(ui.period!=='monthly')p.set('period',ui.period);if(ui.display!=='both')p.set('display',ui.display);if(ui.availability&&ui.availability!=='all')p.set('availability',ui.availability);
+  const p=new URLSearchParams();p.set('service',svc.id);if(ui.evidence==='verified')p.set('evidence','verified');if(ui.search)p.set('q',ui.search);if(ui.region)p.set('region',ui.region);if(ui.tier)p.set('tier',ui.tier);if(ui.period!=='monthly')p.set('period',ui.period);if(ui.display!=='both')p.set('display',ui.display);if(ui.availability&&ui.availability!=='priced')p.set('availability',ui.availability);
   history.replaceState(null,'',`${location.pathname}?${p.toString()}`);
 }
 async function shareView(){
@@ -514,9 +645,9 @@ function toast(message){clearTimeout(toastTimer);$('toast').textContent=message;
 // ── MODALS AND LOCAL ADDITIONS ───────────────────────────────────────────
 function openModal(id){$(id).classList.add('open');setTimeout(()=>$(id).querySelector('input,select,button')?.focus(),40)}
 function closeModal(id){$(id).classList.remove('open')}
-function addTierRow(){const row=document.createElement('div');row.className='tier-row';row.innerHTML='<input placeholder="Plan name" class="ti-name"><select class="ti-bill"><option value="monthly">Monthly</option><option value="annual">Annual</option></select><button class="remove-btn" type="button" onclick="removeTier(this)" aria-label="Remove plan">×</button>';$('ns-tiers').appendChild(row)}
+function addTierRow(){const row=document.createElement('div');row.className='tier-row';row.innerHTML='<input placeholder="Plan name" class="ti-name" type="text"><select class="ti-bill"><option value="monthly">Monthly</option><option value="annual">Annual</option></select><button class="remove-btn" type="button" onclick="removeTier(this)" aria-label="Remove plan">×</button>';$('ns-tiers').appendChild(row)}
 function removeTier(btn){if(document.querySelectorAll('#ns-tiers .tier-row').length>1)btn.parentElement.remove();else toast('A service needs at least one paid plan.')}
-function openAddService(){$('ns-name').value='';$('ns-emoji').value='';$('ns-tiers').innerHTML='<div class="tier-row"><input placeholder="Plan name" class="ti-name"><select class="ti-bill"><option value="monthly">Monthly</option><option value="annual">Annual</option></select><button class="remove-btn" type="button" onclick="removeTier(this)" aria-label="Remove plan">×</button></div>';openModal('moService')}
+function openAddService(){$('ns-name').value='';$('ns-emoji').value='';$('ns-tiers').innerHTML='<div class="tier-row"><input placeholder="Plan name" class="ti-name" type="text"><select class="ti-bill"><option value="monthly">Monthly</option><option value="annual">Annual</option></select><button class="remove-btn" type="button" onclick="removeTier(this)" aria-label="Remove plan">×</button></div>';openModal('moService')}
 function saveService(){
   const name=$('ns-name').value.trim(),emoji=$('ns-emoji').value.trim()||'◫',cat=$('ns-cat').value;
   const tiers=[...document.querySelectorAll('#ns-tiers .tier-row')].map(row=>{const tierName=row.querySelector('.ti-name').value.trim();return{id:slug(tierName),name:tierName,billing:row.querySelector('.ti-bill').value}}).filter(t=>t.name);

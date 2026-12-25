@@ -332,6 +332,11 @@ def parse_spotify(html: str) -> dict[str, float]:
     return prices
 
 
+HARDWARE_OFFER = re.compile(r"\b(iphone|ipad|mac|camera|hub|device|kit|watch|scale)\b", re.I)
+OFFER_TYPES = {"offer", "aggregateoffer", "unitpricespecification"}
+SANITY_ALLOWLIST = set()
+
+
 def extract_embedded_offers(html: str) -> list[tuple[str, float, str]]:
     """Read plan names and amounts from embedded JSON on an official page."""
     offers = []
@@ -342,10 +347,20 @@ def extract_embedded_offers(html: str) -> list[tuple[str, float, str]]:
         r'"displayName"\s*:\s*"([^"]{2,48})"\s*,\s*"price"\s*:\s*"?([0-9]+(?:\.[0-9]+)?)"?',
     ]
     for pattern in patterns:
-        for name, raw in re.findall(pattern, html):
+        for match in re.finditer(pattern, html):
+            name, raw = match.group(1), match.group(2)
+            window = html[max(0, match.start() - 80): match.end() + 120]
+            currency_match = re.search(r'"(?:priceCurrency|currency)"\s*:\s*"([A-Z]{3})"', window)
+            has_decimal = "." in raw or "," in raw
+            # Minor-unit integers such as 900, 6900, and 8900 are cents, not dollars.
+            if not has_decimal:
+                if not currency_match:
+                    continue
+                if raw.isdigit() and int(raw) >= 100:
+                    continue
             amount = parse_amount(raw)
             if amount:
-                offers.append((name, amount, ""))
+                offers.append((name, amount, currency_match.group(1) if currency_match else ""))
     return offers
 
 
@@ -365,10 +380,18 @@ def extract_json_ld_offers(html: str) -> list[tuple[str, float, str]]:
             if not isinstance(node, dict):
                 continue
             stack.extend(node.values())
+            kind = str(node.get("@type") or "").split("/")[-1].lower()
+            if kind not in OFFER_TYPES:
+                continue
             price = node.get("price") or node.get("lowPrice")
             name = str(node.get("name") or node.get("description") or "")
             currency = str(node.get("priceCurrency") or "")
-            amount = parse_amount(str(price)) if price is not None else None
+            if not currency or HARDWARE_OFFER.search(name):
+                continue
+            raw = str(price)
+            if "." not in raw and "," not in raw and raw.isdigit() and int(raw) >= 100:
+                continue
+            amount = parse_amount(raw) if price is not None else None
             if amount and name:
                 offers.append((name, amount, currency))
     return offers
@@ -425,6 +448,24 @@ def load_page_fast(url: str) -> dict:
     }
 
 
+def monthly_usd(amount: float, currency: str, billing: str, fx: dict) -> float | None:
+    rate = fx.get(currency or "USD")
+    if not rate or amount is None:
+        return None
+    monthly = amount / 12 if billing == "annual" else amount
+    return monthly * rate
+
+
+def within_sanity_band(service_id: str, price: dict, amount: float, fx: dict, references: dict) -> bool:
+    if service_id in SANITY_ALLOWLIST:
+        return True
+    reference = references.get((service_id, price.get("tierId"))) or references.get(service_id)
+    candidate = monthly_usd(amount, price.get("currency") or "USD", price.get("billing") or "monthly", fx)
+    if reference is None or candidate is None or reference <= 0:
+        return True
+    return 0.15 * reference <= candidate <= 5 * reference
+
+
 def update_price(price: dict, page: dict) -> str:
     price["recheckedAt"] = TODAY
     if not page.get("ok"):
@@ -448,6 +489,8 @@ def update_price(price: dict, page: dict) -> str:
             if offer_currency and offer_currency != currency:
                 continue
             label = re.sub(r"[^a-z0-9+]+", " ", name.lower())
+            if re.search(r"\b(sale|holiday|promo|first \d+ months?|introductory)\b", name, re.I):
+                continue
             if any(alias in label for alias in aliases if len(alias) >= 3):
                 offer_amounts.append(amount)
         unique_offers = list(dict.fromkeys(offer_amounts))
@@ -461,6 +504,8 @@ def update_price(price: dict, page: dict) -> str:
         tier_key = "student"
     dedicated = (bool(page.get("spotify")) and tier_key in page["spotify"]) or len(set(offer_amounts)) == 1
     if parsed is not None and price.get("billing") == "annual" and current > 0 and parsed < current / 6:
+        return "unconfirmed"
+    if parsed is not None and not within_sanity_band(price.get("serviceId") or "", price, parsed, price.get("_fx") or {}, price.get("_references") or {}):
         return "unconfirmed"
     if dedicated and parsed is not None and abs(parsed - current) >= 0.009:
         # Amount changes are accepted only from a plan-specific parser.
@@ -525,6 +570,19 @@ def main() -> None:
 
     catalog = json.loads(CATALOG_PATH.read_text())
     fixes = apply_data_fixes(catalog)
+    fx_preview = catalog.get("bundledFx") or {"USD": 1.0}
+    references = {}
+    for audit in catalog.get("audits") or []:
+        for price in audit.get("prices") or []:
+            if price.get("country") != "United States" or price.get("amount") is None:
+                continue
+            value = monthly_usd(float(price["amount"]), price.get("currency") or "USD", price.get("billing") or "monthly", fx_preview)
+            if value:
+                references[(audit["id"], price.get("tierId"))] = value
+        for price in audit.get("prices") or []:
+            price["serviceId"] = audit.get("id")
+            price["_fx"] = fx_preview
+            price["_references"] = references
     if fixes:
         log("Applied data fixes: " + "; ".join(fixes))
     fx, fx_provider, fx_stamp = fetch_fx()
@@ -611,9 +669,9 @@ def main() -> None:
             audit["checkedAt"] = TODAY
             total = len(audit.get("prices") or [])
             audit["auditStatus"] = "verified" if confirmed == total and total else "partial"
-            note = f" Auto-checked {TODAY}: {confirmed}/{total} recorded prices reconfirmed or updated from source pages."
-            if note.strip() not in (audit.get("notes") or ""):
-                audit["notes"] = ((audit.get("notes") or "") + note).strip()
+            note = f"Auto-checked {TODAY}: {confirmed}/{total} recorded prices reconfirmed or updated from source pages."
+            previous = re.sub(r"\s*Auto-checked \d{4}-\d{2}-\d{2}:[^.]*\.?", "", audit.get("notes") or "").strip()
+            audit["notes"] = f"{previous} {note}".strip()
         else:
             audit["recheckedAt"] = TODAY
 
@@ -649,6 +707,7 @@ def main() -> None:
     catalog["checkedAt"] = TODAY
     catalog["generatedAt"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     catalog["catalog"]["lastUpdated"] = TODAY
+    catalog["lastUpdated"] = TODAY
     catalog["updateSummary"] = {key: summary[key] for key in summary if key != "changes"}
     catalog["discoverySummary"] = discovery_summary
     catalog["seekSummary"] = seek_summary
@@ -685,7 +744,14 @@ def main() -> None:
         })
     discovery_summary = {**discovery_summary, "servicesAdded": report_services, "candidatesFound": seek_summary}
     catalog["discoverySummary"] = discovery_summary
-    CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
+    for audit in catalog.get("audits") or []:
+        for price in audit.get("prices") or []:
+            price.pop("serviceId", None)
+            price.pop("_fx", None)
+            price.pop("_references", None)
+    from publish import assert_no_app_store, write_published_catalog
+    write_published_catalog(catalog)
+    assert_no_app_store(catalog)
     REPORT_PATH.write_text(json.dumps({
         **summary,
         "discovery": discovery_summary,

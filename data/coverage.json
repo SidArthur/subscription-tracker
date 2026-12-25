@@ -5,10 +5,10 @@
   "territoriesInRegistry": 11,
   "distinctMarketsWithAnyOfficialPrice": 202,
   "serviceCountryPairs": {
-    "priced": 1209,
-    "unavailable": 487,
-    "unchecked": 38900,
-    "total": 40596
+    "priced": 1307,
+    "unavailable": 1298,
+    "unchecked": 37175,
+    "total": 39780
   },
   "services": [
     {
@@ -189,9 +189,9 @@
     {
       "id": "max",
       "name": "HBO Max",
-      "pricedCountries": 85,
+      "pricedCountries": 88,
       "unavailableCountries": 83,
-      "uncheckedCountries": 36
+      "uncheckedCountries": 33
     },
     {
       "id": "netflix",
@@ -203,9 +203,9 @@
     {
       "id": "disney",
       "name": "Disney+",
-      "pricedCountries": 66,
+      "pricedCountries": 111,
       "unavailableCountries": 0,
-      "uncheckedCountries": 138
+      "uncheckedCountries": 93
     },
     {
       "id": "appletv",
@@ -218,22 +218,22 @@
       "id": "hulu",
       "name": "Hulu",
       "pricedCountries": 2,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 202
+      "unavailableCountries": 202,
+      "uncheckedCountries": 0
     },
     {
       "id": "peacock",
       "name": "Peacock",
       "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "unavailableCountries": 203,
+      "uncheckedCountries": 0
     },
     {
       "id": "paramount",
       "name": "Paramount+",
-      "pricedCountries": 1,
+      "pricedCountries": 38,
       "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "uncheckedCountries": 166
     },
     {
       "id": "crunchyroll",
@@ -413,9 +413,9 @@
     {
       "id": "appleone",
       "name": "Apple One",
-      "pricedCountries": 16,
+      "pricedCountries": 18,
       "unavailableCountries": 63,
-      "uncheckedCountries": 125
+      "uncheckedCountries": 123
     },
     {
       "id": "luna",
@@ -553,9 +553,9 @@
     {
       "id": "pcloud",
       "name": "pCloud",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "amazon",
@@ -649,13 +649,6 @@
       "uncheckedCountries": 203
     },
     {
-      "id": "googleplaypass",
-      "name": "Google Play Pass",
-      "pricedCountries": 0,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 204
-    },
-    {
       "id": "humblechoice",
       "name": "Humble Choice",
       "pricedCountries": 1,
@@ -666,8 +659,8 @@
       "id": "youtubetv",
       "name": "YouTube TV",
       "pricedCountries": 1,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 203
+      "unavailableCountries": 203,
+      "uncheckedCountries": 0
     },
     {
       "id": "strava",
@@ -755,10 +748,10 @@
     },
     {
       "id": "acrobat",
-      "name": "Adobe Acrobat Premium",
-      "pricedCountries": 0,
+      "name": "Adobe Acrobat",
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "slack",
@@ -882,9 +875,9 @@
     {
       "id": "ft",
       "name": "Financial Times",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "groundnews",
@@ -903,9 +896,9 @@
     {
       "id": "consumerreports",
       "name": "Consumer Reports",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "rtings",
@@ -966,9 +959,9 @@
     {
       "id": "lyftpink",
       "name": "Lyft Pink",
-      "pricedCountries": 0,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "pricedCountries": 1,
+      "unavailableCountries": 203,
+      "uncheckedCountries": 0
     },
     {
       "id": "unitedwifi",
@@ -994,16 +987,16 @@
     {
       "id": "pointme",
       "name": "point.me",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "maxmypoint",
       "name": "MaxMyPoint",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "flighty",
@@ -1071,16 +1064,16 @@
     {
       "id": "arlo",
       "name": "Arlo Secure",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "canary",
       "name": "Canary",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "myq",
@@ -1251,13 +1244,6 @@
       "uncheckedCountries": 204
     },
     {
-      "id": "pdfeditor",
-      "name": "PDF Editor",
-      "pricedCountries": 0,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 204
-    },
-    {
       "id": "truecaller",
       "name": "Truecaller",
       "pricedCountries": 0,
@@ -1273,28 +1259,14 @@
     },
     {
       "id": "googlehome",
-      "name": "Google Home",
-      "pricedCountries": 0,
+      "name": "Google Home Premium",
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
-    },
-    {
-      "id": "trackerdetect",
-      "name": "Tracker Detect",
-      "pricedCountries": 0,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "cardpointers",
       "name": "CardPointers",
-      "pricedCountries": 0,
-      "unavailableCountries": 0,
-      "uncheckedCountries": 204
-    },
-    {
-      "id": "bubblelevel",
-      "name": "Bubble Level",
       "pricedCountries": 0,
       "unavailableCountries": 0,
       "uncheckedCountries": 204
@@ -1358,9 +1330,9 @@
     {
       "id": "eufy",
       "name": "eufy Security",
-      "pricedCountries": 0,
+      "pricedCountries": 1,
       "unavailableCountries": 0,
-      "uncheckedCountries": 204
+      "uncheckedCountries": 203
     },
     {
       "id": "hospitable",

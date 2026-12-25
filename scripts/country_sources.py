@@ -257,6 +257,8 @@ def apply_availability_lists(catalog: dict, today: str, summary: dict) -> None:
 def record_plans(catalog: dict, audit: dict, country: dict, plans: list[dict], source: str, currency: str, today: str, note: str) -> int:
     if not plans or not currency or is_app_store_url(source):
         return 0
+    if currency != country.get("currency") and currency not in {"USD", "EUR"}:
+        return 0
     plans = [plan for plan in plans if not is_app_store_price({"tierId": plan.get("tierId"), "tierName": plan.get("tierName"), "sourceUrl": source})]
     if not plans:
         return 0
@@ -748,6 +750,8 @@ def expand_price_pages(catalog: dict, today: str, summary: dict, render_google_o
             if not page.get("ok") or f"/{locale}/" not in final.lower():
                 continue
             plans, currency = apple_plans(page.get("text") or "", country, service_id)
+            if currency and currency != country.get("currency") and currency not in {"USD", "EUR"}:
+                continue
             if not plans and renders < 25:
                 html = chrome_dump(url)
                 renders += 1
@@ -855,7 +859,9 @@ def write_outputs(catalog: dict, summary: dict, discovery: dict) -> None:
         "serviceCountryPairs": coverage["serviceCountryPairs"],
     }
     catalog["countryExpansion"] = summary
-    CATALOG_PATH.write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")))
+    from publish import assert_no_app_store, write_published_catalog
+    write_published_catalog(catalog)
+    assert_no_app_store(catalog)
     COVERAGE_PATH.write_text(json.dumps(coverage, indent=2, ensure_ascii=False) + "\n")
     report = json.loads(REPORT_PATH.read_text()) if REPORT_PATH.exists() else {}
     report["coverage"] = {key: coverage[key] for key in coverage if key != "services"}

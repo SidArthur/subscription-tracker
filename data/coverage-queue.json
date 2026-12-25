@@ -2,18 +2,18 @@
   "cursor": 10664,
   "lastBatch": {
     "pairsConsidered": 2000,
-    "pairsResolved": 39,
-    "priced": 1,
-    "unavailable": 38,
-    "stillUnchecked": 1961,
-    "uncheckedRemaining": 38859,
-    "runsRemainingEstimate": 20,
+    "pairsResolved": 85,
+    "priced": 85,
+    "unavailable": 0,
+    "stillUnchecked": 1915,
+    "uncheckedRemaining": 37186,
+    "runsRemainingEstimate": 19,
     "renderedPages": 80,
+    "cooledDown": 0,
     "servicesWithoutCountrySource": [
       "247sports",
       "accuweather",
       "acrobat",
-      "adobecc",
       "aktiia",
       "amazongrocery",
       "amazonhalo",
@@ -34,10 +34,8 @@
       "box",
       "brickseek",
       "britbox",
-      "bubblelevel",
       "byair",
       "canary",
-      "canva",
       "cardpointers",
       "chatgpt",
       "citizen",
@@ -48,7 +46,6 @@
       "copilot",
       "costco",
       "courseraplus",
-      "crunchyroll",
       "curiositystream",
       "cursor",
       "darksky",
@@ -60,9 +57,7 @@
       "directvstream",
       "discordnitro",
       "discovery",
-      "disney",
       "disneybundle",
-      "dropbox",
       "eaplay",
       "elevenlabs",
       "espn",
@@ -78,7 +73,6 @@
       "githubcopilot",
       "goog1",
       "googlehome",
-      "googleplaypass",
       "googleworkspace",
       "grammarly",
       "grok",
@@ -104,7 +98,6 @@
       "luna",
       "lyftpink",
       "marketwatch",
-      "max",
       "maxmypoint",
       "medium",
       "mega",
@@ -118,33 +111,23 @@
       "mubi",
       "mullvad",
       "myq",
-      "netflix",
-      "nintendo",
-      "nordvpn",
-      "notion",
       "nytimes",
       "omahaworldherald",
       "on3",
-      "onepassword",
       "openbubbles",
       "oura",
       "pandora",
-      "paramount",
       "patreon",
       "pcloud",
-      "pdfeditor",
       "peacock",
       "peloton",
       "perplexity",
       "philo",
       "photobucket",
       "pia",
-      "playstation",
       "poe",
       "pointme",
       "primevideo",
-      "protondrive",
-      "protonmail",
       "purevpn",
       "qobuz",
       "rankbreeze",
@@ -178,7 +161,6 @@
       "tidal",
       "todoist",
       "topgolf",
-      "trackerdetect",
       "truecaller",
       "tunein",
       "uberone",
@@ -196,11 +178,2332 @@
       "withings",
       "woltplus",
       "wsj",
-      "xbox",
-      "youtubemusic",
       "youtubetv",
       "yt",
       "zoom"
     ]
+  },
+  "wikiCursor": 17,
+  "attempts": {
+    "max|Argentina": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Bangladesh": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Bhutan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Bolivia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Cambodia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Chile": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Colombia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Costa Rica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Dominican Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Ecuador": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|El Salvador": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Guatemala": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Haiti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Honduras": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Maldives": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Mexico": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Mongolia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Nepal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Nicaragua": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Panama": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Paraguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Peru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Poland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Samoa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Serbia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Suriname": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Tonga": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Uruguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Vanuatu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Venezuela": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Vietnam": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "max|Taiwan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Colombia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Czech Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Egypt": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Hungary": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Indonesia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Israel": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Kenya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Liechtenstein": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Malaysia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Morocco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Nigeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Pakistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Philippines": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Poland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Saudi Arabia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Singapore": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|South Africa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Switzerland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Thailand": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Turkey": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|United Arab Emirates": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Vietnam": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Hong Kong": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "netflix|Taiwan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Afghanistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Angola": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Armenia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Azerbaijan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Bangladesh": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Belarus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Benin": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Bhutan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Botswana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Burkina Faso": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Burundi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Cape Verde": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Cambodia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Cameroon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Central African Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Chad": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|China": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Comoros": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Republic of Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Democratic Republic of the Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Ivory Coast": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Cuba": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Cyprus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Djibouti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Equatorial Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Eritrea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Eswatini": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Ethiopia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Gabon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Gambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Georgia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Ghana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Guinea-Bissau": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Haiti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|India": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Iran": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Kazakhstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Kenya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Kyrgyzstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Laos": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Lesotho": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Libya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Madagascar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Malawi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Maldives": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mali": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Marshall Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mauritania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mauritius": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mexico": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Moldova": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Monaco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mongolia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Mozambique": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Myanmar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Nepal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Niger": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Nigeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|North Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Pakistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Papua New Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Russia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Rwanda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Samoa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|San Marino": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|S\u00e3o Tom\u00e9 and Pr\u00edncipe": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Senegal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Seychelles": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Sierra Leone": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Somalia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|South Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Sri Lanka": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Syria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Tajikistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Tanzania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Togo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Tonga": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Turkmenistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Uganda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Ukraine": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Uzbekistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Vanuatu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Vietnam": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Yemen": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Zambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Kosovo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "disney|Macao": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Albania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Central African Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|China": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Czech Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Denmark": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Equatorial Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Finland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Guinea-Bissau": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Hungary": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Jamaica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Kuwait": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Laos": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Liberia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Libya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Liechtenstein": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Malawi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Maldives": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Malta": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Marshall Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Mauritania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Mauritius": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Micronesia, Federated States of": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Monaco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Mongolia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Mozambique": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Myanmar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Namibia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Nauru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Nepal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Netherlands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Nicaragua": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Niger": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Nigeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|North Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Norway": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Pakistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Panama": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Papua New Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Paraguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Peru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Russia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Rwanda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|St. Kitts and Nevis": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Saint Lucia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|St. Vincent and The Grenadines": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Samoa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|San Marino": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|S\u00e3o Tom\u00e9 and Pr\u00edncipe": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Serbia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Seychelles": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Sierra Leone": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Solomon Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Somalia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|South Africa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|South Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|South Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Spain": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Sri Lanka": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Suriname": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Switzerland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Syria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Tanzania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Thailand": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Timor-Leste": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Togo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Tonga": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Trinidad and Tobago": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Tunisia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Tuvalu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Uganda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Uruguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Vanuatu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Venezuela": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Vietnam": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Yemen": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Zambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Zimbabwe": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Anguilla": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Aruba": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Bermuda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|British Virgin Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Cayman Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Hong Kong": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Kosovo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Macao": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Montserrat": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Taiwan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "appletv|Turks and Caicos": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Afghanistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Albania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Algeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Andorra": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Angola": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Argentina": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Armenia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Austria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Azerbaijan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bahrain": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bangladesh": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Barbados": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Belarus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Belgium": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Benin": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bhutan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bolivia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bosnia and Herzegovina": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Botswana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Brazil": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Bulgaria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Burkina Faso": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Burundi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Cape Verde": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Cambodia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Cameroon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Central African Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Chad": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Chile": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|China": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Colombia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Comoros": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Republic of Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Democratic Republic of the Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Costa Rica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Ivory Coast": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Croatia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Cuba": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Cyprus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Czech Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Denmark": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Djibouti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Dominican Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Egypt": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Equatorial Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Eritrea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Estonia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Eswatini": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Ethiopia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Finland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|France": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Gabon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Gambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Georgia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Germany": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Ghana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Greece": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Guatemala": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Guinea-Bissau": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Haiti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Honduras": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Hungary": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Iceland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|India": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Indonesia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Iran": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Iraq": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Ireland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Israel": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Italy": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Japan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Jordan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Kazakhstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Kenya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Kuwait": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Kyrgyzstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Laos": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Latvia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Lebanon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Lesotho": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Libya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Liechtenstein": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Lithuania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Luxembourg": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Madagascar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Malawi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Malaysia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Maldives": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mali": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Malta": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mauritania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mauritius": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mexico": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Moldova": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Monaco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mongolia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Montenegro": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Morocco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Mozambique": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Myanmar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Nepal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Netherlands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Nicaragua": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Niger": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Nigeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|North Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|North Macedonia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Norway": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Oman": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Pakistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Panama": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Papua New Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Paraguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Peru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Philippines": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Poland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Portugal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Qatar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Romania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Russia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Rwanda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Samoa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|San Marino": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|S\u00e3o Tom\u00e9 and Pr\u00edncipe": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Saudi Arabia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Senegal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Serbia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Seychelles": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Sierra Leone": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Slovakia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Slovenia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Somalia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|South Africa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|South Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|South Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Spain": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Sri Lanka": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Sweden": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Switzerland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Syria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Tajikistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Tanzania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Thailand": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Togo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Tonga": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Tunisia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Turkey": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Turkmenistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Tuvalu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Uganda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Ukraine": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|United Arab Emirates": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|United Kingdom": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Uruguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Uzbekistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Vanuatu": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Venezuela": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Vietnam": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Yemen": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Zambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Aruba": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Kosovo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Macao": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "paramount|Taiwan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Afghanistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Albania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Algeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Andorra": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Angola": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Antigua and Barbuda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Argentina": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Armenia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Australia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Austria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Azerbaijan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bahamas": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bahrain": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bangladesh": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Barbados": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Belarus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Belgium": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Belize": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Benin": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bhutan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bolivia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bosnia and Herzegovina": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Botswana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Brazil": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Brunei": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Bulgaria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Burkina Faso": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Burundi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Cape Verde": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Cambodia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Cameroon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Canada": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Central African Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Chad": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Chile": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|China": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Colombia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Comoros": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Republic of Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Democratic Republic of the Congo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Costa Rica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Ivory Coast": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Croatia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Cuba": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Cyprus": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Czech Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Denmark": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Djibouti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Dominica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Dominican Republic": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Ecuador": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Egypt": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|El Salvador": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Equatorial Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Eritrea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Estonia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Eswatini": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Ethiopia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Fiji": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Finland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|France": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Gabon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Gambia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Georgia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Germany": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Ghana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Greece": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Grenada": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Guatemala": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Guinea-Bissau": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Guyana": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Haiti": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Honduras": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Hungary": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Iceland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|India": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Indonesia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Iran": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Iraq": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Ireland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Israel": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Italy": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Jamaica": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Japan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Jordan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Kazakhstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Kenya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Kiribati": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Kuwait": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Kyrgyzstan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Laos": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Latvia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Lebanon": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Lesotho": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Liberia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Libya": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Liechtenstein": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Lithuania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Luxembourg": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Madagascar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Malawi": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Malaysia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Maldives": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mali": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Malta": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Marshall Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mauritania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mauritius": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mexico": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Micronesia, Federated States of": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Moldova": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Monaco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mongolia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Montenegro": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Morocco": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Mozambique": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Myanmar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Namibia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Nauru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Nepal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Netherlands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|New Zealand": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Nicaragua": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Niger": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Nigeria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|North Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|North Macedonia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Norway": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Oman": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Pakistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Palau": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Panama": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Papua New Guinea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Paraguay": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Peru": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Philippines": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Poland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Portugal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Qatar": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Romania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Russia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Rwanda": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|St. Kitts and Nevis": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Saint Lucia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|St. Vincent and The Grenadines": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Samoa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|San Marino": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|S\u00e3o Tom\u00e9 and Pr\u00edncipe": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Saudi Arabia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Senegal": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Serbia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Seychelles": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Sierra Leone": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Singapore": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Slovakia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Slovenia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Solomon Islands": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Somalia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|South Africa": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|South Korea": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|South Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Spain": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Sri Lanka": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Sudan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Suriname": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Sweden": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Switzerland": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Syria": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Tajikistan": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Tanzania": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Thailand": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Timor-Leste": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Togo": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Tonga": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Trinidad and Tobago": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Tunisia": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    },
+    "crunchyroll|Turkey": {
+      "failCount": 1,
+      "lastAttemptedAt": "2026-12-25"
+    }
   }
 }
